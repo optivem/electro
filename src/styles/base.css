@@ -23,7 +23,7 @@ footer.page-foot { color: var(--t-muted); font-size: 13px; padding: 16px; }
 /* Card and panel */
 .card { background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); box-shadow: var(--t-shadow-1); padding: 16px; margin-bottom: 16px; overflow-x: auto; }
 .card > p:last-child { margin-bottom: 0; }
-h2.as-h3 { font-size: 15px; margin: 0 0 12px; }
+h2.as-h3 { font-size: 17px; margin: 0 0 12px; }
 .panel { background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); margin: 0 0 16px; }
 .panel > summary { cursor: pointer; min-height: var(--t-tap); display: flex; align-items: center; padding: 10px 16px; font-weight: 600; color: var(--t-primary); }
 .panel[open] > summary { border-bottom: 1px solid var(--t-border); }
