@@ -1,2 +1,9 @@
 /* Styles of the home screen only; shared parts are in src/styles/. */
 .home-kpis { margin-top: 4px; }
+.hm-sites h2 { margin-bottom: 4px; }
+.hm-work { color: var(--t-ink-2); }
+.hm-status { text-decoration: none; }
+.hm-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.tile.hm-card { flex-direction: column; align-items: flex-start; gap: 4px; }
+.hm-card .hm-desc { font-weight: 400; font-size: 14px; color: var(--t-muted); line-height: 1.4; }
+.hm-card .hm-open { margin-top: auto; padding-top: 4px; font-size: 14px; color: var(--t-primary); }

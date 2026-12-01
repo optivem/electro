@@ -4,13 +4,53 @@ import { ApiScreen } from "@/components/ApiScreen";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { NeedsAttention } from "@/module-template/NeedsAttention";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
+import { StackTable } from "@/module-template/StackTable";
 import { api } from "@/lib/api";
-import type { HomeDto } from "@/lib/contracts";
+import { langOf } from "@/i18n";
+import type { HomeDto, Text } from "@/lib/contracts";
 import { useFormat } from "@/lib/format";
 import { usePageTitle } from "@/lib/usePageTitle";
 import { screenSlugs } from "@/router-data";
-import { modulesByArea } from "./logic";
+import { REPORT_TAG, modulesByArea, reportsOpen } from "./logic";
 import "./style.css";
+
+function TodaySites({ data }: { data: HomeDto["data"] }) {
+  const { t, i18n } = useTranslation("home");
+  const lang = langOf(i18n.language);
+  const tx = (x: Text) => x[lang];
+  const { int } = useFormat();
+  return (
+    <section className="card hm-sites">
+      <h2 className="as-h3">{t("sites.title")}</h2>
+      <p className="muted small">{t("sites.lead")}</p>
+      <StackTable
+        columns={[
+          { label: t("sites.site"), role: "party" },
+          { label: t("sites.work") },
+          { label: t("sites.foreman"), role: "date" },
+          { label: t("sites.crew"), role: "amount", className: "num" },
+          { label: t("sites.report"), role: "status" },
+        ]}
+        rows={data.sites.map((s) => {
+          const foreman = data.people.find((p) => p.id === s.foreman);
+          const st = data.reportStatus[s.id];
+          return {
+            key: s.id,
+            cells: [
+              `${s.id} ${tx(s.city)}`,
+              <span className="hm-work">{tx(s.work)}</span>,
+              foreman ? tx(foreman.name) : "",
+              int(s.crew),
+              st === "sent"
+                ? <span className={`tag ${REPORT_TAG[st]}`} data-report={st}>{t(`status.${st}`)}</span>
+                : <Link to="/report" className={`tag ${REPORT_TAG[st]} hm-status`} data-report={st}>{t(`status.${st}`)}</Link>,
+            ],
+          };
+        })}
+      />
+    </section>
+  );
+}
 
 function HomeScreen({ dto }: { dto: HomeDto }) {
   const { t } = useTranslation("home");
@@ -18,7 +58,8 @@ function HomeScreen({ dto }: { dto: HomeDto }) {
   const { int } = useFormat();
   const title = common("modules.home");
   usePageTitle(title);
-  const { sites, crews, workers } = dto.data.today;
+  const { sites, workers } = dto.data.today;
+  const open = reportsOpen(dto.data.reportStatus);
   return (
     <>
       <main>
@@ -33,16 +74,24 @@ function HomeScreen({ dto }: { dto: HomeDto }) {
         <div className="home-kpis">
           <KpiTiles items={[
             { label: t("kpi.sites"), value: int(sites) },
-            { label: t("kpi.crews"), value: int(crews) },
             { label: t("kpi.workers"), value: int(workers) },
+            { label: t("kpi.reportsOpen"), value: int(open), tone: open > 0 ? "warn" : "good" },
+            { label: t("kpi.saved"), value: int(dto.data.savedHoursMonth), unit: "h", tone: "good" },
           ]} />
         </div>
+        <TodaySites data={dto.data} />
         <NeedsAttention />
         {modulesByArea(screenSlugs).map(({ area, modules }) => (
           <section key={area} className="tile-group">
             <h2>{common(`areas.${area}`)}</h2>
-            <div className="tiles">
-              {modules.map((m) => <Link key={m.slug} to={`/${m.slug}`} className="tile">{common(`modules.${m.slug}`)}</Link>)}
+            <div className="tiles hm-cards">
+              {modules.map((m) => (
+                <Link key={m.slug} to={`/${m.slug}`} className="tile hm-card" data-module={m.slug}>
+                  <span>{common(`modules.${m.slug}`)}</span>
+                  <span className="hm-desc">{t(`cards.${m.slug}`)}</span>
+                  <span className="hm-open" aria-hidden="true">{t("open")} →</span>
+                </Link>
+              ))}
             </div>
           </section>
         ))}

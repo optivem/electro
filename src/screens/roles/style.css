@@ -1,2 +1,28 @@
 /* Styles of the roles screen only; shared parts are in src/styles/. */
-[data-plan="roles"] { max-width: 760px; }
+.ro-matrix th, .ro-matrix td { vertical-align: top; }
+.ro-matrix th:first-child { width: 22%; }
+.ro-role strong { display: block; }
+.ro-role p { margin: 2px 0 0; }
+.ro-matrix tr.ro-ai > td { background: var(--t-info-bg); }
+.ro-matrix .tag { white-space: normal; }
+.ro-never { margin: 6px 0 0; }
+.ro-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ro-lists h3 { margin-bottom: 6px; }
+.ro-lists ul { margin: 0; padding-left: 20px; }
+.ro-lists li { margin: 4px 0; overflow-wrap: anywhere; }
+
+/* Below desktop each role becomes a card: the role on top, one line per action. */
+@media (max-width: 899px) {
+  .ro-matrix, .ro-matrix tbody { display: block; width: 100%; }
+  .ro-matrix thead { display: none; }
+  .ro-matrix tr { display: block; padding: 4px 0 8px; border-bottom: 1px solid var(--t-border); }
+  .ro-matrix tr.ro-ai { background: var(--t-info-bg); border-radius: var(--t-radius-card); padding: 4px 8px 8px; margin-top: 8px; border-bottom: 0; }
+  .ro-matrix tr.ro-ai > td { background: transparent; }
+  .ro-matrix td { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border: 0; padding: 6px 0; min-width: 0; overflow-wrap: anywhere; }
+  .ro-matrix td::before { content: attr(data-label); flex: 1 1 55%; min-width: 0; color: var(--t-ink-2); font-size: 14px; }
+  .ro-matrix td .tag { flex: 0 1 auto; text-align: right; }
+  .ro-matrix td.ro-role { display: block; padding: 8px 0 4px; }
+  .ro-matrix td.ro-role::before { content: none; }
+  .ro-matrix tbody tr:last-child td { border-bottom: 0; }
+}
+@media (max-width: 640px) { .ro-lists { grid-template-columns: minmax(0, 1fr); } }

@@ -1,2 +1,44 @@
 /* Styles of the automation-map screen only; shared parts are in src/styles/. */
-[data-plan="automation-map"] { max-width: 760px; }
+.am-demo { text-decoration: none; min-height: 32px; }
+@media (max-width: 480px) {
+  .am-table td.st-date::before { content: attr(data-label) " "; }
+}
+
+/* Impact × effort chart */
+.am-chart { display: block; width: 100%; max-width: 560px; height: auto; margin: 8px auto 0; overflow: visible; }
+.am-frame { fill: none; stroke: var(--t-border); }
+.am-q-first { fill: var(--t-success-bg); }
+.am-split { stroke: var(--t-muted); stroke-dasharray: 4 4; }
+.am-qlabel { font-size: 12px; font-weight: 700; fill: var(--t-muted); }
+.am-qlabel.first { fill: var(--t-success); }
+.am-axis { font-size: 12px; fill: var(--t-ink-2); }
+.am-tick { font-size: 10px; fill: var(--t-muted); }
+.am-dot circle { stroke: var(--t-primary); stroke-width: 2; }
+.am-dot.module circle { fill: var(--t-primary); }
+.am-dot.module text { fill: var(--t-on-primary); }
+.am-dot.idea circle { fill: var(--t-surface); }
+.am-dot.idea text { fill: var(--t-ink); }
+.am-dot text { font-size: 11px; font-weight: 700; }
+.am-legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; margin: 8px 0 12px; }
+.am-key { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--t-primary); }
+.am-key.module { background: var(--t-primary); }
+.am-key.idea { background: var(--t-surface); margin-left: 8px; }
+
+/* The four quadrants as lists (the chart's legend) */
+.am-matrix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.am-quad { border: 1px dashed var(--t-border); border-radius: var(--t-radius-card); padding: 12px; min-width: 0; }
+.am-quad.first { border-style: solid; border-color: var(--t-success); background: var(--t-success-bg); }
+.am-quad h3 { font-size: 13px; color: var(--t-muted); margin: 0 0 6px; }
+.am-quad.first h3 { color: var(--t-success); }
+.am-quad ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.am-quad li { margin: 2px 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .am-matrix { grid-template-columns: minmax(0, 1fr); } }
+
+/* Ranked list */
+.am-ranked { list-style: none; margin: 8px 0 0; padding: 0; }
+.am-ranked li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--t-border); }
+.am-ranked li:last-child { border-bottom: 0; }
+.am-rank { flex: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--t-primary-subtle); color: var(--t-primary); font-weight: 700; font-variant-numeric: tabular-nums; }
+.am-rank-main { flex: 1; min-width: 0; }
+.am-rank-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; overflow-wrap: anywhere; }
+.am-open { display: inline-flex; align-items: center; min-height: var(--t-tap); font-weight: 600; font-size: 14px; }

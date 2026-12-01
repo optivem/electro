@@ -1,8 +1,35 @@
 {
-  "lead": "Wer in der Anwendung was darf, nach Rolle.",
+  "lead": "Wer was darf. Der KI-Assistent erstellt Entwürfe, markiert und schlägt vor, aber er schickt nichts an den Kunden, unterschreibt keine Protokolle und entscheidet nicht, wer reist.",
   "guard": "Der KI-Assistent schlägt vor; senden, unterschreiben und freigeben tut immer ein Mensch.",
-  "plan": {
-    "matrix": "Wer was darf: Elektriker, Vorarbeiter, Büro, Projektleitung, KI-Assistent",
-    "ai": "Die KI hat kein Recht zu senden, zu unterschreiben oder freizugeben"
+  "matrix": {
+    "title": "Rollen und Rechte",
+    "lead": "Jede Rolle in einer Zeile, die Aktionen in den Spalten. Die Daten sind erfunden.",
+    "role": "Rolle"
+  },
+  "level": {
+    "yes": "ja",
+    "no": "nein",
+    "limited": "bedingt"
+  },
+  "kind": {
+    "send": "senden",
+    "sign": "unterschreiben",
+    "approve": "freigeben"
+  },
+  "ai": {
+    "never": "Kein Recht zu: {{list}}.",
+    "checked": "Geprüft: keine Aktion gibt der KI das Recht zu senden, zu unterschreiben oder freizugeben.",
+    "broken": "Regel verletzt: die KI hat ein Recht, das sie nicht haben darf."
+  },
+  "lists": {
+    "title": "KI-Assistent",
+    "does": "Was er tut",
+    "never": "Was er nie tut",
+    "neverItems": {
+      "send": "Schickt nichts an den Kunden oder die Bauleitung.",
+      "sign": "Unterschreibt keine Protokolle.",
+      "approve": "Gibt keine Stunden und keine Abrechnung frei.",
+      "travel": "Entscheidet nicht, wer reist."
+    }
   }
 }

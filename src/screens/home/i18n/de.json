@@ -1,9 +1,34 @@
 {
-  "lead": "Die Baustelle spricht Serbisch, der Kunde liest Deutsch. Die KI bereitet die Papiere vor, Menschen entscheiden. Alle Daten sind erfunden.",
+  "lead": "Die Elektriker arbeiten in Deutschland, das Büro ist in Serbien. Der Vorarbeiter spricht am Ende des Tages eine Sprachnachricht auf Serbisch ein und schickt Fotos; die KI macht daraus die Papiere auf Deutsch, Büro und Vorarbeiter entscheiden. Alle Daten sind erfunden.",
   "guard": "Die KI schickt nie etwas an den Kunden, unterschreibt nicht und entscheidet nicht, wer reist.",
   "kpi": {
     "sites": "Baustellen in Arbeit",
-    "crews": "Kolonnen vor Ort",
-    "workers": "Arbeiter in Deutschland"
+    "workers": "Arbeiter in Deutschland",
+    "reportsOpen": "Bautagebücher noch nicht gesendet",
+    "saved": "Gespart im November (Schätzung)"
+  },
+  "sites": {
+    "title": "Heute auf den Baustellen",
+    "lead": "Baustellen, Vorarbeiter, Kolonnen und das heutige Bautagebuch.",
+    "site": "Baustelle",
+    "work": "Was gemacht wird",
+    "foreman": "Vorarbeiter",
+    "crew": "Kolonne",
+    "report": "Bautagebuch"
+  },
+  "status": {
+    "sent": "an die Bauleitung gesendet",
+    "draft": "KI-Entwurf wartet auf den Vorarbeiter",
+    "missing": "noch nicht gesendet"
+  },
+  "open": "Öffnen",
+  "cards": {
+    "report": "Sprachnachricht auf Serbisch und Fotos → Bautagebuch auf Deutsch, Material, Behinderungen und Aufgaben.",
+    "tests": "Messwerte je Stromkreis → Prüfung der Grenzwerte → Entwurf des Prüfprotokolls auf Deutsch.",
+    "defects": "Mängel mit Foto, wer sie behebt und bis wann; Mängelliste auf Deutsch.",
+    "hours": "Stunden je Arbeiter nach deutschen Regeln, Regiearbeiten mit Unterschrift des Kunden und offenes Geld.",
+    "papers": "Visa, Versicherungen und Schulungen der Arbeiter: was abläuft und was vor der Reise fehlt.",
+    "automation-map": "Wo die Automatisierung anfängt: Prozesse nach Stunden, Wirkung und Aufwand.",
+    "roles": "Wer was darf: Elektriker, Vorarbeiter, Büro, Projektleiter und KI-Assistent."
   }
 }

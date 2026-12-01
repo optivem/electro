@@ -1,9 +1,50 @@
 {
-  "lead": "Wo die Automatisierung anfängt: Prozesse nach Ersparnis und Aufwand.",
+  "lead": "Wo man anfängt: Prozesse der erfundenen Firma, bewertet nach Stunden pro Monat, Wirkung und Aufwand. Die Werte sind Schätzungen des Teams; die Rangliste hilft bei der Entscheidung, sie trifft sie nicht.",
   "guard": "Die Bewertungen sind eine Schätzung für das Gespräch, kein Sparversprechen.",
-  "plan": {
-    "score": "Prozesse bewertet nach Stunden pro Monat, Wirkung und Aufwand",
-    "quadrant": "Quadrant: schnelle Erfolge, große Wetten, Ergänzungen",
-    "ranked": "Rangliste: wo man anfängt"
+  "kpi": {
+    "processes": "Prozesse bewertet",
+    "hours": "Stunden pro Monat heute (Schätzung)",
+    "first": "Schnelle Erfolge",
+    "demo": "Schon in dieser Demo"
+  },
+  "score": {
+    "title": "Prozesse und Bewertung",
+    "lead": "Wirkung und Aufwand von 1 bis 10, Schätzung des Teams. Priorität = Wirkung − Aufwand.",
+    "process": "Prozess",
+    "hours": "Std./Monat",
+    "impact": "Wirkung",
+    "effort": "Aufwand",
+    "priority": "Priorität",
+    "demo": "Demo",
+    "inDemo": "In der Demo",
+    "idea": "Idee"
+  },
+  "quad": {
+    "title": "Wirkung und Aufwand",
+    "lead": "Oben links steht, was sich zuerst lohnt: große Wirkung, wenig Aufwand. Die Zahlen sind die Plätze der Rangliste.",
+    "chart": "Prozesse nach Wirkung (senkrecht) und Aufwand (waagrecht)",
+    "x": "Aufwand →",
+    "y": "Wirkung →",
+    "legendModule": "voller Kreis: schon in der Demo",
+    "legendIdea": "leerer Kreis: Idee",
+    "none": "Keine Prozesse.",
+    "short": {
+      "first": "Zuerst",
+      "plan": "Planen",
+      "along": "Nebenbei",
+      "later": "Nicht jetzt"
+    },
+    "name": {
+      "first": "Große Wirkung, wenig Aufwand: zuerst",
+      "plan": "Große Wirkung, viel Aufwand: planen",
+      "along": "Kleinere Wirkung, wenig Aufwand: nebenbei",
+      "later": "Kleinere Wirkung, viel Aufwand: nicht jetzt"
+    }
+  },
+  "ranked": {
+    "title": "Wo man anfängt",
+    "lead": "Nach Priorität sortiert; bei gleicher Priorität zuerst der Prozess mit mehr Stunden pro Monat.",
+    "why": "Wirkung {{impact}} − Aufwand {{effort}} = Priorität {{priority}} · {{hours}} h pro Monat",
+    "open": "Modul öffnen"
   }
 }

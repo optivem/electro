@@ -2,8 +2,6 @@
 // Where to start automating: processes scored by hours, impact and effort.
 import type { Text } from "@/lib/contracts";
 
-export type PlanKey = "score" | "quadrant" | "ranked";
-
 export interface Process {
   id: string;
   name: Text;
@@ -18,15 +16,12 @@ export interface Process {
 }
 
 export interface AutomationMapData {
-  /** What the screen will show, in order (words under plan.<key> in this screen's i18n). */
-  plan: PlanKey[];
   /** Quadrant split: impact at or above `impact` is high, effort at or below `effort` is low. Priority = impact − effort. */
   thresholds: { impact: number; effort: number };
   processes: Process[];
 }
 
 export const DATA: AutomationMapData = {
-  plan: ["score", "quadrant", "ranked"],
   thresholds: { impact: 7, effort: 3 },
   processes: [
     { id: "report", name: { sr: "Дневни извештаји на немачком", de: "Bautagebücher auf Deutsch" }, hoursPerMonth: 45, impact: 9, effort: 2, demo: { kind: "module", slug: "report" } },
