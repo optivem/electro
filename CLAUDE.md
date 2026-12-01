@@ -9,6 +9,8 @@ This repo follows the demo-app standard in [optivem/demo](https://github.com/opt
 ## Rules
 
 - **Work on `main` only.** No feature branches, no pull requests.
+- **Commit with `gh optivem commit`.** It commits and pushes straight to `main`; never force-push. The push is the deploy.
+- **Backlog in GitHub issues.** New ideas, follow-ups and checks go into issues in `optivem/electro` (`gh issue create`), never files under `plans/`. The repo is public, so issues never name a real company or person.
 - **Never name a real company or person.** No real customers, contractors, sites, employees or brands. Real German cities are fine as site locations.
 - **All data is invented.** Names, documents, amounts, measurements and dates are made up. Measurement limits are simplified and the screen says so; it is not engineering or legal advice.
 - **AI suggests, a person decides.**
