@@ -38,10 +38,9 @@ export function initialPrefs(): { lang: Lang; theme: Theme } {
 
   const storedLang = read(LANG_KEY);
   const storedTheme = read(THEME_KEY);
-  const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
   return {
     lang: isLang(storedLang) ? storedLang : 'sr',
-    theme: isTheme(storedTheme) ? storedTheme : prefersDark ? 'dark' : 'light',
+    theme: isTheme(storedTheme) ? storedTheme : 'light', // light by default whatever the OS setting; dark is opt-in via the toggle
   };
 }
 

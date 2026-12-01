@@ -103,3 +103,11 @@ test('interactive elements are at least 44px tall on phones', async ({ page }) =
   expect(sizes.length).toBeGreaterThan(0);
   for (const h of sizes) expect(h).toBeGreaterThanOrEqual(44);
 });
+
+test('light theme by default, even when the OS prefers dark', async ({ browser }) => {
+  const context = await browser.newContext({ colorScheme: 'dark' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await context.close();
+});
