@@ -104,10 +104,67 @@
     "lead": "Every confirmation, edit, rejection and recorded signature, with the time and who decided. Newest first.",
     "empty": "No decisions yet.",
     "office": "Office",
-    "ai": { "confirmed": "Confirmed", "rejected": "Rejected" },
-    "rule": { "confirmed": "Accepted with a note", "rejected": "Back for correction" },
+    "ai": {
+      "confirmed": "Confirmed",
+      "rejected": "Rejected"
+    },
+    "rule": {
+      "confirmed": "Accepted with a note",
+      "rejected": "Back for correction"
+    },
     "edited": "Changed and confirmed",
     "signature": "Site supervisor's signature recorded",
-    "undone": "Undone"
+    "undone": "Undone",
+    "clock": {
+      "in": "Clocked in",
+      "breakStart": "Break started",
+      "breakEnd": "Back from break",
+      "out": "Clocked out"
+    },
+    "break": {
+      "confirmed": "AI break suggestion accepted",
+      "rejected": "AI break suggestion rejected"
+    }
+  },
+  "today": {
+    "title": "Today on site",
+    "noTracking": "No location is tracked. The foreman taps each time himself; the times are shown and logged with his name. In the demo a tap records a set time.",
+    "site": "Site",
+    "planned": "Preselected from the plan: {{reason}}",
+    "notPlanned": "Not the site the plan sends the crew to today. The foreman changes it only if the plan changed.",
+    "none": "Not clocked in yet",
+    "empty": "Nobody from this site in the crew today.",
+    "dur": "{{h}} h {{m}} min",
+    "total": "Day total: {{time}} ({{hours}} h), added to this week's hours.",
+    "undo": "Undo “{{step}}”",
+    "state": {
+      "off": "not in",
+      "working": "working",
+      "break": "on break",
+      "back": "back from break",
+      "out": "clocked out"
+    },
+    "step": {
+      "in": "In",
+      "breakStart": "Break",
+      "breakEnd": "Back",
+      "out": "Out"
+    },
+    "tap": {
+      "in": "Clock in",
+      "breakStart": "Start break",
+      "breakEnd": "Back from break",
+      "out": "Clock out"
+    },
+    "ai": {
+      "kind": "AI suggestion · break missing",
+      "text": "{{time}} of work and no break recorded. Suggestion: deduct the legal break.",
+      "reason": "German rules require a break ({{rule}}) and none was tapped today. The AI only suggests; the foreman decides, because the break may simply not have been tapped.",
+      "accept": "Deduct the break",
+      "reject": "No break deduction",
+      "accepted": "Break deducted",
+      "rejected": "No deduction, as the foreman decided",
+      "deducted": "The legal break was deducted from the day total."
+    }
   }
 }

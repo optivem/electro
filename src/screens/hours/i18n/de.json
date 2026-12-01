@@ -104,10 +104,67 @@
     "lead": "Jede Bestätigung, Änderung, Ablehnung und eingetragene Unterschrift, mit Uhrzeit und wer entschieden hat. Neueste zuerst.",
     "empty": "Noch keine Entscheidungen.",
     "office": "Büro",
-    "ai": { "confirmed": "Bestätigt", "rejected": "Abgelehnt" },
-    "rule": { "confirmed": "Mit Vermerk angenommen", "rejected": "Zur Korrektur zurück" },
+    "ai": {
+      "confirmed": "Bestätigt",
+      "rejected": "Abgelehnt"
+    },
+    "rule": {
+      "confirmed": "Mit Vermerk angenommen",
+      "rejected": "Zur Korrektur zurück"
+    },
     "edited": "Geändert und bestätigt",
     "signature": "Unterschrift der Bauleitung eingetragen",
-    "undone": "Rückgängig"
+    "undone": "Rückgängig",
+    "clock": {
+      "in": "Eingestempelt",
+      "breakStart": "Pause begonnen",
+      "breakEnd": "Aus der Pause zurück",
+      "out": "Ausgestempelt"
+    },
+    "break": {
+      "confirmed": "KI-Pausenvorschlag angenommen",
+      "rejected": "KI-Pausenvorschlag abgelehnt"
+    }
+  },
+  "today": {
+    "title": "Heute auf der Baustelle",
+    "noTracking": "Es wird kein Standort erfasst. Der Vorarbeiter tippt jedes Mal selbst; die Zeiten werden mit seinem Namen angezeigt und protokolliert. In der Demo erfasst ein Tipp eine feste Uhrzeit.",
+    "site": "Baustelle",
+    "planned": "Aus dem Einsatzplan vorgewählt: {{reason}}",
+    "notPlanned": "Nicht die Baustelle, zu der der Plan die Kolonne heute schickt. Der Vorarbeiter ändert sie nur, wenn sich der Plan geändert hat.",
+    "none": "Noch nicht eingestempelt",
+    "empty": "Heute niemand von dieser Baustelle in der Kolonne.",
+    "dur": "{{h}} Std. {{m}} Min.",
+    "total": "Tagessumme: {{time}} ({{hours}} h), in die Wochenstunden übernommen.",
+    "undo": "„{{step}}“ rückgängig",
+    "state": {
+      "off": "nicht da",
+      "working": "arbeitet",
+      "break": "in der Pause",
+      "back": "aus der Pause zurück",
+      "out": "ausgestempelt"
+    },
+    "step": {
+      "in": "Ein",
+      "breakStart": "Pause",
+      "breakEnd": "Zurück",
+      "out": "Aus"
+    },
+    "tap": {
+      "in": "Einstempeln",
+      "breakStart": "Pause beginnen",
+      "breakEnd": "Zurück aus der Pause",
+      "out": "Ausstempeln"
+    },
+    "ai": {
+      "kind": "KI-Vorschlag · Pause fehlt",
+      "text": "{{time}} Arbeit und keine Pause erfasst. Vorschlag: gesetzliche Pause abziehen.",
+      "reason": "Nach den deutschen Regeln ist eine Pause vorgeschrieben ({{rule}}), heute wurde keine getippt. Die KI schlägt nur vor; der Vorarbeiter entscheidet, denn die Pause kann nur nicht getippt worden sein.",
+      "accept": "Pause abziehen",
+      "reject": "Keine Pause abziehen",
+      "accepted": "Pause abgezogen",
+      "rejected": "Kein Abzug, vom Vorarbeiter so entschieden",
+      "deducted": "Die gesetzliche Pause wurde von der Tagessumme abgezogen."
+    }
   }
 }

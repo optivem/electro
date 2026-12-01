@@ -39,3 +39,21 @@
   table.stack-table.hr-regie tr { grid-template-areas: "party amount" "date date" "status status" "act act"; row-gap: 4px; }
   .hr-regie td.st-date { text-align: left; }
 }
+
+/* Today on site: one card per worker, big buttons for the four taps */
+.hr-sites { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.hr-sites button { min-height: var(--t-tap); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--t-border); background: var(--t-surface); color: var(--t-ink); font: inherit; font-size: 14px; cursor: pointer; }
+.hr-sites button[aria-pressed="true"] { border-color: var(--t-primary); color: var(--t-primary); font-weight: 600; }
+.hr-sites button:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+.hr-clocks { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.hr-clock { padding: 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-card); min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.hr-clock p { margin: 0; }
+.hr-clock-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.hr-times { display: flex; flex-wrap: wrap; gap: 4px 14px; font-variant-numeric: tabular-nums; }
+.hr-total { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.hr-clock-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.hr-clock-btns .btn { flex: 1 1 140px; min-height: var(--t-tap); }
+.hr-clock-btns .btn.link, .hr-clock-btns .btn[class*="link"] { flex: 0 1 auto; }
+.hr-brk { margin-top: 4px; padding: 10px; border: 1px dashed var(--t-border); border-radius: var(--t-radius-card); background: var(--t-bg); display: flex; flex-direction: column; gap: 6px; }
+.hr-brk p { margin: 0; }
+.hr-brk .ai-btns { justify-content: flex-start; }

@@ -8,6 +8,7 @@ import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { StackTable } from "@/module-template/StackTable";
 import { SuggestionQueue, type Suggestion } from "@/module-template/SuggestionQueue";
+import { ConfidenceChip } from "@/module-template/confidence";
 import { DecisionButtons } from "@/module-template/DecisionButtons";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisions, type Decision, type Decisions, type DecisionsState, type LogEntry, type Persist } from "@/module-template/useDecisions";
@@ -16,16 +17,21 @@ import { useRole } from "@/lib/useRole";
 import { RoleNote, useGate } from "@/module-template/RoleNote";
 import { langOf, localeOf } from "@/i18n";
 import type { HomeDto, HoursDto, Text } from "@/lib/contracts";
-import type { HoursData, HoursNote, RegieWork } from "./data";
-import { clock, dayFlags, dayMonth, daysOverTen, regieAmount, regieStatus, restBefore, signatureLate, weekTotal, type RegieStatus } from "./logic";
+import { CLOCK_STEPS, type ClockStep, type HoursData, type HoursNote, type RegieWork } from "./data";
+import type { SiteId } from "@/screens/home/data";
+import { breakMissing, clock, clockState, dayFlags, dayMonth, daysOverTen, hm, nextSteps, regieAmount, regieStatus, restBefore, signatureLate, weekTotal, workedHours, type RegieStatus } from "./logic";
 import "./style.css";
 
 /** `note`: a decision on an AI note or a rule hit; `signature`: the office records that the supervisor's signature came back. */
-type Meta = { kind: "note" | "signature"; ref: string; edited?: string };
+type Meta = { kind: "note" | "signature" | "clock" | "break"; ref: string; edited?: string; step?: ClockStep };
 type Decide = (id: string, action: "confirmed" | "rejected" | "undone", meta: Meta, reason?: number) => void;
 type Home = HomeDto["data"];
 
 const sigId = (regie: string) => `sig-${regie}`;
+const clockId = (worker: string, step: ClockStep) => `clk-${worker}-${step}`;
+const breakId = (worker: string) => `brk-${worker}`;
+/** Confidence of the AI's break suggestion: the rule is simple, but a break may have been taken without being tapped. */
+const BREAK_CONF = 92;
 const status = (d: Decisions, id: string) => (d[id]?.action === "confirmed" ? "accepted" : d[id]?.action === "rejected" ? "rejected" : null);
 
 function useFmt() {
@@ -61,11 +67,33 @@ function derive(data: HoursData, decisions: Decisions, log: LogEntry<Meta>[]) {
     const edited = draft ? log.find((e) => e.id === draft.id && e.meta?.edited)?.meta.edited : undefined;
     return { r, st, sent: confirmed(draft?.id), recorded: confirmed(sigId(r.id)), edited };
   });
-  const over = daysOverTen(data.workers, data.rules);
+  // The day's clocked hours feed the week: a worker clocked out replaces the planned hours of today.
+  const workers = data.workers.map((w) => {
+    const c = data.today.times[w.worker];
+    const steps = CLOCK_STEPS.filter((st) => confirmed(clockId(w.worker, st)));
+    if (!c || !steps.includes("out")) return w;
+    const hours = [...w.hours];
+    const start = [...w.start];
+    hours[data.today.day] = workedHours(c, steps, data.rules, confirmed(breakId(w.worker)));
+    start[data.today.day] = c.in;
+    return { ...w, hours, start };
+  });
+  const over = daysOverTen(workers, data.rules);
   const ruleNote = (worker: string, day: number) => data.notes.find((n) => n.kind === "rule" && n.ref === worker && n.day === day);
   const overOpen = over.filter((o) => { const n = ruleNote(o.worker, o.day); return !n || !decisions[n.id]; });
   const sum = (st: RegieStatus) => regie.filter((x) => x.st === st);
   return {
+    workers,
+    clocks: data.workers.flatMap((w) => {
+      const times = data.today.times[w.worker];
+      if (!times) return [];
+      const steps = CLOCK_STEPS.filter((st) => confirmed(clockId(w.worker, st)));
+      const state = clockState(steps);
+      const suggest = breakMissing(times, steps, data.rules);
+      const accepted = confirmed(breakId(w.worker));
+      const worked = state === "out" ? workedHours(times, steps, data.rules, accepted) : null;
+      return [{ w, times, steps, state, suggest, accepted, worked }];
+    }),
     regie,
     waiting: sum("waiting"),
     signed: sum("signed"),
@@ -96,11 +124,82 @@ function Kpis({ data, d }: { data: HoursData; d: Derived }) {
   );
 }
 
-function Week({ data, home }: { data: HoursData; home: Home }) {
+/** "Today on site": the foreman taps in, break, back, out per worker. Times are shown and logged with who; no location is tracked. */
+function Today({ data, home, d, decisions, decide }: { data: HoursData; home: Home; d: Derived; decisions: Decisions; decide: Decide }) {
+  const { t } = useTranslation("hours");
+  const { tx, num } = useFmt();
+  const [site, setSite] = useState<SiteId>(data.today.site);
+  const crew = d.clocks.filter((c) => c.w.site === site);
+  const dur = (h: number) => { const x = hm(h); return t("today.dur", { h: x.h, m: String(x.m).padStart(2, "0") }); };
+  const rule = `${Math.round(data.rules.breaks[0].hours * 60)} min / ${data.rules.breaks[0].over} h`;
+  return (
+    <div className="card" data-testid="today">
+      <h3>{t("today.title")}</h3>
+      <p className="muted small" data-testid="no-tracking">{t("today.noTracking")}</p>
+      <div className="hr-sites" role="group" aria-label={t("today.site")}>
+        {home.sites.map((s) => (
+          <button key={s.id} type="button" aria-pressed={site === s.id} data-testid={`today-site-${s.id}`} onClick={() => setSite(s.id as SiteId)}>{siteLabel(home, s.id, tx)}</button>
+        ))}
+      </div>
+      <p className="small" data-testid="today-reason">{site === data.today.site ? t("today.planned", { reason: tx(data.today.reason) }) : t("today.notPlanned")}</p>
+      <ul className="hr-clocks">
+        {crew.map(({ w, times, steps, state, suggest, accepted, worked }) => {
+          const last = steps[steps.length - 1];
+          const meta = (step: ClockStep): Meta => ({ kind: "clock", ref: w.worker, step });
+          const bMeta: Meta = { kind: "break", ref: w.worker };
+          const flags = worked !== null ? dayFlags({ ...w, hours: w.hours.map((h, i) => (i === data.today.day ? worked : h)), start: w.start.map((x, i) => (i === data.today.day ? times.in : x)) }, data.today.day, data.week.days, data.rules) : [];
+          const bAct = decisions[breakId(w.worker)]?.action;
+          const bDec = bAct === "confirmed" ? "accepted" : bAct === "rejected" ? "rejected" : null;
+          return (
+            <li key={w.worker} className="hr-clock" data-testid={`clock-${w.worker}`}>
+              <div className="hr-clock-head">
+                <b>{personName(home, w.worker, tx)}</b>
+                <span className={`tag ${state === "out" ? "ok" : state === "off" ? "" : "info"}`}>{t(`today.state.${state}`)}</span>
+              </div>
+              <p className="small hr-times">
+                {steps.length === 0 ? <span className="muted">{t("today.none")}</span> : steps.map((st) => <span key={st}>{t(`today.step.${st}`)} <b>{clock(times[st])}</b></span>)}
+              </p>
+              {worked !== null && (
+                <p className="small hr-total" data-testid={`day-${w.worker}`}>
+                  {t("today.total", { time: dur(worked), hours: num(worked) })}
+                  {flags.map((f) => <span key={f} className={`tag ${f === "over" ? "bad" : "warn"}`}>{t(`flagShort.${f}`)}</span>)}
+                </p>
+              )}
+              <div className="hr-clock-btns">
+                {nextSteps(state).map((st) => (
+                  <Button key={st} variant={st === "out" ? "ok" : undefined} data-testid={`tap-${w.worker}-${st}`} onClick={() => decide(clockId(w.worker, st), "confirmed", meta(st))}>{t(`today.tap.${st}`)}</Button>
+                ))}
+                {last && <Button variant="link" data-testid={`untap-${w.worker}`} onClick={() => decide(clockId(w.worker, last), "undone", meta(last))}>{t("today.undo", { step: t(`today.step.${last}`) })}</Button>}
+              </div>
+              {suggest && (
+                <div className="hr-brk" data-testid={`brk-${w.worker}`}>
+                  <div className="ai-kind">{t("today.ai.kind")} <ConfidenceChip value={BREAK_CONF} /> <small className="muted">{BREAK_CONF}%</small></div>
+                  <p>{t("today.ai.text", { time: dur(times.out - times.in) })}</p>
+                  <p className="muted small">{t("ai.why", { reason: t("today.ai.reason", { rule }) })}</p>
+                  <DecisionButtons
+                    decision={bDec}
+                    labels={{ accept: t("today.ai.accept"), reject: t("today.ai.reject"), undo: t("common:template.undo"), accepted: t("today.ai.accepted"), rejected: t("today.ai.rejected") }}
+                    onAccept={() => decide(breakId(w.worker), "confirmed", bMeta)}
+                    onReject={() => decide(breakId(w.worker), "rejected", bMeta)}
+                    onUndo={() => decide(breakId(w.worker), "undone", bMeta)}
+                  />
+                  {accepted && <p className="muted small">{t("today.ai.deducted")}</p>}
+                </div>
+              )}
+            </li>
+          );
+        })}
+        {crew.length === 0 && <li className="muted small">{t("today.empty")}</li>}
+      </ul>
+    </div>
+  );
+}
+
+function Week({ data, home, workers }: { data: HoursData; home: Home; workers: HoursData["workers"] }) {
   const { t } = useTranslation("hours");
   const { tx, num, weekday } = useFmt();
   const { days } = data.week;
-  const rows = data.workers.map((w) => {
+  const rows = workers.map((w) => {
     const flags = days.map((_, i) => dayFlags(w, i, days, data.rules));
     const all = [...new Set(flags.flat())];
     return {
@@ -313,11 +412,15 @@ function Hours({ dto, home }: { dto: HoursDto; home: Home }) {
   const decide: Decide = (id, action, meta, reason) => put(id, action, meta, reason);
   const d = derive(data, decisions, log);
   const { who } = useRole();
+  const nameOf = (id: string) => home.people.find((p) => p.id === id);
 
   const rows: AuditRow[] = log.map((e, i) => {
     const note = data.notes.find((n) => n.id === e.id);
+    const person = e.meta?.kind === "clock" || e.meta?.kind === "break" ? nameOf(e.meta.ref) : undefined;
     const label =
       e.action === "undone" ? t("log.undone")
+      : e.meta?.kind === "clock" ? t(`log.clock.${e.meta.step}`)
+      : e.meta?.kind === "break" ? t(`log.break.${e.action}`)
       : e.meta?.kind === "signature" ? t("log.signature")
       : e.meta?.edited ? t("log.edited")
       : t(`log.${note?.kind === "rule" ? "rule" : "ai"}.${e.action}`);
@@ -326,7 +429,8 @@ function Hours({ dto, home }: { dto: HoursDto; home: Home }) {
       time: e.at.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }),
       action: e.action,
       actionLabel: label,
-      title: note ? tx(note.title) : e.meta?.ref ?? e.id,
+      title: person ? tx(person.name) : note ? tx(note.title) : e.meta?.ref ?? e.id,
+      subject: e.meta?.kind === "clock" && e.meta.step ? `${t(`today.step.${e.meta.step}`)} ${clock(data.today.times[e.meta.ref as keyof typeof data.today.times]![e.meta.step])}` : undefined,
       by: who(e.by) ?? t("log.office"),
       reason: e.action === "rejected" && e.reason !== undefined ? t(`ai.rejectWhy.${e.reason}`) : undefined,
     };
@@ -335,7 +439,7 @@ function Hours({ dto, home }: { dto: HoursDto; home: Home }) {
   const kpis = <Kpis data={data} d={d} />;
 
   const steps = [
-    { label: t("steps.week"), render: () => (<>{kpis}<Week data={data} home={home} /><RuleNotes data={data} decisions={decisions} decide={decide} />{audit}<StepActions /></>) },
+    { label: t("steps.week"), render: () => (<>{kpis}<Today data={data} home={home} d={d} decisions={decisions} decide={decide} /><Week data={data} home={home} workers={d.workers} /><RuleNotes data={data} decisions={decisions} decide={decide} />{audit}<StepActions /></>) },
     { label: t("steps.regie"), render: () => (<>{kpis}<Regie data={data} home={home} d={d} decide={decide} />{audit}<StepActions /></>) },
     {
       label: t("steps.ai"),

@@ -67,3 +67,59 @@ test('/hours: the AI draft is edited by the office, never sent by the AI', async
   await expect(page.getByTestId('kpi-waiting')).toHaveText('812 €');
   await expect(page.locator('.audit li')).toHaveCount(2);
 });
+
+test('/hours: the foreman clocks a worker in, on break, back and out; the day total feeds the week and the rules', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/hours?lang=en&theme=light#step-1');
+  const today = page.getByTestId('today');
+  await expect(today).toBeVisible();
+  await expect(page.getByTestId('no-tracking')).toContainText('No location is tracked');
+  await expect(page.getByTestId('today-reason')).toContainText('Preselected from the plan');
+  await expect(page.getByTestId('kpi-over')).toHaveText('2');
+  const marko = page.getByTestId('clock-marko');
+  await expect(marko).toContainText('Not clocked in yet');
+  await page.getByTestId('tap-marko-in').click();
+  await expect(marko).toContainText('06:30');
+  await page.getByTestId('tap-marko-breakStart').click();
+  await page.getByTestId('tap-marko-breakEnd').click();
+  await expect(marko).toContainText('11:30');
+  await expect(marko).toContainText('12:00');
+  await page.getByTestId('tap-marko-out').click();
+  await expect(page.getByTestId('day-marko')).toContainText('11 h 00 min');
+  await expect(page.getByTestId('day-marko')).toContainText('over 10 h');
+  // Friday of the weekly table now shows the clocked 11 h and the open >10 h days grew.
+  await expect(page.locator('.hr-week')).toContainText('11');
+  await expect(page.getByTestId('kpi-over')).toHaveText('3');
+  const log = page.locator('.audit li');
+  await expect(log).toHaveCount(4);
+  await expect(log.first()).toContainText('Clocked out');
+  await expect(log.first()).toContainText('Marko P.');
+  await expectNoHorizontalScroll(page);
+
+  // Undo takes the last tap back and logs it.
+  await page.getByTestId('untap-marko').click();
+  await expect(page.getByTestId('kpi-over')).toHaveText('2');
+  await expect(log).toHaveCount(5);
+
+  await page.reload();
+  await expect(page.getByTestId('clock-marko')).toContainText('back from break');
+  expect(errors).toEqual([]);
+});
+
+test('/hours: a day over 6 h with no break gets an AI suggestion that the foreman decides', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/hours?lang=en&theme=dark#step-1');
+  await page.getByTestId('today-site-P2').click();
+  await expect(page.getByTestId('today-reason')).toContainText('Not the site');
+  await page.getByTestId('tap-ivan-in').click();
+  await page.getByTestId('tap-ivan-out').click();
+  const brk = page.getByTestId('brk-ivan');
+  await expect(brk).toContainText('92%');
+  await expect(brk).toContainText('Why:');
+  await expect(page.getByTestId('day-ivan')).toContainText('9 h 00 min');
+  await brk.getByRole('button', { name: 'Deduct the break' }).click();
+  await expect(page.getByTestId('day-ivan')).toContainText('8 h 30 min');
+  await expect(page.locator('.audit li').first()).toContainText('AI break suggestion accepted');
+  await expectNoHorizontalScroll(page);
+});

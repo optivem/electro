@@ -39,6 +39,21 @@ export interface HoursNote {
   reason: Text;
 }
 
+/** The four clock taps of a working day, in order; the break is optional. */
+export const CLOCK_STEPS = ["in", "breakStart", "breakEnd", "out"] as const;
+export type ClockStep = (typeof CLOCK_STEPS)[number];
+/** The times a tap records in the demo (hours after midnight): the demo has no real clock and no location tracking. */
+export type ClockTimes = Record<ClockStep, number>;
+
+export interface TodayOnSite {
+  /** Index into `week.days` of the day being clocked. */
+  day: number;
+  /** The site the plan sends the crew to today, and why. */
+  site: SiteId;
+  reason: Text;
+  times: Partial<Record<PersonId, ClockTimes>>;
+}
+
 export interface HoursData {
   /** What the screen will show, in order (words under plan.<key> in this screen's i18n). */
   plan: PlanKey[];
@@ -52,6 +67,7 @@ export interface HoursData {
   /** A regie report turns red after this many days without a signature. */
   redAfterDays: number;
   notes: HoursNote[];
+  today: TodayOnSite;
   /** Hours of office work saved this week (the team's estimate). */
   savedHoursWeek: number;
   /** Items waiting for a person's decision (counted in "needs attention"). */
@@ -124,6 +140,20 @@ export const DATA: HoursData = {
   ],
   redAfterDays: 3,
   notes: NOTES,
+  today: {
+    day: 4,
+    site: "P1",
+    reason: { en: "The plan sends Marko P.'s crew to P1 Leipzig today: floor boards, 2 people on site.", de: "Der Einsatzplan schickt die Kolonne von Marko P. heute nach P1 Leipzig: Etagenverteiler, 2 Personen vor Ort.", sr: "Распоред шаље екипу Марка П. данас на P1 Лајпциг: развод по спратовима, 2 особе на градилишту." },
+    times: {
+      marko: { in: 6.5, breakStart: 11.5, breakEnd: 12, out: 18 },
+      stefan: { in: 7, breakStart: 12, breakEnd: 12.5, out: 15.5 },
+      nenad: { in: 7, breakStart: 12, breakEnd: 12.5, out: 16.5 },
+      ivan: { in: 7, breakStart: 12, breakEnd: 12.5, out: 16 },
+      dejan: { in: 7, breakStart: 12, breakEnd: 12.5, out: 17.5 },
+      milos: { in: 7, breakStart: 12, breakEnd: 12.5, out: 15.5 },
+      petar: { in: 7, breakStart: 11.5, breakEnd: 12, out: 14.5 },
+    },
+  },
   savedHoursWeek: 5,
   queue: NOTES.map((n) => ({ id: n.id })),
 };

@@ -1,5 +1,5 @@
 // Pure rules of this screen, kept out of the components so they can be read and tested on their own.
-import type { HoursData, RegieWork, WorkerWeek } from "./data";
+import type { ClockStep, ClockTimes, HoursData, RegieWork, WorkerWeek } from "./data";
 
 type Rules = HoursData["rules"];
 
@@ -54,3 +54,26 @@ export const clock = (h: number) => `${String(Math.floor(h)).padStart(2, "0")}:$
 
 /** "2026-11-27" -> "27.11." */
 export const dayMonth = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
+
+/** What the foreman can tap next for one worker, from the steps already recorded. The break is optional. */
+export type ClockState = "off" | "working" | "break" | "back" | "out";
+export const clockState = (done: ClockStep[]): ClockState =>
+  done.includes("out") ? "out" : done.includes("breakEnd") ? "back" : done.includes("breakStart") ? "break" : done.includes("in") ? "working" : "off";
+
+/** The buttons for a state, in order: in -> break -> back -> out (a break may be skipped). */
+export const nextSteps = (state: ClockState): ClockStep[] =>
+  state === "off" ? ["in"] : state === "working" ? ["breakStart", "out"] : state === "break" ? ["breakEnd"] : state === "back" ? ["out"] : [];
+
+/** Hours worked in the day: clocked time minus the break taken, or minus the legal break when the foreman accepted the AI's suggestion. */
+export function workedHours(t: ClockTimes, steps: ClockStep[], rules: Rules, breakAccepted: boolean) {
+  const gross = t.out - t.in;
+  const taken = steps.includes("breakStart") && steps.includes("breakEnd") ? t.breakEnd - t.breakStart : breakAccepted ? breakFor(gross, rules) : 0;
+  return gross - taken;
+}
+
+/** The AI's break suggestion: a day over 6 h clocked out with no break recorded. */
+export const breakMissing = (t: ClockTimes, steps: ClockStep[], rules: Rules) =>
+  steps.includes("out") && !steps.includes("breakStart") && breakFor(t.out - t.in, rules) > 0;
+
+/** 7.5 -> "7 h 30 min" parts for display. */
+export const hm = (h: number) => ({ h: Math.floor(h + 1e-9), m: Math.round((h % 1) * 60) });
