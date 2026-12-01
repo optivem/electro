@@ -49,5 +49,33 @@
       "inbox": "Posteingang: Zuordnung offen",
       "progress": "Fortschrittsschätzungen zu bestätigen"
     }
+  },
+  "myDay": {
+    "title": "Mein Tag",
+    "open": "Offen: {{n}}",
+    "crew": "Kolonne: {{names}} ({{n}} vor Ort)",
+    "items": {
+      "defects": "Mängel, die ich schließen muss (mit Foto)",
+      "briefing": "Sicherheitsunterweisung bestätigen",
+      "report": "Bautagebuch von heute",
+      "reportDraft": "Bautagebuch von heute: Entwurf wartet auf mich"
+    }
+  },
+  "overview": {
+    "title": "Überblick",
+    "sites": "Alle Baustellen auf einen Blick",
+    "decisions": "Entscheidungen, die auf mich warten",
+    "money": "Offenes Geld",
+    "watch": "Im Blick",
+    "items": {
+      "nachtraege": "Nachträge freizugeben",
+      "handovers": "Abnahmen zu unterschreiben",
+      "tests": "Prüfprotokolle freizugeben",
+      "regie": "Regiearbeiten nicht unterschrieben",
+      "unbilled": "Noch nicht abrechenbare Stunden",
+      "papers": "Unterlagen, die vor der Reise ablaufen",
+      "late": "Verspätete Bautagebücher",
+      "saved": "Diesen Monat gesparte Stunden"
+    }
   }
 }

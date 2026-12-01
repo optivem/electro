@@ -11,3 +11,19 @@
 .hm-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--t-radius-btn); background: var(--t-primary-subtle); color: var(--t-primary); }
 .hm-ico svg { width: 20px; height: 20px; }
 .tile.hm-card:hover .hm-ico { color: var(--t-ink); }
+
+/* Phones: the guard note as a compact chip under the one-line lead, so the KPI tiles show without scrolling. */
+@media (max-width: 899px) {
+  .guard.hm-guard { display: inline-block; font-size: 13px; line-height: 1.35; padding: 4px 10px; margin-bottom: 12px; border-radius: var(--t-radius-chip); border-left-width: 3px; }
+  .home-kpis { margin-top: 0; }
+}
+
+/* The role's own block: "My day" (field roles) and the project lead's overview. */
+.hm-role-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-bottom: 8px; }
+.hm-role-head h2 { margin: 0; }
+.hm-site { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 8px 12px; margin-bottom: 6px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); color: var(--t-ink); text-decoration: none; overflow-wrap: anywhere; }
+.hm-site:hover, .hm-glance a:hover { border-color: var(--t-primary); background: var(--t-primary-subtle); }
+.hm-site-name { font-weight: 600; }
+.hm-sub { font-size: 14px; color: var(--t-muted); margin: 14px 0 6px; }
+.hm-glance { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.hm-glance a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); color: var(--t-ink); text-decoration: none; overflow-wrap: anywhere; }

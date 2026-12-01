@@ -1,9 +1,11 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ApiScreen } from "@/components/ApiScreen";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { NeedsAttention } from "@/module-template/NeedsAttention";
 import { TechAdminQueue } from "./TechAdminQueue";
+import { RoleHome } from "./RoleHome";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { StackTable } from "@/module-template/StackTable";
 import { api } from "@/lib/api";
@@ -54,6 +56,40 @@ function TodaySites({ data }: { data: HomeDto["data"] }) {
   );
 }
 
+/**
+ * The page head of home: tagline, title and lead. Below 900px the lead shows one line with a More/Less toggle,
+ * like the module screens' page head; the toggle only appears when the line is actually cut off.
+ */
+function HomeHead({ title, lead }: { title: string; lead: string }) {
+  const common = useTranslation().t;
+  const [open, setOpen] = useState(false);
+  const leadRef = useRef<HTMLParagraphElement>(null);
+  const [clipped, setClipped] = useState(false);
+  useLayoutEffect(() => {
+    const el = leadRef.current;
+    if (!el || open) return;
+    const check = () => setClipped(el.scrollHeight > el.clientHeight + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [open, lead]);
+  return (
+    <header className="page-head">
+      <div className="page-head-text">
+        <div className="eyebrow">{common("tagline")}</div>
+        <h1>{title}</h1>
+        <div className={`lead-wrap${open ? " open" : ""}`}>
+          <p className="lead" ref={leadRef}>{lead}</p>
+          {(clipped || open) && <button type="button" className="lead-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+            {common(open ? "leadLess" : "leadMore")}
+          </button>}
+        </div>
+      </div>
+    </header>
+  );
+}
+
 /** Area header on home: its line icon (decorative) and name. */
 function AreaTitle({ area, label }: { area: Area; label: string }) {
   const Icon = AREA_ICONS[area];
@@ -71,14 +107,8 @@ function HomeScreen({ dto }: { dto: HomeDto }) {
   return (
     <>
       <main>
-        <header className="page-head">
-          <div className="page-head-text">
-            <div className="eyebrow">{common("tagline")}</div>
-            <h1>{title}</h1>
-            <p className="lead">{t("lead")}</p>
-          </div>
-        </header>
-        <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
+        <HomeHead title={title} lead={t("lead")} />
+        <ResponsibleAiNote className="hm-guard">{t("guard")}</ResponsibleAiNote>
         <div className="home-kpis">
           <KpiTiles items={[
             { label: t("kpi.sites"), value: int(sites) },
@@ -87,6 +117,7 @@ function HomeScreen({ dto }: { dto: HomeDto }) {
             { label: t("kpi.saved"), value: int(dto.data.savedHoursMonth), unit: "h", tone: "good" },
           ]} />
         </div>
+        <RoleHome home={dto.data} />
         <TodaySites data={dto.data} />
         <TechAdminQueue />
         <NeedsAttention />

@@ -49,5 +49,33 @@
       "inbox": "Inbox items to route",
       "progress": "Progress estimates to confirm"
     }
+  },
+  "myDay": {
+    "title": "My day",
+    "open": "To do: {{n}}",
+    "crew": "Crew: {{names}} ({{n}} on site)",
+    "items": {
+      "defects": "Defects I have to close (with photo)",
+      "briefing": "Safety briefing to confirm",
+      "report": "Today's site diary",
+      "reportDraft": "Today's site diary: draft waiting for me"
+    }
+  },
+  "overview": {
+    "title": "Overview",
+    "sites": "All sites at a glance",
+    "decisions": "Decisions waiting for me",
+    "money": "Money waiting",
+    "watch": "Watch",
+    "items": {
+      "nachtraege": "Change orders (Nachträge) to approve",
+      "handovers": "Handovers to sign",
+      "tests": "Test reports to release",
+      "regie": "Extra work (Regie) not signed",
+      "unbilled": "Hours not billable yet",
+      "papers": "Papers expiring before travel",
+      "late": "Late site diaries",
+      "saved": "Hours saved this month"
+    }
   }
 }
