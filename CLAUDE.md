@@ -4,6 +4,8 @@ Phone-first demo app for an invented electrical contractor, "Волтана д.�
 
 Vite + React + TypeScript, React Router, i18next (Serbian Cyrillic default, German), Tailwind 4 + Radix + shadcn-style `src/components/ui/`, Mock Service Worker for the demo API. Architecture and shared parts: [`docs/components.md`](docs/components.md). Constraints for every screen: [`docs/demo-constraints.md`](docs/demo-constraints.md).
 
+This repo follows the demo-app standard in [optivem/demo](https://github.com/optivem/demo#the-demo-app-standard).
+
 ## Rules
 
 - **Work on `main` only.** No feature branches, no pull requests.
