@@ -1,0 +1,2 @@
+/* Styles of the automation-map screen only; shared parts are in src/styles/. */
+[data-plan="automation-map"] { max-width: 760px; }

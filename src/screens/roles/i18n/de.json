@@ -1,0 +1,8 @@
+{
+  "lead": "Wer in der Anwendung was darf, nach Rolle.",
+  "guard": "Der KI-Assistent schlägt vor; senden, unterschreiben und freigeben tut immer ein Mensch.",
+  "plan": {
+    "matrix": "Wer was darf: Elektriker, Vorarbeiter, Büro, Projektleitung, KI-Assistent",
+    "ai": "Die KI hat kein Recht zu senden, zu unterschreiben oder freizugeben"
+  }
+}

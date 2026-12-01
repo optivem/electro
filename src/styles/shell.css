@@ -1,0 +1,42 @@
+/* App shell: top bar + drawer on phones, left sidebar from 900px. Chrome is dark graphite with the yellow accent line. */
+.shell { min-height: 100vh; }
+
+.topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: var(--t-chrome); color: var(--t-chrome-ink); border-bottom: 3px solid var(--t-accent); }
+
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; color: inherit; text-decoration: none; }
+.brand:hover { color: inherit; }
+.brand-mark { flex: none; width: 14px; height: 22px; background: var(--t-accent); clip-path: polygon(60% 0, 0 58%, 45% 58%, 30% 100%, 100% 38%, 55% 38%); }
+.brand-name { font-weight: 700; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.icon-btn { min-width: var(--t-tap); min-height: var(--t-tap); display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: var(--t-radius-btn); background: transparent; color: var(--t-chrome-ink); font-size: 20px; }
+.icon-btn:hover { background: var(--t-chrome-hover); }
+
+.toggles { display: flex; align-items: center; gap: 4px; flex: none; }
+.segmented { display: inline-flex; border: 1px solid var(--t-chrome-muted); border-radius: var(--t-radius-btn); overflow: hidden; }
+.segmented button { min-width: var(--t-tap); min-height: var(--t-tap); border: 0; background: transparent; color: var(--t-chrome-ink); font-weight: 600; font-size: 14px; }
+.segmented button[aria-pressed="true"] { background: var(--t-accent); color: var(--t-on-accent); }
+
+.sidebar { display: none; }
+.sidebar-brand { flex: none; padding: 16px; border-bottom: 3px solid var(--t-accent); }
+.sidebar-footer { margin-top: auto; padding: 12px 16px; border-top: 1px solid var(--t-chrome-hover); }
+
+.nav { display: flex; flex-direction: column; padding: 8px; }
+.nav-group { margin-top: 12px; }
+.nav-group-title { padding: 4px 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--t-chrome-muted); }
+.nav-link { display: flex; align-items: center; min-height: var(--t-tap); padding: 0 12px; border-radius: var(--t-radius-btn); border-left: 3px solid transparent; color: var(--t-chrome-ink); text-decoration: none; overflow-wrap: anywhere; hyphens: auto; }
+.nav-link:hover { background: var(--t-chrome-hover); color: var(--t-chrome-ink); }
+.nav-link.active { background: var(--t-chrome-active); border-left-color: var(--t-accent); font-weight: 600; }
+
+.drawer-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, .5); }
+.drawer { position: fixed; z-index: 21; top: 0; bottom: 0; left: 0; width: min(300px, 85vw); overflow-y: auto; background: var(--t-chrome); color: var(--t-chrome-ink); }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 16px; border-bottom: 3px solid var(--t-accent); }
+.drawer-head h2 { margin: 0; font-size: 16px; min-width: 0; }
+
+.content { min-width: 0; }
+
+@media (min-width: 900px) {
+  .topbar, .drawer-backdrop, .drawer { display: none; }
+  .sidebar { position: fixed; top: 0; bottom: 0; left: 0; width: 248px; display: flex; flex-direction: column; overflow-y: auto; background: var(--t-chrome); color: var(--t-chrome-ink); }
+  .content { margin-left: 248px; }
+  .content main { padding: 32px 40px 48px; }
+}

@@ -1,0 +1,10 @@
+{
+  "lead": "Stunden, Regiearbeiten und Geld, das auf die Unterschrift des Kunden wartet.",
+  "guard": "Die KI bereitet den Entwurf vor; das Büro prüft und verschickt. Wartezeit ist nur mit schriftlicher Anzeige abrechenbar.",
+  "plan": {
+    "week": "Wochenstunden je Arbeiter nach dem deutschen Arbeitszeitrecht",
+    "regie": "Regiearbeiten: Stunden, € und wie lange sie auf die Unterschrift des Kunden warten",
+    "draft": "KI-Entwurf des Regieberichts aus den Bautagebüchern",
+    "kpis": "Kennzahlen: € wartet auf Unterschrift, bereit zur Rechnung, Tage über 10 Stunden"
+  }
+}

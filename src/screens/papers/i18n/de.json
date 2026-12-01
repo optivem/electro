@@ -1,0 +1,10 @@
+{
+  "lead": "Die Unterlagen jedes Arbeiters und ihre Fristen an einem Ort.",
+  "guard": "Die KI liest Daten und warnt; wer reist, entscheidet ein Mensch. Die Liste ist ein Beispiel, keine Rechtsberatung.",
+  "plan": {
+    "matrix": "Tabelle Arbeiter × Unterlagen: Pass, Visum, Versicherungsbescheinigung, Anmeldung, Unterweisung, Arztbescheinigung",
+    "expiry": "Warnung 30 Tage vor Ablauf, rot bei fehlend oder abgelaufen",
+    "scan": "Die KI liest Daten aus Scans, mit Konfidenz",
+    "actions": "Aktionen: Verlängerung starten, Ersatz planen, von der Baustelle abziehen"
+  }
+}

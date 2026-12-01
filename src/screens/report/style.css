@@ -1,0 +1,2 @@
+/* Styles of the report screen only; shared parts are in src/styles/. */
+[data-plan="report"] { max-width: 760px; }

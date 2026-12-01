@@ -1,6 +1,8 @@
 # Electro
 
-Phone-first demo app for an invented electrical contractor, "Волтана д.о.о.": Serbian electricians on German construction sites, back office in Serbia. Vite + React + TypeScript, React Router, plain CSS, i18next (Serbian Cyrillic default, German).
+Phone-first demo app for an invented electrical contractor, "Волтана д.о.о.": Serbian electricians on German construction sites, back office in Serbia. The site talks Serbian, the customer reads German; the AI drafts, people decide.
+
+Vite + React + TypeScript, React Router, i18next (Serbian Cyrillic default, German), Tailwind 4 + Radix + shadcn-style `src/components/ui/`, Mock Service Worker for the demo API. Architecture and shared parts: [`docs/components.md`](docs/components.md). Constraints for every screen: [`docs/demo-constraints.md`](docs/demo-constraints.md).
 
 ## Rules
 
@@ -12,15 +14,22 @@ Phone-first demo app for an invented electrical contractor, "Волтана д.�
   - Every decision (accept, edit, reject) is **logged** with who decided and when.
   - The AI never sends anything to a customer, never signs, and never decides who travels.
 
+## Architecture
+
+- **Screens:** one folder per module, `src/screens/<slug>/` with `index.tsx`, `data.ts`, `logic.ts`, `style.css`, `i18n/sr.json` and `i18n/de.json` (namespace = folder name). Folders are discovered as routes (`src/router-data.ts`); the slug is the URL, `home` is `/`.
+- **Registry:** `src/registry/modules.ts` lists every module with its area (`field` Терен, `office` Канцеларија, `planning` Планирање) and drives the sidebar, the drawer and the home tiles.
+- **Data:** a screen never imports its `data.ts`; it reads `GET /api/<slug>` through `api` (`src/lib/api.ts`) and `ApiScreen` / `useApi`. Decisions go to `POST /api/<slug>/decisions`. MSW answers in the browser (`src/mocks/`) and keeps state in localStorage.
+- **Shared parts:** use `src/module-template/` (PageHead, ModulePage, KpiTiles, StackTable, SuggestionQueue, confidence, DecisionButtons, useDecisions, AuditLog, ValidationIssue, ...) before writing a new component.
+- **Strings:** shared ones in `src/locales/common/{sr,de}.json`, the rest in the screen's JSON. Both languages, always. Serbian in Cyrillic.
+
 ## Conventions
 
 - Phone first: design at 360px, then widen. Tap targets at least 44px. No horizontal scroll at 360px.
-- Phones: top bar with a menu drawer. Desktop (>= 900px): left sidebar with the groups Терен, Канцеларија, Планирање.
-- Colours: graphite and deep blue, one safety-yellow accent. Use the CSS tokens in `src/styles.css`; every screen must work in light and dark.
-- Every user-facing string goes through i18next, with both `src/i18n/sr.ts` and `src/i18n/de.ts` filled in.
+- Phones: top bar with a menu drawer. Desktop (>= 900px): left sidebar with the areas from the registry.
+- Colours: graphite and deep blue, one safety-yellow accent. Use only the `--t-*` tokens in `src/styles/theme.css`; every screen must work in light and dark.
 - Language and theme are stored in localStorage and can be set with `?lang=sr|de&theme=light|dark`.
-- New route: add it to `src/routes.ts`, `src/App.tsx` if it needs its own page, both translation files, and `tests/smoke.spec.ts`.
+- New module: follow "Adding a module" in `docs/components.md` (registry, screen folder, API entry, seed, smoke test).
 
 ## Gate before every push
 
-`npm run build` and `npm test` (Playwright smoke test) must pass.
+`npm run build` (runs `scripts/check-i18n.mjs`, then `tsc` and `vite build`) and `npm test` (Playwright smoke test) must pass.

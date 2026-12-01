@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
+// One entry per screen: "/" plus every slug in src/registry/modules.ts (the slug is the URL).
+
 const routes: { path: string; sr: string; de: string }[] = [
   { path: '/', sr: 'Почетна', de: 'Start' },
   { path: '/report', sr: 'Дневни извештај', de: 'Bautagebuch' },
@@ -7,7 +9,7 @@ const routes: { path: string; sr: string; de: string }[] = [
   { path: '/tests', sr: 'Мерења и записник', de: 'Messungen und Prüfprotokoll' },
   { path: '/defects', sr: 'Недостаци', de: 'Mängel' },
   { path: '/papers', sr: 'Папири радника', de: 'Arbeiterunterlagen' },
-  { path: '/map', sr: 'Мапа аутоматизације', de: 'Automatisierungskarte' },
+  { path: '/automation-map', sr: 'Мапа аутоматизације', de: 'Automatisierungskarte' },
   { path: '/roles', sr: 'Улоге', de: 'Rollen' },
 ];
 

@@ -1,0 +1,2 @@
+/* Styles of the roles screen only; shared parts are in src/styles/. */
+[data-plan="roles"] { max-width: 760px; }

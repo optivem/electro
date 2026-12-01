@@ -1,0 +1,2 @@
+/* Styles of the tests screen only; shared parts are in src/styles/. */
+[data-plan="tests"] { max-width: 760px; }

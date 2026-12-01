@@ -1,0 +1,2 @@
+/* Styles of the papers screen only; shared parts are in src/styles/. */
+[data-plan="papers"] { max-width: 760px; }

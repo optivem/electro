@@ -1,0 +1,2 @@
+/* Styles of the defects screen only; shared parts are in src/styles/. */
+[data-plan="defects"] { max-width: 760px; }

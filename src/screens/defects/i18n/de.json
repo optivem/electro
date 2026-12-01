@@ -1,0 +1,10 @@
+{
+  "lead": "Mängel aus der deutschen Liste, je Vorarbeiter, mit Foto abgeschlossen.",
+  "guard": "Die KI übersetzt und entwirft den Text; das Büro entscheidet, was an die Bauleitung geht.",
+  "plan": {
+    "list": "Deutsche Mängelliste, ins Serbische übersetzt",
+    "split": "Aufteilung nach Vorarbeitern und Baustellen",
+    "photo": "Abschluss mit Foto der erledigten Arbeit",
+    "closure": "KI-Entwurf der deutschen Nachricht an die Bauleitung; das Büro verschickt sie"
+  }
+}

@@ -1,21 +1,29 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
-import { initI18n } from './i18n';
-import { applyLang, applyTheme, initialPrefs } from './prefs';
-import App from './App';
-import './styles.css';
+import { StrictMode, lazy } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { prefs } from "./i18n";
+import "./styles/index.css";
+import { applyTheme } from "./lib/prefs";
+import { Shell } from "./shell/Shell";
+import { screens } from "./router-data";
+import { startMocks } from "./mocks/browser";
 
-const prefs = initialPrefs();
 applyTheme(prefs.theme);
-applyLang(prefs.lang);
 
-initI18n(prefs.lang).then(() => {
-  createRoot(document.getElementById('root')!).render(
-    <StrictMode>
-      <BrowserRouter>
-        <App initialTheme={prefs.theme} />
-      </BrowserRouter>
-    </StrictMode>,
-  );
-});
+const routes = screens.map((s) => ({ ...s, Component: lazy(s.load) }));
+
+// The mock API answers /api in the demo; wait for it so no screen fetches before the worker is ready.
+await startMocks();
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Shell initialTheme={prefs.theme} />}>
+          {routes.map((r) => <Route key={r.slug} path={r.path} element={<r.Component />} />)}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  </StrictMode>,
+);

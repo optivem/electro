@@ -1,0 +1,73 @@
+import { Suspense, useEffect, useState } from "react";
+import { Link, Outlet, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { applyTheme, saveTheme, type Theme } from "@/lib/prefs";
+import { Nav } from "./Nav";
+import { Toggles } from "./Toggles";
+
+function Brand() {
+  const { t } = useTranslation();
+  return (
+    <Link to="/" className="brand">
+      <span className="brand-mark" aria-hidden="true" />
+      <span className="brand-name">{t("company")}</span>
+    </Link>
+  );
+}
+
+/** App shell: top bar + menu drawer on phones, left sidebar from 900px. */
+export function Shell({ initialTheme }: { initialTheme: Theme }) {
+  const { t } = useTranslation();
+  const [theme, setThemeState] = useState<Theme>(initialTheme);
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  const setTheme = (next: Theme) => {
+    saveTheme(next);
+    applyTheme(next);
+    setThemeState(next);
+  };
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  return (
+    <div className="shell">
+      <header className="topbar">
+        <Dialog open={open} onOpenChange={setOpen}>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label={t("shell.menu")}
+            aria-expanded={open}
+            onClick={() => setOpen(true)}
+            data-testid="menu-button"
+          >
+            ☰
+          </button>
+          <DialogContent className="drawer" overlayClassName="drawer-backdrop" aria-describedby={undefined}>
+            <div className="drawer-head">
+              <DialogTitle className="brand-name">{t("company")}</DialogTitle>
+              <DialogClose className="icon-btn" aria-label={t("shell.closeMenu")}>✕</DialogClose>
+            </div>
+            <Nav onNavigate={() => setOpen(false)} />
+          </DialogContent>
+        </Dialog>
+        <Brand />
+        <Toggles theme={theme} setTheme={setTheme} />
+      </header>
+
+      <aside className="sidebar">
+        <div className="sidebar-brand"><Brand /></div>
+        <Nav />
+        <div className="sidebar-footer">
+          <Toggles theme={theme} setTheme={setTheme} />
+        </div>
+      </aside>
+
+      <div className="content">
+        <Suspense fallback={null}><Outlet /></Suspense>
+      </div>
+    </div>
+  );
+}

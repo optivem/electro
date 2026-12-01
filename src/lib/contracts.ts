@@ -1,0 +1,31 @@
+// The shapes that travel over /api. One Data type per screen (its reference data) and the request that records a decision.
+import type { ScreenDto } from "./wire";
+import type { HomeData } from "@/screens/home/data";
+import type { ReportData } from "@/screens/report/data";
+import type { TestsData } from "@/screens/tests/data";
+import type { DefectsData } from "@/screens/defects/data";
+import type { HoursData } from "@/screens/hours/data";
+import type { PapersData } from "@/screens/papers/data";
+import type { AutomationMapData } from "@/screens/automation-map/data";
+import type { RolesData } from "@/screens/roles/data";
+import type { Decision, DecisionsState, LogEntry } from "@/module-template/useDecisions";
+
+/** POST /api/<slug>/decisions: one decision (or undo) and, in `meta`, the changed decisions, the new audit entries and other changed keys. */
+export interface DecisionRequest {
+  id: string;
+  action: string;
+  note?: string;
+  meta?: { decisions?: Record<string, unknown>; entries?: unknown[]; patch?: Record<string, unknown> };
+}
+
+/** The saved state of a standard decision screen (decisions + audit log). */
+export type DecisionState = DecisionsState<Decision, LogEntry<unknown>>;
+
+export type HomeDto = ScreenDto<HomeData>;
+export type ReportDto = ScreenDto<ReportData, DecisionState>;
+export type TestsDto = ScreenDto<TestsData, DecisionState>;
+export type DefectsDto = ScreenDto<DefectsData, DecisionState>;
+export type HoursDto = ScreenDto<HoursData, DecisionState>;
+export type PapersDto = ScreenDto<PapersData, DecisionState>;
+export type AutomationMapDto = ScreenDto<AutomationMapData>;
+export type RolesDto = ScreenDto<RolesData>;

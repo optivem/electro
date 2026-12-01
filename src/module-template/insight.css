@@ -1,0 +1,32 @@
+/* Insight lines (InsightLines.tsx): one AI-drafted sentence per figure, confirmed or edited by a person. Tokens only. */
+.insight { background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); padding: 16px; margin: 0 0 16px; color: var(--t-ink); font-size: 15px; line-height: 1.5; min-width: 0; }
+.insight * { box-sizing: border-box; }
+.insight .ins-title { margin: 0 0 2px; font-size: 16px; }
+.insight .ins-note { margin: 0 0 12px; color: var(--t-muted); font-size: 13px; }
+.ins-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.ins-row { border: 1px solid var(--t-border); border-radius: 10px; padding: 12px; min-width: 0; }
+.ins-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; }
+.ins-head b { min-width: 0; overflow-wrap: anywhere; }
+.ins-chip { font-size: 12px; border-radius: 99px; padding: 2px 10px; background: var(--t-info-bg); color: var(--t-info); white-space: nowrap; }
+.ins-chip.confirmed { background: var(--t-success-bg); color: var(--t-success); }
+.ins-chip.edited { background: var(--t-primary-subtle); color: var(--t-primary); }
+.ins-text { margin: 8px 0; overflow-wrap: anywhere; }
+.ins-basis { margin: 0 0 8px; }
+.ins-basis summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; color: var(--t-primary); font-size: 14px; }
+.ins-basis dl { margin: 0; padding: 4px 0; }
+.ins-basis dl div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--t-border); padding: 4px 0; font-size: 14px; }
+.ins-basis dl div:last-child { border-bottom: 0; }
+.ins-basis dt { color: var(--t-muted); min-width: 0; overflow-wrap: anywhere; }
+.ins-basis dd { margin: 0; font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; flex: none; max-width: 50%; overflow-wrap: anywhere; }
+.ins-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.ins-btns button { min-height: 40px; padding: 8px 16px; border-radius: var(--t-radius-btn); border: 1px solid var(--t-border); background: transparent; color: var(--t-ink); font: inherit; cursor: pointer; }
+.ins-btns button.primary { background: var(--t-primary); border-color: var(--t-primary); color: var(--t-on-primary); }
+.ins-btns button:disabled { opacity: .55; cursor: default; }
+.ins-btns button:focus-visible, .ins-basis summary:focus-visible, .insight textarea:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+.ins-edit-l { display: block; margin: 8px 0 4px; font-size: 13px; color: var(--t-muted); }
+.insight textarea { width: 100%; font: inherit; color: var(--t-ink); background: var(--t-bg); border: 1px solid var(--t-border); border-radius: 8px; padding: 8px; margin-bottom: 8px; resize: vertical; }
+.ins-log { margin-top: 14px; border-top: 1px solid var(--t-border); padding-top: 10px; }
+.ins-log :is(h3, h4) { margin: 0 0 6px; font-size: 14px; }
+.ins-log ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.ins-log li { overflow-wrap: anywhere; }
+.ins-log .ins-empty { list-style: none; margin-left: -18px; color: var(--t-muted); }

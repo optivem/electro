@@ -1,0 +1,10 @@
+{
+  "lead": "Messwerte je Stromkreis, Prüfung der Grenzwerte und Entwurf des deutschen Prüfprotokolls.",
+  "guard": "Die KI markiert verdächtige Werte; das Protokoll unterschreibt eine Elektrofachkraft.",
+  "plan": {
+    "readings": "Messwerte je Stromkreis: Isolation (MΩ), Schleifenimpedanz (Ω), RCD-Auslösezeit (ms)",
+    "limits": "Prüfung gegen vereinfachte Grenzwerte, mit Hinweis, dass dies keine Fachberatung ist",
+    "suspicion": "KI-Verdacht bei unmöglichen oder kopierten Werten (0 ms, überall derselbe Wert)",
+    "report": "Entwurf des deutschen Prüfprotokolls; unterschreibt eine Elektrofachkraft, nie die KI"
+  }
+}

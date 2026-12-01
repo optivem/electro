@@ -1,0 +1,22 @@
+/* ValidationIssue: field, seen / expected (or two sources side by side), why, source and fix. Tokens only. */
+.vi { border: 1px solid var(--t-danger); background: var(--t-danger-bg); border-radius: var(--t-radius-btn); padding: 10px 12px; color: var(--t-ink); min-width: 0; font-size: 14px; }
+.vi + .vi { margin-top: 8px; }
+.vi.vi-warn { border-color: var(--t-warn); background: var(--t-warn-bg); }
+.vi p { margin: 0; }
+.vi-field b { color: var(--t-danger); }
+.vi.vi-warn .vi-field b { color: var(--t-warn); }
+.vi-src { color: var(--t-muted); font-size: 13px; }
+.vi-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 6px 16px; margin: 8px 0 0; }
+.vi-cell { min-width: 0; }
+.vi-cell dt { color: var(--t-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .02em; }
+.vi-cell dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.vi .mono { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+.vi-mark { background: var(--t-warn-bg); color: var(--t-danger); font-weight: 700; border-bottom: 2px solid var(--t-danger); padding: 0 1px; border-radius: 2px; }
+.vi-gap { display: inline-block; width: 3px; height: 1em; vertical-align: text-bottom; padding: 0; border-bottom: 0; background: var(--t-danger); }
+.vi-line { margin-top: 6px !important; overflow-wrap: anywhere; }
+.vi-k { color: var(--t-muted); font-weight: 600; }
+.vi-fix { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.vi-apply { min-height: 40px; }
+@media (max-width: 480px) {
+  .vi-pair { grid-template-columns: minmax(0, 1fr); }
+}

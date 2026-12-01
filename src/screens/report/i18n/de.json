@@ -1,0 +1,10 @@
+{
+  "lead": "Der Vorarbeiter spricht eine Nachricht auf Serbisch ein und schickt Fotos; die KI entwirft das deutsche Bautagebuch.",
+  "guard": "Die KI schlägt vor, der Vorarbeiter bestätigt. Nichts geht vor der Bestätigung an den Kunden.",
+  "plan": {
+    "voice": "Sprachnachricht auf Serbisch und drei Fotos",
+    "extract": "Erkannte Angaben: Kolonne, Stunden, Arbeit, Material, Behinderung, jeweils mit Konfidenz",
+    "diary": "Entwurf des deutschen Bautagebuchs",
+    "tasks": "Vorgeschlagene Aufgaben: Material bestellen, schriftliche Behinderungsanzeige"
+  }
+}

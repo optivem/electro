@@ -1,0 +1,9 @@
+{
+  "lead": "Die Baustelle spricht Serbisch, der Kunde liest Deutsch. Die KI bereitet die Papiere vor, Menschen entscheiden. Alle Daten sind erfunden.",
+  "guard": "Die KI schickt nie etwas an den Kunden, unterschreibt nicht und entscheidet nicht, wer reist.",
+  "kpi": {
+    "sites": "Baustellen in Arbeit",
+    "crews": "Kolonnen vor Ort",
+    "workers": "Arbeiter in Deutschland"
+  }
+}
