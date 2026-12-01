@@ -7,25 +7,34 @@ export type PlanKey = "list" | "split" | "photo" | "closure";
 
 export interface Defect {
   id: string;
+  /** Number of the site supervisor's defect list (Mängelliste). */
+  list: string;
   site: SiteId;
   /** The site supervisor's original text. */
   de: string;
-  /** The AI's Serbian translation. */
+  /** The AI's Serbian translation, with its confidence and the reason for it. */
   sr: string;
+  conf: number;
+  reason: Text;
   /** Who closes it: a foreman or the office. */
   owner: PersonId | "office";
   status: "open" | "closed";
   /** The closing photo: caption and image address (null shows the grey tile). */
   photo: { caption: Text; url: string | null } | null;
+  /** The demo photo the foreman picks on the phone to close an open defect. */
+  pick: Text;
+  /** Lines of the German closure message: when closed, and while still open. */
+  fixDe: string;
+  openDe: string;
 }
 
 export interface ClosureDraft {
+  /** One closure message per defect list; drafted as soon as one defect of the list is closed. */
   id: string;
   list: string;
   site: SiteId;
   conf: number;
-  /** The AI's German closure message for the site supervisor; the office sends it. */
-  textDe: string;
+  reason: Text;
 }
 
 export interface DefectsData {
@@ -33,6 +42,8 @@ export interface DefectsData {
   plan: PlanKey[];
   defects: Defect[];
   closures: ClosureDraft[];
+  /** Hours of office work saved this week (the team's estimate). */
+  savedHoursWeek: number;
   /** Items waiting for a person's decision (counted in "needs attention"). */
   queue: { id: string }[];
 }
@@ -40,19 +51,51 @@ export interface DefectsData {
 export const DATA: DefectsData = {
   plan: ["list", "split", "photo", "closure"],
   defects: [
-    { id: "M-7.1", site: "P2", de: "Beschriftung der Abgänge im Feld 3 fehlt.", sr: "Недостају ознаке извода у пољу 3.", owner: "nenad", status: "closed", photo: { caption: { sr: "Ознаке, поље 3", de: "Beschriftung, Feld 3" }, url: null } },
-    { id: "M-7.2", site: "P2", de: "Türdichtung Feld 5 beschädigt.", sr: "Оштећена заптивка врата у пољу 5.", owner: "ivan", status: "closed", photo: { caption: { sr: "Нова заптивка", de: "Neue Türdichtung" }, url: null } },
-    { id: "M-7.3", site: "P2", de: "Prüfprotokoll nach DIN VDE 0100-600 nicht übergeben.", sr: "Није предат записник о испитивању.", owner: "office", status: "open", photo: null },
-    { id: "M-4.1", site: "P1", de: "Kabeltrasse 4. OG nicht vollständig abgedeckt.", sr: "Кабловска траса на 4. спрату није до краја покривена.", owner: "marko", status: "open", photo: null },
-  ],
-  closures: [
     {
-      id: "ML-7",
-      list: "7",
-      site: "P2",
-      conf: 93,
-      textDe: "Mängelbeseitigung – Klinikum Kassel, Bauteil B, Mängelliste Nr. 7\n\nPunkt 1: Beschriftung der Abgänge im Feld 3 ergänzt (Foto anbei).\nPunkt 2: Türdichtung Feld 5 erneuert (Foto anbei).\nPunkt 3: Prüfprotokoll folgt bis 12.12.2026.",
+      id: "M-7.1", list: "7", site: "P2", owner: "nenad", status: "closed",
+      de: "Beschriftung der Abgänge im Feld 3 fehlt.", sr: "Недостају ознаке извода у пољу 3.", conf: 96,
+      reason: { sr: "„Abgänge“ = изводи, из речника фирме.", de: "„Abgänge“ = изводи, aus dem Firmenglossar." },
+      photo: { caption: { sr: "Ознаке, поље 3", de: "Beschriftung, Feld 3" }, url: null },
+      pick: { sr: "Ознаке, поље 3", de: "Beschriftung, Feld 3" },
+      fixDe: "Beschriftung der Abgänge im Feld 3 ergänzt (Foto anbei).", openDe: "Beschriftung im Feld 3 folgt.",
+    },
+    {
+      id: "M-7.2", list: "7", site: "P2", owner: "ivan", status: "closed",
+      de: "Türdichtung Feld 5 beschädigt.", sr: "Оштећена заптивка врата у пољу 5.", conf: 94,
+      reason: { sr: "Кратка реченица, познати појмови.", de: "Kurzer Satz, bekannte Begriffe." },
+      photo: { caption: { sr: "Нова заптивка", de: "Neue Türdichtung" }, url: null },
+      pick: { sr: "Нова заптивка", de: "Neue Türdichtung" },
+      fixDe: "Türdichtung Feld 5 erneuert (Foto anbei).", openDe: "Türdichtung Feld 5 wird erneuert.",
+    },
+    {
+      id: "M-7.3", list: "7", site: "P2", owner: "office", status: "open",
+      de: "Prüfprotokoll nach DIN VDE 0100-600 nicht übergeben.", sr: "Није предат записник о испитивању (DIN VDE 0100-600).", conf: 91,
+      reason: { sr: "Prüfprotokoll = записник о испитивању; ознака норме остаје како јесте.", de: "Prüfprotokoll = записник о испитивању; die Normangabe bleibt unverändert." },
+      photo: null,
+      pick: { sr: "Скениран записник", de: "Prüfprotokoll, Scan" },
+      fixDe: "Prüfprotokoll nach DIN VDE 0100-600 übergeben (Kopie anbei).", openDe: "Prüfprotokoll folgt bis 12.12.2026.",
+    },
+    {
+      id: "M-4.1", list: "4", site: "P1", owner: "marko", status: "open",
+      de: "Kabeltrasse 4. OG nicht vollständig abgedeckt.", sr: "Кабловска траса на 4. спрату није до краја покривена.", conf: 92,
+      reason: { sr: "„4. OG“ = 4. спрат (немачко бројање спратова).", de: "„4. OG“ = 4. спрат (deutsche Stockwerkzählung)." },
+      photo: null,
+      pick: { sr: "Поклопци трасе, 4. спрат", de: "Trassendeckel, 4. OG" },
+      fixDe: "Kabeltrasse im 4. OG vollständig abgedeckt (Foto anbei).", openDe: "Abdeckung der Kabeltrasse im 4. OG folgt.",
+    },
+    {
+      id: "M-4.2", list: "4", site: "P1", owner: "stefan", status: "open",
+      de: "Brandschottung der Kabeldurchführung UV 2.3 nicht gekennzeichnet.", sr: "Противпожарни продор кабла код разводног ормана UV 2.3 није обележен.", conf: 74,
+      reason: { sr: "„Brandschottung“ има више превода; проверити оригинал.", de: "„Brandschottung“ hat mehrere Übersetzungen; Original prüfen." },
+      photo: null,
+      pick: { sr: "Налепница на продору", de: "Schottkennzeichnung" },
+      fixDe: "Kennzeichnung der Brandschottung an UV 2.3 angebracht (Foto anbei).", openDe: "Kennzeichnung der Brandschottung an UV 2.3 folgt.",
     },
   ],
+  closures: [
+    { id: "ML-7", list: "7", site: "P2", conf: 93, reason: { sr: "Две ставке затворене са фотографијом; за трећу је рок из канцеларије.", de: "Zwei Punkte mit Foto erledigt; für den dritten gilt die Frist aus dem Büro." } },
+    { id: "ML-4", list: "4", site: "P1", conf: 88, reason: { sr: "Текст из фотографија и превода; ставке без слике остају као отворене.", de: "Text aus Fotos und Übersetzung; Punkte ohne Foto bleiben offen." } },
+  ],
+  savedHoursWeek: 3,
   queue: [{ id: "ML-7" }],
 };

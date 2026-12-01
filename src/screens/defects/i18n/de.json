@@ -1,10 +1,85 @@
 {
-  "lead": "Mängel aus der deutschen Liste, je Vorarbeiter, mit Foto abgeschlossen.",
-  "guard": "Die KI übersetzt und entwirft den Text; das Büro entscheidet, was an die Bauleitung geht.",
+  "lead": "Die deutsche Bauleitung schickt eine Mängelliste. Die KI übersetzt sie und teilt sie nach Vorarbeitern auf. Der Elektriker schließt einen Mangel mit einem Foto vom Handy ab, die KI schreibt die Bestätigung auf Deutsch. Das Büro entscheidet, was an die Bauleitung geht.",
+  "guard": "Die KI übersetzt und entwirft den Text; das Büro entscheidet, was an die Bauleitung geht. Die KI sendet und unterschreibt nichts: das Büro verschickt aus der eigenen Post und markiert hier als gesendet.",
   "plan": {
     "list": "Deutsche Mängelliste, ins Serbische übersetzt",
     "split": "Aufteilung nach Vorarbeitern und Baustellen",
     "photo": "Abschluss mit Foto der erledigten Arbeit",
     "closure": "KI-Entwurf der deutschen Nachricht an die Bauleitung; das Büro verschickt sie"
+  },
+  "steps": {
+    "list": "Liste und Übersetzung",
+    "close": "Abschluss mit Foto",
+    "send": "Bestätigung an die Bauleitung"
+  },
+  "office": "Büro",
+  "kpi": {
+    "open": "offene Mängel",
+    "closed": "mit Foto abgeschlossen",
+    "waiting": "Bestätigungen warten auf Versand",
+    "saved": "diese Woche eingespart"
+  },
+  "filter": {
+    "label": "Aufteilung nach Vorarbeitern",
+    "all": "Alle"
+  },
+  "status": {
+    "open": "offen",
+    "closed": "erledigt",
+    "photo": "Foto: {{caption}}"
+  },
+  "list": {
+    "title": "Mängelliste: Original und Übersetzung",
+    "lead": "Der deutsche Text der Bauleitung bleibt unverändert. Zu jeder KI-Übersetzung stehen Sicherheit und Grund; unter 80% prüft ein Mensch.",
+    "no": "Nr.",
+    "who": "Wer",
+    "de": "Original (Deutsch)",
+    "sr": "KI-Übersetzung",
+    "status": "Status",
+    "check": "Original prüfen"
+  },
+  "close": {
+    "title": "Mangel mit Foto abschließen",
+    "lead": "Der Vorarbeiter fotografiert die erledigte Arbeit mit dem Handy. Ohne Foto lässt sich kein Mangel abschließen. In der Demo wird das Foto ausgewählt, nicht hochgeladen.",
+    "pick": "Foto auswählen (Demo)",
+    "removePhoto": "Foto entfernen",
+    "close": "Mangel abschließen",
+    "reopen": "Wieder öffnen",
+    "noPhoto": "kein Foto",
+    "needPhoto": "Erst das Foto, dann der Abschluss."
+  },
+  "ai": {
+    "title": "KI-Entwurf der Bestätigung an die Bauleitung",
+    "lead": "Für jede Liste mit mindestens einem erledigten Mangel schreibt die KI eine deutsche Nachricht an die Bauleitung. Das Büro ändert, gibt frei und markiert sie als gesendet.",
+    "kind": "Bestätigung an die Bauleitung (Deutsch)",
+    "titleOf": "Mängelliste {{list}}",
+    "why": "Warum: {{reason}}",
+    "edit": "Ändern",
+    "editLabel": "Text der Nachricht (Deutsch)",
+    "saveEdit": "Speichern und freigeben",
+    "edited": "Das Büro hat den Text geändert",
+    "pending": "Wartet auf das Büro. An die Bauleitung ist nichts gegangen.",
+    "approved": "Freigegeben. Das Büro verschickt aus der eigenen Post und markiert hier.",
+    "markSent": "Als gesendet markieren",
+    "sent": "An die Bauleitung gesendet",
+    "rejected": "Abgelehnt. An die Bauleitung ist nichts gegangen.",
+    "low": "Niedrige Sicherheit: vor der Freigabe den ganzen Text lesen.",
+    "empty": "Kein Entwurf wartet auf das Büro.",
+    "rejectWhy": {
+      "0": "Falsche Übersetzung oder falscher Begriff",
+      "1": "Punkt noch nicht erledigt",
+      "2": "Geht später mit dem Protokoll raus"
+    }
+  },
+  "log": {
+    "title": "Entscheidungsprotokoll",
+    "lead": "Jedes Foto, jeder Abschluss und jede Entscheidung zur Nachricht, mit Zeit und wer entschieden hat. Neueste zuerst.",
+    "empty": "Noch keine Entscheidungen.",
+    "photo": "Foto angehängt",
+    "close": "Mangel abgeschlossen",
+    "sent": "Als an die Bauleitung gesendet markiert",
+    "edited": "Geändert und freigegeben",
+    "draft": { "confirmed": "Entwurf freigegeben", "rejected": "Entwurf abgelehnt" },
+    "undone": "Zurückgenommen"
   }
 }

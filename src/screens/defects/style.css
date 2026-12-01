@@ -1,2 +1,51 @@
 /* Styles of the defects screen only; shared parts are in src/styles/. */
-[data-plan="defects"] { max-width: 760px; }
+
+/* Per-foreman split: wrapping toggle buttons with the open count */
+.df-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.df-filter button { min-height: var(--t-tap); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--t-border); background: var(--t-surface); color: var(--t-ink); font: inherit; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.df-filter button b { font-variant-numeric: tabular-nums; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--t-neutral-bg); text-align: center; }
+.df-filter button[aria-pressed="true"] { border-color: var(--t-primary); color: var(--t-primary); font-weight: 600; }
+.df-filter button:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+
+/* The list */
+.df-site { display: block; font-weight: 400; }
+.df-de-text { overflow-wrap: anywhere; }
+.df-tr { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; overflow-wrap: anywhere; }
+.df-conf { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.df-list td { vertical-align: top; }
+.df-list td.df-de { color: inherit; font-size: inherit; text-align: left; min-width: 0; }
+.df-list td.df-st { min-width: 120px; }
+.df-list td.df-st .tag { white-space: normal; }
+
+@media (max-width: 480px) {
+  table.stack-table.df-list tr { grid-template-areas: "party amount" "de de" "sr sr" "st st"; row-gap: 6px; }
+  .df-list td.df-de { grid-area: de; color: var(--t-muted); font-size: 14px; }
+  .df-list td.df-sr { grid-area: sr; justify-self: stretch; }
+  .df-list td.df-st { grid-area: st; padding-top: 0; }
+  .df-list td.df-de::before, .df-list td.df-sr::before { content: attr(data-label); display: block; font-size: 12px; color: var(--t-muted); font-weight: 600; }
+}
+
+/* Closing with a photo */
+.df-cards { display: flex; flex-direction: column; gap: 10px; }
+.df-card { display: flex; gap: 12px; padding: 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-card); min-width: 0; }
+.df-card.done { background: var(--t-neutral-bg); }
+.df-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; overflow-wrap: anywhere; }
+.df-card-text p { margin: 0; }
+.df-main { font-weight: 600; }
+.df-card-side { width: 220px; flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; }
+.df-photo { aspect-ratio: 4 / 3; max-height: 120px; border-radius: 8px; background: var(--t-neutral-bg); border: 1px solid var(--t-border); color: var(--t-muted); display: flex; align-items: flex-end; padding: 6px; font-size: 12px; line-height: 1.2; overflow-wrap: anywhere; }
+.df-photo.empty { background: transparent; border-style: dashed; align-items: center; justify-content: center; }
+.df-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.df-btns .btn { flex: 1 1 auto; }
+@media (max-width: 640px) {
+  .df-card { flex-direction: column; }
+  .df-card-side { width: 100%; }
+  .df-photo { max-height: 100px; max-width: 160px; }
+}
+
+/* German closure message draft */
+.df-doc { margin: 8px 0; padding: 12px; background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); font-family: var(--t-mono); font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.df-edit { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.df-edit textarea { width: 100%; box-sizing: border-box; font-family: var(--t-mono); font-size: 13px; line-height: 1.5; padding: 10px; color: var(--t-ink); background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); resize: vertical; }
+.df-edit .ai-btns { justify-content: flex-start; }
+.df-sent { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
