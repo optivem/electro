@@ -6,7 +6,7 @@ import type { PersonId, SiteId } from "@/screens/home/data";
 
 export type ChangeStatus = "draft" | "sent" | "accepted" | "rejected";
 
-/** One line of the company's (invented) unit-price table. */
+/** One line of the company's (invented) material price list. */
 export interface UnitPrice {
   code: string;
   /** The German position text, as it goes into the change order. */
@@ -17,8 +17,47 @@ export interface UnitPrice {
   price: number;
 }
 
-/** One line of the AI's cost estimate: a position from the price table and a quantity. */
-export interface EstimateLine { code: string; qty: number }
+/** Who works the hours of a calculation line. */
+export type LabourRole = "fitter" | "helper" | "foreman";
+
+/** One line of the company's (invented) hourly rates. */
+export interface LabourRate {
+  role: LabourRole;
+  /** The German position text, as it goes into the change order. */
+  de: string;
+  name: Text;
+  /** Net rate per hour in €. */
+  rate: number;
+}
+
+/** Where the AI took a line of the calculation from. */
+export type CalcSource = "report" | "photo" | "material";
+
+/** A line the AI could not read from the sources and guessed: why, and how sure it is. */
+export interface Guess { conf: number; reason: Text }
+
+/** One line of the calculation draft: hours of a role (`labour`) or a quantity from the price list (`material`). */
+export interface CalcLine {
+  /** Unique within the order (l1, m1, ...). */
+  id: string;
+  kind: "labour" | "material";
+  /** LabourRole for labour, price-list code for material. */
+  ref: string;
+  /** Hours (labour) or quantity in the price list's unit (material). */
+  qty: number;
+  from: CalcSource;
+  guess?: Guess;
+}
+
+/** A surcharge in % on the labour or the material sum (Zuschlag). */
+export interface Surcharge {
+  id: string;
+  base: "labour" | "material";
+  pct: number;
+  de: string;
+  name: Text;
+  guess?: Guess;
+}
 
 export interface ChangeOrder {
   id: string;
@@ -40,14 +79,15 @@ export interface ChangeOrder {
   justDe: string;
   justConf: number;
   justReason: Text;
-  /** The AI's cost estimate from the price table, with its confidence and reason. */
-  lines: EstimateLine[];
+  /** The AI's calculation draft (hours × rate, material, surcharges), with its overall confidence and reason. */
+  calc: { lines: CalcLine[]; surcharges: Surcharge[] };
   estConf: number;
   estReason: Text;
 }
 
 export interface ChangesData {
   prices: UnitPrice[];
+  rates: LabourRate[];
   changes: ChangeOrder[];
   /** Hours of office work saved this week (the team's estimate). */
   savedHoursWeek: number;
@@ -58,17 +98,28 @@ export interface ChangesData {
 const M: Text = { en: "m", de: "m", sr: "м" };
 const PC: Text = { en: "pc", de: "Stk", sr: "ком" };
 
+/** The company's usual material surcharge (handling, small parts, waste). */
+const MAT: Surcharge = { id: "z1", base: "material", pct: 12, de: "Materialzuschlag", name: { en: "Material surcharge", de: "Materialzuschlag", sr: "Додатак на материјал" } };
+
+const lab = (id: string, ref: string, qty: number, from: CalcSource, guess?: Guess): CalcLine => ({ id, kind: "labour", ref, qty, from, ...(guess ? { guess } : {}) });
+const mat = (id: string, ref: string, qty: number, from: CalcSource, guess?: Guess): CalcLine => ({ id, kind: "material", ref, qty, from, ...(guess ? { guess } : {}) });
+
 export const DATA: ChangesData = {
   prices: [
-    { code: "K1", de: "Mantelleitung NYM-J 3×1,5 mm² liefern und verlegen", name: { en: "Cable NYM-J 3×1.5 mm², supply and lay", de: "Mantelleitung NYM-J 3×1,5 mm², liefern und verlegen", sr: "Кабл NYM-J 3×1,5 mm², испорука и полагање" }, unit: M, price: 6.8 },
-    { code: "K2", de: "Mantelleitung NYM-J 5×2,5 mm² liefern und verlegen", name: { en: "Cable NYM-J 5×2.5 mm², supply and lay", de: "Mantelleitung NYM-J 5×2,5 mm², liefern und verlegen", sr: "Кабл NYM-J 5×2,5 mm², испорука и полагање" }, unit: M, price: 9.4 },
-    { code: "K3", de: "Kabelrinne 200 mm inkl. Halterung montieren", name: { en: "Cable tray 200 mm with brackets", de: "Kabelrinne 200 mm inkl. Halterung", sr: "Регал за каблове 200 mm са носачима" }, unit: M, price: 38.5 },
-    { code: "S1", de: "Steckdose UP, zweifach, setzen und anschließen", name: { en: "Double socket, flush, fit and connect", de: "Steckdose UP zweifach, setzen und anschließen", sr: "Двострука утичница у зиду, уградња и повезивање" }, unit: PC, price: 42 },
-    { code: "S2", de: "Datendose Cat 6A, zweifach, setzen und auflegen", name: { en: "Data outlet Cat 6A, double, fit and terminate", de: "Datendose Cat 6A zweifach, setzen und auflegen", sr: "Мрежна утичница Cat 6A, двострука, уградња" }, unit: PC, price: 64 },
-    { code: "L1", de: "Leitungsschutzschalter B16 im Verteiler setzen", name: { en: "Circuit breaker B16 in the board", de: "Leitungsschutzschalter B16 im Verteiler", sr: "Аутоматски осигурач B16 у орману" }, unit: PC, price: 28 },
-    { code: "N1", de: "Sicherheitsleuchte mit Rettungszeichen montieren und anschließen", name: { en: "Emergency light with exit sign", de: "Sicherheitsleuchte mit Rettungszeichen", sr: "Противпанична светиљка са ознаком излаза" }, unit: PC, price: 185 },
-    { code: "D1", de: "Kernbohrung Ø 100 mm in Beton herstellen", name: { en: "Core hole Ø 100 mm in concrete", de: "Kernbohrung Ø 100 mm in Beton", sr: "Бушење бетона Ø 100 mm" }, unit: PC, price: 96 },
-    { code: "B1", de: "Brandschottung für Kabeldurchführung herstellen", name: { en: "Fire stop for a cable penetration", de: "Brandschottung Kabeldurchführung", sr: "Противпожарни продор за каблове" }, unit: PC, price: 140 },
+    { code: "K1", de: "Mantelleitung NYM-J 3×1,5 mm²", name: { en: "Cable NYM-J 3×1.5 mm²", de: "Mantelleitung NYM-J 3×1,5 mm²", sr: "Кабл NYM-J 3×1,5 mm²" }, unit: M, price: 1.45 },
+    { code: "K2", de: "Mantelleitung NYM-J 5×2,5 mm²", name: { en: "Cable NYM-J 5×2.5 mm²", de: "Mantelleitung NYM-J 5×2,5 mm²", sr: "Кабл NYM-J 5×2,5 mm²" }, unit: M, price: 3.1 },
+    { code: "K3", de: "Kabelrinne 200 mm inkl. Halterung", name: { en: "Cable tray 200 mm with brackets", de: "Kabelrinne 200 mm inkl. Halterung", sr: "Регал за каблове 200 mm са носачима" }, unit: M, price: 21.5 },
+    { code: "S1", de: "Steckdose UP zweifach inkl. Dose", name: { en: "Double socket, flush, with box", de: "Steckdose UP zweifach inkl. Dose", sr: "Двострука утичница у зиду, са кутијом" }, unit: PC, price: 14.8 },
+    { code: "S2", de: "Datendose Cat 6A zweifach", name: { en: "Data outlet Cat 6A, double", de: "Datendose Cat 6A zweifach", sr: "Мрежна утичница Cat 6A, двострука" }, unit: PC, price: 38 },
+    { code: "L1", de: "Leitungsschutzschalter B16", name: { en: "Circuit breaker B16", de: "Leitungsschutzschalter B16", sr: "Аутоматски осигурач B16" }, unit: PC, price: 9.6 },
+    { code: "N1", de: "Sicherheitsleuchte mit Rettungszeichen", name: { en: "Emergency light with exit sign", de: "Sicherheitsleuchte mit Rettungszeichen", sr: "Противпанична светиљка са ознаком излаза" }, unit: PC, price: 128 },
+    { code: "D1", de: "Kernbohrung Ø 100 mm, Gerät und Bohrkrone", name: { en: "Core hole Ø 100 mm, machine and bit", de: "Kernbohrung Ø 100 mm, Gerät und Bohrkrone", sr: "Бушење бетона Ø 100 mm, машина и круна" }, unit: PC, price: 34 },
+    { code: "B1", de: "Brandschottung Kabeldurchführung, Material", name: { en: "Fire stop for a cable penetration, material", de: "Brandschottung Kabeldurchführung, Material", sr: "Противпожарни продор за каблове, материјал" }, unit: PC, price: 46 },
+  ],
+  rates: [
+    { role: "fitter", de: "Elektromonteur", name: { en: "Electrician", de: "Elektromonteur", sr: "Електромонтер" }, rate: 58 },
+    { role: "helper", de: "Elektrohelfer", name: { en: "Electrician's helper", de: "Elektrohelfer", sr: "Помоћни електричар" }, rate: 44 },
+    { role: "foreman", de: "Vorarbeiter", name: { en: "Foreman", de: "Vorarbeiter", sr: "Пословођа" }, rate: 62 },
   ],
   changes: [
     {
@@ -79,7 +130,16 @@ export const DATA: ChangesData = {
       photo: { en: "Meeting room, wall marked", de: "Besprechungsraum, Wand angezeichnet", sr: "Сала, обележен зид" },
       justDe: "Nachtrag NT-11 – Bürohaus Leipzig\n\nAufgrund der geänderten Möblierungsplanung im Besprechungsraum 3. OG wurden auf Anordnung des Bauherrn sechs zusätzliche Doppelsteckdosen an zwei neuen Stromkreisen erforderlich. Die Leistung ist im Hauptauftrag nicht enthalten. Wir bitten um Beauftragung auf Grundlage der beigefügten Kostenaufstellung.",
       justConf: 92, justReason: { en: "The client's instruction is in the daily report of 25 Nov; the furniture plan is new.", de: "Die Anordnung des Bauherrn steht im Bautagebuch vom 25.11.; der Möblierungsplan ist neu.", sr: "Налог инвеститора је у дневном извештају од 25. 11.; план намештаја је нов." },
-      lines: [{ code: "S1", qty: 6 }, { code: "K1", qty: 85 }, { code: "L1", qty: 2 }],
+      calc: {
+        lines: [
+          lab("l1", "fitter", 14, "report"),
+          lab("l2", "helper", 10, "report", { conf: 68, reason: { en: "The report names the helper but not his hours; the AI assumed the same share as on NT-07.", de: "Der Bericht nennt den Helfer, aber nicht seine Stunden; die KI hat denselben Anteil wie bei NT-07 angenommen.", sr: "Извештај помиње помоћника, али не и његове сате; AI је претпоставио исти удео као код NT-07." } }),
+          mat("m1", "S1", 6, "material"),
+          mat("m2", "K1", 85, "photo", { conf: 78, reason: { en: "Cable length measured on the floor plan and the photo, about ±10%.", de: "Leitungslänge aus Grundriss und Foto, etwa ±10 %.", sr: "Дужина кабла са основе и фотографије, око ±10%." } }),
+          mat("m3", "L1", 2, "report"),
+        ],
+        surcharges: [MAT],
+      },
       estConf: 88, estReason: { en: "Cable length measured on the floor plan, about ±10%.", de: "Leitungslänge aus dem Grundriss, etwa ±10 %.", sr: "Дужина кабла са основе, око ±10%." },
     },
     {
@@ -90,7 +150,17 @@ export const DATA: ChangesData = {
       photo: { en: "Duct in the cable route", de: "Lüftungskanal in der Trasse", sr: "Канал у траси" },
       justDe: "Nachtrag NT-12 – Krankenhausneubau Kassel, Bauteil B\n\nIm Flur Bauteil B wurde der Lüftungskanal abweichend von der Ausführungsplanung in der vorgesehenen Kabeltrasse montiert. Die Trasse musste unter die Rohdecke verlegt werden. Dafür sind zusätzliche Kabelrinnen, Kernbohrungen und Brandschottungen erforderlich, die im Leistungsverzeichnis nicht enthalten sind. Fotos der Situation liegen bei.",
       justConf: 90, justReason: { en: "The photo shows the duct in the route; the execution plan shows the route free.", de: "Das Foto zeigt den Kanal in der Trasse; laut Ausführungsplan ist die Trasse frei.", sr: "Фотографија показује канал у траси; по извођачком пројекту траса је слободна." },
-      lines: [{ code: "K3", qty: 24 }, { code: "D1", qty: 4 }, { code: "B1", qty: 4 }],
+      calc: {
+        lines: [
+          lab("l1", "fitter", 22, "report"),
+          lab("l2", "helper", 22, "report"),
+          lab("l3", "foreman", 3, "report", { conf: 70, reason: { en: "The foreman's time for the new route is not in the report; 3 h is the AI's estimate.", de: "Die Zeit des Vorarbeiters für die neue Trasse steht nicht im Bericht; 3 Std. sind eine Schätzung der KI.", sr: "Време пословође за нову трасу није у извештају; 3 ч је процена AI." } }),
+          mat("m1", "K3", 24, "material"),
+          mat("m2", "D1", 4, "photo", { conf: 62, reason: { en: "The number of core holes is read from one photo; the foreman should confirm it.", de: "Die Zahl der Kernbohrungen stammt aus einem Foto; der Vorarbeiter sollte sie bestätigen.", sr: "Број бушења је процењен са једне фотографије; пословођа треба да потврди." } }),
+          mat("m3", "B1", 4, "photo"),
+        ],
+        surcharges: [MAT, { id: "z2", base: "labour", pct: 15, de: "Erschwerniszuschlag Überkopfarbeit", name: { en: "Surcharge for overhead work", de: "Erschwerniszuschlag Überkopfarbeit", sr: "Додатак за рад изнад главе" }, guess: { conf: 64, reason: { en: "The contract allows 15% for difficult work; whether work under the slab counts is not certain.", de: "Der Vertrag erlaubt 15 % für Erschwernis; ob Arbeiten unter der Decke dazu zählen, ist nicht sicher.", sr: "Уговор дозвољава 15% за отежан рад; није сигурно да ли се рад испод плафона рачуна." } } }],
+      },
       estConf: 76, estReason: { en: "The number of core holes is read from one photo; the foreman should confirm it.", de: "Die Zahl der Kernbohrungen stammt aus einem Foto; der Polier sollte sie bestätigen.", sr: "Број бушења је процењен са једне фотографије; пословођа треба да потврди." },
     },
     {
@@ -101,7 +171,15 @@ export const DATA: ChangesData = {
       photo: { en: "High-rack aisle", de: "Gang im Hochregallager", sr: "Пролаз између регала" },
       justDe: "Nachtrag NT-13 – Logistikzentrum Nürnberg\n\nBei der Begehung am 27.11. hat der Brandschutzprüfer acht zusätzliche Sicherheitsleuchten mit Rettungszeichen im Hochregallager gefordert. Nach unserer Prüfung sind diese Leuchten im Leistungsverzeichnis nicht enthalten. Wir bitten um Bestätigung und Beauftragung.",
       justConf: 66, justReason: { en: "The offer has a lump-sum position for emergency lighting; whether it covers these 8 lights is unclear.", de: "Das Angebot hat eine Pauschale für Sicherheitsbeleuchtung; ob sie diese 8 Leuchten abdeckt, ist unklar.", sr: "Понуда има паушалну ставку за противпанично осветљење; није јасно да ли покрива ових 8 светиљки." },
-      lines: [{ code: "N1", qty: 8 }, { code: "K1", qty: 140 }],
+      calc: {
+        lines: [
+          lab("l1", "fitter", 16, "report", { conf: 74, reason: { en: "Two hours per light, taken from the last project; nothing is installed yet.", de: "Zwei Stunden je Leuchte aus dem letzten Projekt; noch nichts montiert.", sr: "Два сата по светиљци са претходног пројекта; још ништа није монтирано." } }),
+          lab("l2", "helper", 8, "report"),
+          mat("m1", "N1", 8, "report"),
+          mat("m2", "K1", 140, "report", { conf: 72, reason: { en: "Cable length per light from the last project.", de: "Leitungslänge je Leuchte aus dem letzten Projekt.", sr: "Дужина кабла по светиљци са претходног пројекта." } }),
+        ],
+        surcharges: [MAT],
+      },
       estConf: 84, estReason: { en: "Positions from the inspector's sketch; cable length per light from the last project.", de: "Positionen aus der Skizze des Prüfers; Leitungslänge je Leuchte aus dem letzten Projekt.", sr: "Положаји са скице инспектора; дужина кабла по светиљци са претходног пројекта." },
     },
     {
@@ -112,7 +190,7 @@ export const DATA: ChangesData = {
       photo: { en: "Flat 2.3, living room", de: "Wohnung 2.3, Wohnzimmer", sr: "Стан 2.3, дневна соба" },
       justDe: "Nachtrag NT-09 – Wohnanlage Dresden\n\nAuf Wunsch der Käufer werden im 2. OG insgesamt zehn zusätzliche Datendosen Cat 6A gesetzt. Die Leistung ist im Hauptauftrag nicht enthalten.",
       justConf: 94, justReason: { en: "The buyers' wishes are listed in the sales office's change list.", de: "Die Wünsche stehen in der Änderungsliste des Vertriebs.", sr: "Жеље купаца су у листи измена продаје." },
-      lines: [{ code: "S2", qty: 10 }, { code: "K2", qty: 45 }],
+      calc: { lines: [lab("l1", "fitter", 12, "report"), lab("l2", "helper", 6, "report"), mat("m1", "S2", 10, "material"), mat("m2", "K2", 45, "material")], surcharges: [MAT] },
       estConf: 91, estReason: { en: "Same flat type as the 1st floor, where the lengths were measured.", de: "Gleicher Wohnungstyp wie im 1. OG, dort wurden die Längen gemessen.", sr: "Исти тип стана као на 1. спрату, где су дужине измерене." },
     },
     {
@@ -123,7 +201,7 @@ export const DATA: ChangesData = {
       photo: { en: "Kitchen, 2nd floor", de: "Teeküche 2. OG", sr: "Кухиња, 2. спрат" },
       justDe: "Nachtrag NT-07 – Bürohaus Leipzig\n\nFür die geänderte Ausstattung der Teeküche im 2. OG sind eine zusätzliche Zuleitung und drei Leitungsschutzschalter erforderlich.",
       justConf: 95, justReason: { en: "The kitchen plan was changed by the architect on 8 Nov.", de: "Der Küchenplan wurde am 08.11. vom Architekten geändert.", sr: "Архитекта је променио план кухиње 8. 11." },
-      lines: [{ code: "K2", qty: 60 }, { code: "L1", qty: 3 }],
+      calc: { lines: [lab("l1", "fitter", 8, "report"), mat("m1", "K2", 60, "material"), mat("m2", "L1", 3, "material")], surcharges: [MAT] },
       estConf: 93, estReason: { en: "Length measured on site by the foreman.", de: "Länge vom Polier vor Ort gemessen.", sr: "Дужину је на лицу места измерио пословођа." },
     },
     {
@@ -134,7 +212,7 @@ export const DATA: ChangesData = {
       photo: { en: "Lab B1, new wall", de: "Labor B1, neue Wand", sr: "Лабораторија Б1, нови зид" },
       justDe: "Nachtrag NT-08 – Krankenhausneubau Kassel, Bauteil B\n\nIm Labor B1 wurden vier Steckdosen auf Anordnung der Bauleitung an die gegenüberliegende Wand versetzt.",
       justConf: 81, justReason: { en: "The instruction was given by phone; there is no written record.", de: "Die Anordnung kam telefonisch; es gibt keinen schriftlichen Nachweis.", sr: "Налог је дат телефоном; нема писаног трага." },
-      lines: [{ code: "S1", qty: 4 }, { code: "K1", qty: 40 }],
+      calc: { lines: [lab("l1", "fitter", 6, "report"), lab("l2", "helper", 4, "report"), mat("m1", "S1", 4, "material"), mat("m2", "K1", 40, "photo")], surcharges: [MAT] },
       estConf: 89, estReason: { en: "Lengths from the new wall plan.", de: "Längen aus dem neuen Wandplan.", sr: "Дужине из новог плана зида." },
     },
   ],

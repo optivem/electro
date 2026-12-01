@@ -1,6 +1,6 @@
 {
-  "lead": "Zusatzleistungen außerhalb des Vertrags (Nachträge). Die Baustelle beschreibt sie auf Serbisch mit Foto; die KI entwirft die deutsche Begründung und eine Kostenschätzung aus der Preisliste. Die Projektleitung bearbeitet und gibt frei, das Büro versendet und erfasst die Antwort des Kunden. Getrennt von den Regiestunden in der Stundenerfassung.",
-  "guard": "Die KI entwirft den deutschen Text und die Schätzung; die Projektleitung entscheidet, was hinausgeht. Die KI sendet und unterschreibt nichts: Das Büro sendet aus der eigenen Mail und markiert hier als gesendet.",
+  "lead": "Zusätzliche Leistungen außerhalb des Vertrags (Nachtrag). Die Baustelle beschreibt sie auf Serbisch mit Foto; die KI entwirft die deutsche Begründung und eine Kalkulation: Stunden × Satz je Rolle, Material aus der Preisliste, Zuschläge. Der technische Administrator korrigiert die Kalkulation, der Projektleiter gibt frei, das Büro versendet und erfasst die Antwort des Kunden. Getrennt von den Regiestunden auf dem Stundenbildschirm.",
+  "guard": "Die KI entwirft den deutschen Text und die Kalkulation und markiert jede geschätzte Zeile; der technische Administrator korrigiert, der Projektleiter entscheidet, was rausgeht. Die KI versendet, unterschreibt und gibt nichts frei: das Büro versendet aus seiner eigenen Mail und markiert es hier als versendet.",
   "steps": {
     "list": "Nachträge",
     "approve": "Prüfen und freigeben",
@@ -8,7 +8,8 @@
   },
   "who": {
     "lead": "Projektleitung",
-    "office": "Büro"
+    "office": "Büro",
+    "techAdmin": "Technischer Administrator"
   },
   "status": {
     "draft": "Entwurf",
@@ -25,7 +26,7 @@
   },
   "list": {
     "title": "Alle Nachträge",
-    "lead": "Nettobeträge aus der Schätzung der KI. Der Originaltext der Baustelle steht unter „Mehr Details“.",
+    "lead": "Nettobeträge aus der Kalkulation, mit den Korrekturen. Der Originaltext der Baustelle steht unter „Mehr Details“.",
     "order": "Nachtrag",
     "sum": "Betrag",
     "status": "Status",
@@ -34,11 +35,10 @@
   },
   "ai": {
     "title": "KI-Entwürfe für die Projektleitung",
-    "lead": "Jeder Entwurf enthält die Beschreibung der Baustelle, die deutsche Begründung für den Kunden und eine Kostenschätzung aus der Preisliste. Jeder Teil zeigt seine Sicherheit und Begründung.",
+    "lead": "Jeder Entwurf hat die Beschreibung der Baustelle, die deutsche Begründung für den Kunden und einen Kalkulationsentwurf. Jeder Teil zeigt Sicherheit und Grund; geschätzte Zeilen sind markiert.",
     "fromSite": "Von der Baustelle (Serbisch)",
     "photo": "Foto: {{caption}}",
     "justification": "Begründung für den Kunden (Deutsch)",
-    "estimate": "Kostenschätzung aus der Preisliste",
     "total": "Summe",
     "net": "netto",
     "why": "Warum: {{reason}}",
@@ -50,7 +50,7 @@
     "approvedNote": "Freigegeben. Das Büro sendet ihn und markiert ihn als gesendet.",
     "sentAlready": "Freigegeben und vom Büro als gesendet markiert.",
     "rejectedNote": "Abgelehnt. Nichts ist an den Kunden gegangen.",
-    "low": "Geringe Sicherheit: vor der Freigabe den ganzen Text lesen und die Schätzung prüfen.",
+    "low": "Geringe Sicherheit: vor der Freigabe den ganzen Text lesen und die Kalkulation prüfen.",
     "empty": "Kein Entwurf wartet auf die Projektleitung.",
     "rejectWhy": {
       "0": "Schon im Vertrag enthalten",
@@ -69,12 +69,54 @@
   },
   "log": {
     "title": "Entscheidungsprotokoll",
-    "lead": "Jede Freigabe, jeder Versand und jede Antwort, mit Zeit und wer entschieden hat. Neueste zuerst.",
+    "lead": "Jede Korrektur, Freigabe, Versendung und Antwort, mit Zeit und wer entschieden hat. Neueste zuerst.",
     "empty": "Noch keine Entscheidungen.",
     "edited": "Geändert und freigegeben",
-    "draft": { "confirmed": "Entwurf freigegeben", "rejected": "Entwurf abgelehnt" },
+    "draft": {
+      "confirmed": "Entwurf freigegeben",
+      "rejected": "Entwurf abgelehnt"
+    },
     "sent": "Als an den Kunden gesendet markiert",
-    "answer": { "confirmed": "Kunde hat beauftragt", "rejected": "Kunde hat abgelehnt" },
-    "undone": "Rückgängig gemacht"
+    "answer": {
+      "confirmed": "Kunde hat beauftragt",
+      "rejected": "Kunde hat abgelehnt"
+    },
+    "undone": "Rückgängig gemacht",
+    "fixed": "Kalkulationszeile korrigiert",
+    "fixChecked": "Kalkulationszeile geprüft",
+    "fixReset": "Kalkulationszeile zurück zum KI-Wert"
+  },
+  "calc": {
+    "title": "Kalkulationsentwurf",
+    "lead": "Von der KI aus dem Baustellenbericht, den Fotos und dem verbrauchten Material gefüllt. Zeilen mit „KI-Schätzung“ standen nicht in den Quellen: prüfen oder korrigieren.",
+    "openGuesses": "Ungeprüfte KI-Schätzungen: {{count}}",
+    "labour": "Lohn: Stunden × Satz je Rolle",
+    "material": "Material aus der Preisliste",
+    "surcharges": "Zuschläge",
+    "sumLabour": "Lohn",
+    "sumMaterial": "Material",
+    "sumSurcharges": "Zuschläge",
+    "prices": "Sätze und Preise aus der Preisliste der Firma: erfundene Demo-Werte, netto, in €.",
+    "from": {
+      "report": "Aus dem Baustellenbericht",
+      "photo": "Aus einem Foto",
+      "material": "Aus dem verbrauchten Material"
+    },
+    "guess": "KI-Schätzung",
+    "fixed": "Korrigiert (KI: {{ai}})",
+    "checked": "Von einer Person geprüft",
+    "correct": "Korrigieren",
+    "h": "Std.",
+    "hours": "Stunden",
+    "qty": "Menge ({{unit}})",
+    "rate": "Satz (€)",
+    "pct": "Prozent {{base}}",
+    "on": {
+      "labour": "auf Lohn",
+      "material": "auf Material"
+    },
+    "save": "Zeile speichern",
+    "reset": "Zurück zum KI-Wert",
+    "locked": "Freigegeben: die Kalkulation ist gesperrt. Zum Korrigieren die Freigabe zurücknehmen."
   }
 }

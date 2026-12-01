@@ -1,6 +1,6 @@
 {
-  "lead": "Extra work outside the contract (Nachtrag). The site describes it in Serbian with a photo; the AI drafts the German justification and a cost estimate from the price table. The project lead edits and approves, the office sends it and records the customer's answer. Separate from the time-and-materials hours on the hours screen.",
-  "guard": "The AI drafts the German text and the estimate; the project lead decides what goes out. The AI sends and signs nothing: the office sends from its own mail and marks it as sent here.",
+  "lead": "Extra work outside the contract (Nachtrag). The site describes it in Serbian with a photo; the AI drafts the German justification and a calculation: hours × rate per role, material from the price list, surcharges. The technical administrator corrects the calculation, the project lead approves, the office sends it and records the customer's answer. Separate from the time-and-materials hours on the hours screen.",
+  "guard": "The AI drafts the German text and the calculation and marks every line it guessed; the technical administrator corrects, the project lead decides what goes out. The AI sends, signs and approves nothing: the office sends from its own mail and marks it as sent here.",
   "steps": {
     "list": "Change orders",
     "approve": "Check and approve",
@@ -8,7 +8,8 @@
   },
   "who": {
     "lead": "Project lead",
-    "office": "Office"
+    "office": "Office",
+    "techAdmin": "Technical administrator"
   },
   "status": {
     "draft": "draft",
@@ -25,7 +26,7 @@
   },
   "list": {
     "title": "All change orders",
-    "lead": "Net amounts from the AI's estimate. The site's original text is under \"More details\".",
+    "lead": "Net amounts from the calculation, with the corrections. The site's original text is under \"More details\".",
     "order": "Change order",
     "sum": "Amount",
     "status": "Status",
@@ -34,11 +35,10 @@
   },
   "ai": {
     "title": "AI drafts for the project lead",
-    "lead": "Each draft has the site's description, the German justification for the customer and a cost estimate from the price table. Each part shows its confidence and reason.",
+    "lead": "Each draft has the site's description, the German justification for the customer and a calculation draft. Each part shows its confidence and reason; guessed lines are marked.",
     "fromSite": "From the site (Serbian)",
     "photo": "Photo: {{caption}}",
     "justification": "Justification for the customer (German)",
-    "estimate": "Cost estimate from the price table",
     "total": "Total",
     "net": "net",
     "why": "Why: {{reason}}",
@@ -50,7 +50,7 @@
     "approvedNote": "Approved. The office sends it and marks it as sent.",
     "sentAlready": "Approved and marked as sent by the office.",
     "rejectedNote": "Rejected. Nothing has gone to the customer.",
-    "low": "Low confidence: read the whole text and check the estimate before approving.",
+    "low": "Low confidence: read the whole text and check the calculation before approving.",
     "empty": "No draft is waiting for the project lead.",
     "rejectWhy": {
       "0": "Already in the contract",
@@ -69,12 +69,54 @@
   },
   "log": {
     "title": "Decision log",
-    "lead": "Every approval, every sending and every answer, with the time and who decided. Newest first.",
+    "lead": "Every correction, approval, sending and answer, with the time and who decided. Newest first.",
     "empty": "No decisions yet.",
     "edited": "Changed and approved",
-    "draft": { "confirmed": "Draft approved", "rejected": "Draft rejected" },
+    "draft": {
+      "confirmed": "Draft approved",
+      "rejected": "Draft rejected"
+    },
     "sent": "Marked as sent to the customer",
-    "answer": { "confirmed": "Customer accepted", "rejected": "Customer rejected" },
-    "undone": "Undone"
+    "answer": {
+      "confirmed": "Customer accepted",
+      "rejected": "Customer rejected"
+    },
+    "undone": "Undone",
+    "fixed": "Calculation line corrected",
+    "fixChecked": "Calculation line checked",
+    "fixReset": "Calculation line back to the AI value"
+  },
+  "calc": {
+    "title": "Calculation draft",
+    "lead": "Filled by the AI from the site report, the photos and the material used. Lines marked \"AI guess\" were not in the sources: check or correct them.",
+    "openGuesses": "AI guesses not checked yet: {{count}}",
+    "labour": "Labour: hours × rate per role",
+    "material": "Material from the price list",
+    "surcharges": "Surcharges",
+    "sumLabour": "Labour",
+    "sumMaterial": "Material",
+    "sumSurcharges": "Surcharges",
+    "prices": "Rates and prices from the company's price list: invented demo figures, net, in €.",
+    "from": {
+      "report": "From the site report",
+      "photo": "From a photo",
+      "material": "From the material used"
+    },
+    "guess": "AI guess",
+    "fixed": "Corrected (AI: {{ai}})",
+    "checked": "Checked by a person",
+    "correct": "Correct",
+    "h": "h",
+    "hours": "Hours",
+    "qty": "Quantity ({{unit}})",
+    "rate": "Rate (€)",
+    "pct": "Percent {{base}}",
+    "on": {
+      "labour": "on labour",
+      "material": "on material"
+    },
+    "save": "Save line",
+    "reset": "Back to the AI value",
+    "locked": "Approved: the calculation is locked. Undo the approval to correct it."
   }
 }

@@ -31,6 +31,7 @@ export const DATA: AutomationMapData = {
     { id: "defects", name: { en: "Defects and closing them", de: "Mängel und Mängelbeseitigung", sr: "Недостаци и затварање" }, hoursPerMonth: 20, impact: 6, effort: 2, demo: { kind: "module", slug: "defects" } },
     { id: "material", name: { en: "Material orders from the site", de: "Materialbestellung von der Baustelle", sr: "Материјал са терена" }, hoursPerMonth: 20, impact: 5, effort: 3, demo: { kind: "idea" } },
     { id: "hiring", name: { en: "Hiring electricians", de: "Einstellung von Elektrikern", sr: "Запошљавање електричара" }, hoursPerMonth: 15, impact: 5, effort: 4, demo: { kind: "idea" } },
+    { id: "calc", name: { en: "Cost calculation for additional works", de: "Nachtragskalkulation", sr: "Калкулација додатних радова" }, hoursPerMonth: 18, impact: 6, effort: 4, demo: { kind: "module", slug: "changes" } },
     { id: "offers", name: { en: "Quotes for distribution boards", de: "Angebote für Verteiler", sr: "Понуде за ормане" }, hoursPerMonth: 30, impact: 7, effort: 7, demo: { kind: "idea" } },
   ],
 };

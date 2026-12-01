@@ -21,14 +21,28 @@
 .ch-edit textarea { width: 100%; box-sizing: border-box; font-family: var(--t-mono); font-size: 13px; line-height: 1.5; padding: 10px; color: var(--t-ink); background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); resize: vertical; }
 .ch-edit .ai-btns { justify-content: flex-start; }
 
-/* Estimate lines: position on the left, qty × price = total on the right; stacked on phones */
+/* Calculation lines: position on the left, qty × rate = amount on the right, then source, AI guess and correction; stacked on phones */
+.ch-sub { margin: 10px 0 4px; font-size: 13px; color: var(--t-ink-2); }
 .ch-lines { list-style: none; margin: 0; padding: 0; border: 1px solid var(--t-border); border-radius: var(--t-radius-card); }
-.ch-lines li { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; padding: 8px 10px; border-top: 1px solid var(--t-border); }
-.ch-lines li:first-child { border-top: 0; }
+.ch-line { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--t-border); min-width: 0; }
+.ch-line:first-child { border-top: 0; }
+.ch-line.guess { border-left: 4px solid var(--t-warn); }
+.ch-line-main { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; min-width: 0; }
+.ch-line-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.ch-guess { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; overflow-wrap: anywhere; }
+.ch-fix-btn { margin-left: auto; }
 .ch-pos { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
 .ch-calc { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-.ch-total { margin: 6px 0 0; text-align: right; font-variant-numeric: tabular-nums; }
-.ch-total b { font-size: 16px; }
+.ch-fix { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.ch-fix label { display: flex; flex-direction: column; gap: 2px; flex: 1 1 120px; min-width: 0; }
+.ch-fix input { min-height: var(--t-tap); box-sizing: border-box; width: 100%; padding: 0 10px; font: inherit; font-variant-numeric: tabular-nums; color: var(--t-ink); background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); }
+.ch-fix input[aria-invalid] { border-color: var(--t-danger); }
+.ch-fix .ai-btns { flex-basis: 100%; justify-content: flex-start; }
+.ch-sums { margin: 8px 0 6px; display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; }
+.ch-sums > div { display: flex; justify-content: space-between; gap: 12px; }
+.ch-sums dt, .ch-sums dd { margin: 0; }
+.ch-sum-total { border-top: 1px solid var(--t-border); padding-top: 4px; font-weight: 700; }
+.ch-sum-total dd { font-size: 16px; }
 
 /* Office: one card per order */
 .ch-cards { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
@@ -41,8 +55,9 @@
 @media (max-width: 640px) {
   .ch-site-note { flex-direction: column; }
   .ch-photo { width: 160px; }
-  .ch-lines li { flex-direction: column; align-items: stretch; }
+  .ch-line-main { flex-direction: column; align-items: stretch; }
   .ch-calc { white-space: normal; }
+  .ch-fix-btn { margin-left: 0; flex: 1 1 100%; }
   .ch-card { flex-direction: column; align-items: stretch; }
   .ch-btns { justify-content: flex-start; max-width: none; }
   .ch-btns .btn { flex: 1 1 auto; }
