@@ -21,7 +21,8 @@
     "inbox": "Inbox",
     "handover": "Handover",
     "safety": "Safety briefing",
-    "progress": "Progress vs plan"
+    "progress": "Progress vs plan",
+    "flow": "Workflow"
   },
   "shell": {
     "home": "Home",

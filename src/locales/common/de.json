@@ -21,7 +21,8 @@
     "inbox": "Posteingang",
     "handover": "Abnahme",
     "safety": "Sicherheitsunterweisung",
-    "progress": "Fortschritt gegen Plan"
+    "progress": "Fortschritt gegen Plan",
+    "flow": "Arbeitsablauf"
   },
   "shell": {
     "home": "Start",

@@ -22,6 +22,7 @@
     "missing": "not sent yet"
   },
   "open": "Open",
+  "flowLink": "How a day flows: from the site to the office",
   "cards": {
     "report": "Serbian voice note and photos → German site diary (Bautagebuch), material, obstructions and tasks.",
     "tests": "Readings per circuit → limit check → draft of the German test report (Prüfprotokoll).",
@@ -36,7 +37,8 @@
     "inbox": "Letters from customers and site managers: who handles them, and a German reply draft.",
     "handover": "Is the section ready to hand over? Tests, defects and papers → German handover record.",
     "safety": "Weekly site briefing and first-week induction for new workers, confirmed on the phone.",
-    "progress": "Done vs planned per site and section, estimated from the daily reports."
+    "progress": "Done vs planned per site and section, estimated from the daily reports.",
+    "flow": "One day on site P2 Kassel, from the voice note to the office and the planning: what the AI drafts and who confirms."
   },
   "techAdmin": {
     "title": "Waiting for me",

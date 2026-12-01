@@ -27,3 +27,9 @@
 .hm-sub { font-size: 14px; color: var(--t-muted); margin: 14px 0 6px; }
 .hm-glance { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
 .hm-glance a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); color: var(--t-ink); text-decoration: none; overflow-wrap: anywhere; }
+
+/* "How a day flows" link to /flow, under the AI note. */
+.hm-flow { margin: 0 0 12px; }
+.hm-flow-link { display: inline-flex; align-items: center; gap: 8px; min-height: var(--t-tap); font-weight: 600; color: var(--t-primary); text-decoration: none; overflow-wrap: anywhere; }
+.hm-flow-link:hover { text-decoration: underline; }
+.hm-flow-link svg { flex: none; width: 18px; height: 18px; }

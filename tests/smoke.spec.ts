@@ -12,6 +12,7 @@ const routes: { path: string; en: string; de: string; sr: string }[] = [
   { path: '/automation-map', en: 'Automation map', sr: 'Мапа аутоматизације', de: 'Automatisierungskarte' },
   { path: '/roles', en: 'Roles', sr: 'Улоге', de: 'Rollen' },
   { path: '/progress', en: 'Progress vs plan', sr: 'Напредак према плану', de: 'Fortschritt gegen Plan' },
+  { path: '/flow', en: 'Workflow', sr: 'Ток рада', de: 'Arbeitsablauf' },
 ];
 
 const widths = [360, 1280] as const;
@@ -74,8 +75,8 @@ test('phone drawer opens, navigates and closes', async ({ page }) => {
   await expect(drawer.getByText('Канцеларија')).toBeVisible();
   await expect(drawer.getByText('Планирање')).toBeVisible();
   // #33: every drawer link has a decorative line icon next to its text.
-  await expect(drawer.locator('.nav-link')).toHaveCount(15);
-  await expect(drawer.locator('.nav-link svg[aria-hidden="true"]')).toHaveCount(15);
+  await expect(drawer.locator('.nav-link')).toHaveCount(16);
+  await expect(drawer.locator('.nav-link svg[aria-hidden="true"]')).toHaveCount(16);
   await expectNoHorizontalScroll(page);
   await drawer.getByRole('link', { name: 'Недостаци' }).click();
   await expect(page).toHaveURL(/\/defects$/);
@@ -195,8 +196,8 @@ test('icons in the sidebar and on the home tiles; skeleton while loading; motion
   await expect(page.locator('h1')).toHaveText('Home');
   await expect(page.getByTestId('skeleton')).toHaveCount(0);
   // #33: sidebar links and home tiles carry the module icon, hidden from screen readers.
-  await expect(page.locator('.sidebar .nav-link svg[aria-hidden="true"]')).toHaveCount(15);
-  await expect(page.locator('[data-module] .hm-ico svg')).toHaveCount(14);
+  await expect(page.locator('.sidebar .nav-link svg[aria-hidden="true"]')).toHaveCount(16);
+  await expect(page.locator('[data-module] .hm-ico svg')).toHaveCount(15);
   await expect(page.locator('.tile-group h2 svg[aria-hidden="true"]')).toHaveCount(3);
   // #39: under prefers-reduced-motion the transitions are off.
   const dur = await page.locator('.btn, .tile').first().evaluate((el) => getComputedStyle(el).transitionDuration);

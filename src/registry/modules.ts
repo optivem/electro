@@ -4,7 +4,7 @@
 // Icons come from one line icon set (lucide-react); they are decorative and always sit next to the text.
 import {
   Building, CalendarRange, ChartNoAxesColumn, Clock, Construction, FileDiff, Gauge, Handshake, HardHat, House, IdCard, Inbox,
-  NotebookPen, Package, TriangleExclamationPoint, UserCog, Users, Workflow, type LucideIcon,
+  NotebookPen, Package, Route, TriangleExclamationPoint, UserCog, Users, Workflow, type LucideIcon,
 } from "lucide-react";
 
 export type Area = "field" | "office" | "planning";
@@ -27,6 +27,7 @@ export const MODULES: readonly ModuleEntry[] = [
   { slug: "progress", area: "office", help: false, icon: ChartNoAxesColumn },
   { slug: "automation-map", area: "planning", help: false, icon: Workflow },
   { slug: "crew", area: "planning", help: false, icon: Users },
+  { slug: "flow", area: "planning", help: false, icon: Route },
   { slug: "roles", area: "planning", help: false, icon: UserCog },
 ];
 

@@ -1,0 +1,15 @@
+{
+  "lead": "One invented working day on one site, from the voice note on site to the office and the planning. Each step shows what comes in, what the AI drafts and who confirms.",
+  "guard": "The AI drafts every step; a person confirms, changes or rejects. The AI never sends to the customer, never signs and never decides who travels.",
+  "day": "Example day: {{site}} {{place}} · {{date}} · foreman {{foreman}}",
+  "laneLead": {
+    "field": "On site, on the phone",
+    "office": "In the office in Serbia",
+    "planning": "Weeks ahead"
+  },
+  "step": "Step {{n}}",
+  "input": "Comes in",
+  "ai": "AI drafts",
+  "confirms": "Confirms",
+  "open": "Open"
+}

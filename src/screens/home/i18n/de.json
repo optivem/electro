@@ -22,6 +22,7 @@
     "missing": "noch nicht gesendet"
   },
   "open": "Öffnen",
+  "flowLink": "So läuft ein Tag: von der Baustelle ins Büro",
   "cards": {
     "report": "Sprachnachricht auf Serbisch und Fotos → Bautagebuch auf Deutsch, Material, Behinderungen und Aufgaben.",
     "tests": "Messwerte je Stromkreis → Prüfung der Grenzwerte → Entwurf des Prüfprotokolls auf Deutsch.",
@@ -36,7 +37,8 @@
     "inbox": "Briefe von Kunden und Bauleitern: wer sie bearbeitet, und ein deutscher Antwortentwurf.",
     "handover": "Ist der Abschnitt übergabereif? Prüfungen, Mängel und Unterlagen → Übergabeprotokoll.",
     "safety": "Wöchentliche Sicherheitsunterweisung und Ersteinweisung neuer Arbeiter, am Handy bestätigt.",
-    "progress": "Erledigt gegenüber Plan je Baustelle und Abschnitt, geschätzt aus den Tagesberichten."
+    "progress": "Erledigt gegenüber Plan je Baustelle und Abschnitt, geschätzt aus den Tagesberichten.",
+    "flow": "Ein Tag auf der Baustelle P2 Kassel, von der Sprachnachricht bis ins Büro und in die Planung: was die KI entwirft und wer bestätigt."
   },
   "techAdmin": {
     "title": "Wartet auf mich",

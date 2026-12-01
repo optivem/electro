@@ -16,6 +16,7 @@ import * as inbox from "@/screens/inbox/data";
 import * as handover from "@/screens/handover/data";
 import * as safety from "@/screens/safety/data";
 import * as progress from "@/screens/progress/data";
+import * as flow from "@/screens/flow/data";
 
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
@@ -49,4 +50,5 @@ export const DATA = {
   handover: () => handover.DATA,
   safety: () => safety.DATA,
   progress: () => progress.DATA,
+  flow: () => flow.DATA,
 };

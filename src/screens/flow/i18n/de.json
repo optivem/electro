@@ -1,0 +1,15 @@
+{
+  "lead": "Ein erfundener Arbeitstag auf einer Baustelle, von der Sprachnachricht vor Ort bis ins Büro und in die Planung. Jeder Schritt zeigt, was hereinkommt, was die KI entwirft und wer bestätigt.",
+  "guard": "Die KI entwirft jeden Schritt; ein Mensch bestätigt, ändert oder lehnt ab. Die KI sendet nie an den Kunden, unterschreibt nie und entscheidet nie, wer reist.",
+  "day": "Beispieltag: {{site}} {{place}} · {{date}} · Vorarbeiter {{foreman}}",
+  "laneLead": {
+    "field": "Auf der Baustelle, am Handy",
+    "office": "Im Büro in Serbien",
+    "planning": "Wochen im Voraus"
+  },
+  "step": "Schritt {{n}}",
+  "input": "Kommt herein",
+  "ai": "KI entwirft",
+  "confirms": "Bestätigt",
+  "open": "Öffnen"
+}

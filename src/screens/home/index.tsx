@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { Route } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ApiScreen } from "@/components/ApiScreen";
 import { KpiTiles } from "@/module-template/KpiTiles";
@@ -109,6 +110,7 @@ function HomeScreen({ dto }: { dto: HomeDto }) {
       <main>
         <HomeHead title={title} lead={t("lead")} />
         <ResponsibleAiNote className="hm-guard">{t("guard")}</ResponsibleAiNote>
+        <p className="hm-flow"><Link to="/flow" className="hm-flow-link" data-testid="home-flow-link"><Route aria-hidden="true" />{t("flowLink")} →</Link></p>
         <div className="home-kpis">
           <KpiTiles items={[
             { label: t("kpi.sites"), value: int(sites) },

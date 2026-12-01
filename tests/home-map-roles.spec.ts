@@ -26,7 +26,7 @@ for (const width of [360, 1280] as const) {
     await expect(page.locator('h1')).toHaveText('Почетна');
     await expect(page.locator('[data-report]')).toHaveCount(4);
     await expect(page.locator('[data-report="missing"]')).toHaveText('још није послат');
-    await expect(page.locator('[data-module]')).toHaveCount(14);
+    await expect(page.locator('[data-module]')).toHaveCount(15);
     await page.locator('[data-module="roles"]').click();
     await expect(page.locator('h1')).toHaveText('Улоге');
     await expectNoHorizontalScroll(page);
