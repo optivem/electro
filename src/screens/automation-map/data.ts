@@ -1,13 +1,41 @@
 // Reference data of this screen, served by the mock API as GET /api/automation-map. Invented.
 // Where to start automating: processes scored by hours, impact and effort.
+import type { Text } from "@/lib/contracts";
 
 export type PlanKey = "score" | "quadrant" | "ranked";
+
+export interface Process {
+  id: string;
+  name: Text;
+  /** Office and site hours per month the process takes today (estimate). */
+  hoursPerMonth: number;
+  /** 1–10, the team's estimate. */
+  impact: number;
+  /** 1–10, the team's estimate. */
+  effort: number;
+  /** "module" = shown in this demo (slug of its screen); "idea" = not built. */
+  demo: { kind: "module"; slug: string } | { kind: "idea" };
+}
 
 export interface AutomationMapData {
   /** What the screen will show, in order (words under plan.<key> in this screen's i18n). */
   plan: PlanKey[];
+  /** Quadrant split: impact at or above `impact` is high, effort at or below `effort` is low. Priority = impact − effort. */
+  thresholds: { impact: number; effort: number };
+  processes: Process[];
 }
 
 export const DATA: AutomationMapData = {
   plan: ["score", "quadrant", "ranked"],
+  thresholds: { impact: 7, effort: 3 },
+  processes: [
+    { id: "report", name: { sr: "Дневни извештаји на немачком", de: "Bautagebücher auf Deutsch" }, hoursPerMonth: 45, impact: 9, effort: 2, demo: { kind: "module", slug: "report" } },
+    { id: "hours", name: { sr: "Сати и regie наплата", de: "Stunden und Regieabrechnung" }, hoursPerMonth: 35, impact: 9, effort: 3, demo: { kind: "module", slug: "hours" } },
+    { id: "papers", name: { sr: "Папири радника", de: "Arbeiterunterlagen" }, hoursPerMonth: 25, impact: 8, effort: 2, demo: { kind: "module", slug: "papers" } },
+    { id: "tests", name: { sr: "Мерења и записници", de: "Messungen und Prüfprotokolle" }, hoursPerMonth: 30, impact: 7, effort: 3, demo: { kind: "module", slug: "tests" } },
+    { id: "defects", name: { sr: "Недостаци и затварање", de: "Mängel und Mängelbeseitigung" }, hoursPerMonth: 20, impact: 6, effort: 2, demo: { kind: "module", slug: "defects" } },
+    { id: "material", name: { sr: "Материјал са терена", de: "Materialbestellung von der Baustelle" }, hoursPerMonth: 20, impact: 5, effort: 3, demo: { kind: "idea" } },
+    { id: "hiring", name: { sr: "Запошљавање електричара", de: "Einstellung von Elektrikern" }, hoursPerMonth: 15, impact: 5, effort: 4, demo: { kind: "idea" } },
+    { id: "offers", name: { sr: "Понуде за ормане", de: "Angebote für Verteiler" }, hoursPerMonth: 30, impact: 7, effort: 7, demo: { kind: "idea" } },
+  ],
 };

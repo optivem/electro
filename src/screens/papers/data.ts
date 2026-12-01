@@ -1,16 +1,110 @@
 // Reference data of this screen, served by the mock API as GET /api/papers. Invented.
 // Worker papers (visa, insurance certificate, registration, training, medical) with expiry warnings.
+// The list of papers is an example to check with the company, not legal advice.
+import type { Text } from "@/lib/contracts";
+import type { PersonId, SiteId } from "@/screens/home/data";
 
 export type PlanKey = "matrix" | "expiry" | "scan" | "actions";
+
+export type PaperKey = "passport" | "visa" | "insurance" | "registration" | "safety" | "medical";
+
+/**
+ * One cell of the matrix. `valid` with the expiry as written on the document (year, year-month or full date, ISO);
+ * `done` for a registration without expiry; `pending` while it is in progress; `missing`; `expired` with the date.
+ */
+export type PaperValue =
+  | { kind: "valid"; until: string; conf?: number }
+  | { kind: "done" }
+  | { kind: "pending" }
+  | { kind: "missing" }
+  | { kind: "expired"; on: string };
+
+export interface WorkerPapers {
+  worker: PersonId;
+  site: SiteId;
+  papers: Record<PaperKey, PaperValue>;
+}
+
+export type PaperAction = "renew" | "replace" | "obtain" | "pull" | "schedule" | "later";
+
+/** A rule hit with the AI's proposal; the office decides. */
+export interface PaperWarning {
+  id: string;
+  worker: PersonId;
+  paper: PaperKey;
+  title: Text;
+  reason: Text;
+  /** Confidence of a date the AI read from a scan, when the warning rests on one. */
+  conf: number | null;
+  /** The choices offered, first one suggested. */
+  actions: PaperAction[];
+}
 
 export interface PapersData {
   /** What the screen will show, in order (words under plan.<key> in this screen's i18n). */
   plan: PlanKey[];
+  /** Today's date for the expiry rules. */
+  today: string;
+  papers: { key: PaperKey; label: Text }[];
+  /** Warn this many days before a paper expires. */
+  warnDays: number;
+  workers: WorkerPapers[];
+  warnings: PaperWarning[];
   /** Items waiting for a person's decision (counted in "needs attention"). */
   queue: { id: string }[];
 }
 
+const valid = (until: string, conf?: number): PaperValue => (conf === undefined ? { kind: "valid", until } : { kind: "valid", until, conf });
+
+const WARNINGS: PaperWarning[] = [
+  {
+    id: "W-nenad-visa",
+    worker: "nenad",
+    paper: "visa",
+    title: { sr: "Ненад Ђ. · виза истиче 12.12.2026.", de: "Nenad Đ. · Visum läuft am 12.12.2026 ab" },
+    reason: { sr: "Пројекат P2 траје до јануара. AI је датум прочитао са скена визе. Предлог: одмах покренути продужење или планирати замену на P2.", de: "Das Projekt P2 läuft bis Januar. Die KI hat das Datum aus dem Scan des Visums gelesen. Vorschlag: Verlängerung sofort einleiten oder Ersatz auf P2 planen." },
+    conf: 93,
+    actions: ["renew", "replace"],
+  },
+  {
+    id: "W-milos-insurance",
+    worker: "milos",
+    paper: "insurance",
+    title: { sr: "Милош К. · нема потврде о осигурању", de: "Miloš K. · keine Versicherungsbescheinigung" },
+    reason: { sr: "Ради на P3 од среде. Предлог: хитно прибавити потврду; до тада канцеларија одлучује да ли остаје на градилишту.", de: "Arbeitet seit Mittwoch auf P3. Vorschlag: Bescheinigung dringend beschaffen; bis dahin entscheidet das Büro, ob er auf der Baustelle bleibt." },
+    conf: null,
+    actions: ["obtain", "pull"],
+  },
+  {
+    id: "W-petar-safety",
+    worker: "petar",
+    paper: "safety",
+    title: { sr: "Петар В. · обука о безбедности истекла 20.11.", de: "Petar V. · Sicherheitsunterweisung am 20.11. abgelaufen" },
+    reason: { sr: "Предлог: онлајн обнова пре следеће смене; AI може да припреми кратку обуку на српском из немачког упутства градилишта.", de: "Vorschlag: Online-Auffrischung vor der nächsten Schicht; die KI kann aus der deutschen Baustellenordnung eine kurze Unterweisung auf Serbisch vorbereiten." },
+    conf: null,
+    actions: ["schedule", "later"],
+  },
+];
+
 export const DATA: PapersData = {
   plan: ["matrix", "expiry", "scan", "actions"],
-  queue: [],
+  today: "2026-11-27",
+  papers: [
+    { key: "passport", label: { sr: "Пасош", de: "Reisepass" } },
+    { key: "visa", label: { sr: "Виза / радна дозвола", de: "Visum / Arbeitserlaubnis" } },
+    { key: "insurance", label: { sr: "Потврда о осигурању (RS–DE)", de: "Versicherungsbescheinigung (RS–DE)" } },
+    { key: "registration", label: { sr: "Пријава у Немачкој", de: "Anmeldung in Deutschland" } },
+    { key: "safety", label: { sr: "Обука о безбедности", de: "Sicherheitsunterweisung" } },
+    { key: "medical", label: { sr: "Лекарски", de: "Arbeitsmedizinische Untersuchung" } },
+  ],
+  warnDays: 30,
+  workers: [
+    { worker: "marko", site: "P1", papers: { passport: valid("2031"), visa: valid("2027-08", 96), insurance: valid("2027-03"), registration: { kind: "done" }, safety: valid("2027-02"), medical: valid("2027-06") } },
+    { worker: "nenad", site: "P2", papers: { passport: valid("2029"), visa: valid("2026-12-12", 93), insurance: valid("2027-01"), registration: { kind: "done" }, safety: valid("2027-05"), medical: valid("2027-04") } },
+    { worker: "milos", site: "P3", papers: { passport: valid("2033"), visa: valid("2027-05", 95), insurance: { kind: "missing" }, registration: { kind: "pending" }, safety: valid("2027-11"), medical: valid("2027-10") } },
+    { worker: "petar", site: "P4", papers: { passport: valid("2028"), visa: valid("2027-03", 94), insurance: valid("2027-06"), registration: { kind: "done" }, safety: { kind: "expired", on: "2026-11-20" }, medical: valid("2027-09") } },
+    { worker: "dejan", site: "P3", papers: { passport: valid("2030"), visa: valid("2027-07", 97), insurance: valid("2027-02"), registration: { kind: "done" }, safety: valid("2027-01"), medical: valid("2026-12") } },
+  ],
+  warnings: WARNINGS,
+  queue: WARNINGS.map((w) => ({ id: w.id })),
 };

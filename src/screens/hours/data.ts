@@ -1,16 +1,114 @@
 // Reference data of this screen, served by the mock API as GET /api/hours. Invented.
 // Weekly hours under German working-time rules, regie work and money waiting for a signature.
+import type { Text } from "@/lib/contracts";
+import type { PersonId, SiteId } from "@/screens/home/data";
 
 export type PlanKey = "week" | "regie" | "draft" | "kpis";
+
+export interface WorkerWeek {
+  worker: PersonId;
+  site: SiteId;
+  /** Hours per day, in the order of `week.days`; 0 = not on site. */
+  hours: number[];
+}
+
+export interface RegieWork {
+  id: string;
+  site: SiteId;
+  what: Text;
+  hours: number;
+  signed: boolean;
+  /** Days since the work was done without the site supervisor's signature. */
+  daysWaiting: number;
+  /** The AI's German regie report draft, when there is one. */
+  draftDe: string | null;
+}
+
+/** An AI note or a rule hit waiting for a person's decision. */
+export interface HoursNote {
+  id: string;
+  kind: "draft" | "ai" | "rule";
+  /** What the note is about: a regie report id or a worker. */
+  ref: string;
+  conf: number | null;
+  title: Text;
+  reason: Text;
+}
 
 export interface HoursData {
   /** What the screen will show, in order (words under plan.<key> in this screen's i18n). */
   plan: PlanKey[];
+  week: { number: number; days: string[] };
+  rules: { maxHoursDay: number; minRestHours: number; sundayWork: boolean };
+  /** € per hour of regie work (invented). */
+  rate: number;
+  workers: WorkerWeek[];
+  regie: RegieWork[];
+  /** A regie report turns red after this many days without a signature. */
+  redAfterDays: number;
+  notes: HoursNote[];
+  /** Hours of office work saved this week (the team's estimate). */
+  savedHoursWeek: number;
   /** Items waiting for a person's decision (counted in "needs attention"). */
   queue: { id: string }[];
 }
 
+const NOTES: HoursNote[] = [
+  {
+    id: "R-31",
+    kind: "draft",
+    ref: "R-31",
+    conf: 89,
+    title: { sr: "AI нацрт regie извештаја R-31", de: "KI-Entwurf Regiebericht R-31" },
+    reason: { sr: "Из дневних извештаја од 24. и 25.11. Без потписа 4 дана: што дуже чека, то га је теже наплатити.", de: "Aus den Bautagebüchern vom 24. und 25.11. Seit 4 Tagen ohne Unterschrift: je länger er wartet, desto schwerer ist er abzurechnen." },
+  },
+  {
+    id: "R-33",
+    kind: "ai",
+    ref: "R-33",
+    conf: 74,
+    title: { sr: "AI запажање · R-33", de: "KI-Hinweis · R-33" },
+    reason: { sr: "Чекање на скелу (8 h) наплативо је углавном ако је ометање пријављено писмено. За P2 пријава је предложена данас; за P3 у дневницима нема писане пријаве.", de: "Wartezeit auf das Gerüst (8 h) ist meist nur abrechenbar, wenn die Behinderung schriftlich angezeigt wurde. Für P2 wurde die Anzeige heute vorgeschlagen; für P3 enthalten die Bautagebücher keine schriftliche Anzeige." },
+  },
+  {
+    id: "H-marko-wed",
+    kind: "rule",
+    ref: "marko",
+    conf: null,
+    title: { sr: "Правило · Марко П. · среда 11,5 h", de: "Regel · Marko P. · Mittwoch 11,5 h" },
+    reason: { sr: "Преко 10 h. Дневни извештај P1 за среду бележи „пуштање у рад, чекали испитивача“. Предлог: прихватити уз напомену, проверити одмор од 11 h до четвртка.", de: "Über 10 h. Das Bautagebuch P1 vom Mittwoch vermerkt „Inbetriebnahme, Warten auf den Prüfer“. Vorschlag: mit Vermerk annehmen, die Ruhezeit von 11 h bis Donnerstag prüfen." },
+  },
+];
+
 export const DATA: HoursData = {
   plan: ["week", "regie", "draft", "kpis"],
-  queue: [],
+  week: { number: 48, days: ["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27"] },
+  rules: { maxHoursDay: 10, minRestHours: 11, sundayWork: false },
+  rate: 58,
+  workers: [
+    { worker: "marko", site: "P1", hours: [10, 10, 11.5, 10, 9] },
+    { worker: "stefan", site: "P1", hours: [10, 10, 10, 10, 8] },
+    { worker: "nenad", site: "P2", hours: [9, 9, 9, 9, 9] },
+    { worker: "ivan", site: "P2", hours: [9, 9, 9, 9, 9] },
+    { worker: "dejan", site: "P3", hours: [10, 12, 10, 10, 10] },
+    { worker: "milos", site: "P3", hours: [0, 0, 8, 8, 8] },
+    { worker: "petar", site: "P4", hours: [8, 8, 8, 8, 6] },
+  ],
+  regie: [
+    {
+      id: "R-31",
+      site: "P2",
+      what: { sr: "Додатни извод за салу за снимање, по налогу надзора", de: "Zusätzlicher Abgang für den Röntgenraum, auf Anordnung der Bauleitung" },
+      hours: 14,
+      signed: false,
+      daysWaiting: 4,
+      draftDe: "Regiebericht Nr. 31 – Klinikum Kassel, Bauteil B\nDatum: 24.–25.11.2026\nAuftrag: zusätzlicher Abgang für Raum B.214, Anordnung der Bauleitung vom 24.11.\nPersonal: 2 Elektriker, je 7 h = 14 h\nMaterial: 25 m NYM-J 5×4 mm², 1 LS-Schalter C32 3P\n\nUnterschrift Bauleitung: ____________",
+    },
+    { id: "R-32", site: "P1", what: { sr: "Померање ормана по захтеву купца", de: "Versetzen des Verteilers auf Wunsch des Auftraggebers" }, hours: 6, signed: true, daysWaiting: 0, draftDe: null },
+    { id: "R-33", site: "P3", what: { sr: "Чекање на скелу, 2 радника по 4 h", de: "Wartezeit auf das Gerüst, 2 Arbeiter je 4 h" }, hours: 8, signed: false, daysWaiting: 2, draftDe: null },
+  ],
+  redAfterDays: 3,
+  notes: NOTES,
+  savedHoursWeek: 5,
+  queue: NOTES.map((n) => ({ id: n.id })),
 };
