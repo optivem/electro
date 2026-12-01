@@ -36,12 +36,11 @@ export interface TestsData {
   where: Text;
   measuredBy: PersonId;
   meter: Text;
-  /** Simplified limits for the demo, not for real tests: insulation ≥ min, Zs ≤ voltage / (factor × In), RCD ≤ max. */
-  limits: { insulationMinMOhm: number; voltage: number; factor: number; rcdMaxMs: number };
   readings: Reading[];
   suspicions: Suspicion[];
-  /** The German test report draft; not released until every finding is resolved, signed by an authorised electrician. */
-  reportDe: string;
+  /** First lines of the German test report draft (title, installation, tester). The rest is built from the readings and the decisions
+   *  (logic.ts); it is not released until every finding is resolved, and an authorised electrician signs it, never the AI. */
+  reportHeadDe: string[];
   /** Items waiting for a person's decision (counted in "needs attention"): the circuits with a finding. */
   queue: { id: string }[];
 }
@@ -56,7 +55,6 @@ export const DATA: TestsData = {
   where: { sr: "Стан 12, разводна табла UV-12", de: "Wohnung 12, Unterverteiler UV-12" },
   measuredBy: "petar",
   meter: { sr: "Мерни уређај бр. 3 (калибрисан 03/2026)", de: "Messgerät Nr. 3 (kalibriert 03/2026)" },
-  limits: { insulationMinMOhm: 1, voltage: 230, factor: 5, rcdMaxMs: 300 },
   readings: [
     r("1", "Светло, соба", "Licht, Zimmer", "B10", 10, "over", 0.62, 18),
     r("2", "Утичнице, соба", "Steckdosen, Zimmer", "B16", 16, "over", 0.71, 18),
@@ -75,6 +73,10 @@ export const DATA: TestsData = {
       reason: { sr: "0 ms није могуће; вероватно није измерено или је погрешно уписано.", de: "0 ms ist nicht möglich; vermutlich nicht gemessen oder falsch eingetragen." },
     },
   ],
-  reportDe: "Prüfprotokoll nach DIN VDE 0100-600 (Entwurf)\nAnlage: Wohnanlage Dresden, Wohnung 12, Verteiler UV-12\nPrüfer: Petar V. · Messgerät Nr. 3, kalibriert 03/2026\nStromkreise 1–4, 8: Isolationswiderstand, Schleifenimpedanz und RCD-Auslösezeit in Ordnung.\nStromkreise 5, 6, 7: offen, Nachmessung erforderlich.\nStatus: nicht freigegeben",
+  reportHeadDe: [
+    "Prüfprotokoll nach DIN VDE 0100-600 (Entwurf)",
+    "Anlage: Wohnanlage Dresden, Wohnung 12, Verteiler UV-12",
+    "Prüfer: Petar V. · Messgerät Nr. 3, kalibriert 03/2026",
+  ],
   queue: [{ id: "C5" }, { id: "C6" }, { id: "C7" }],
 };

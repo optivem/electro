@@ -1,10 +1,113 @@
 {
-  "lead": "Messwerte je Stromkreis, Prüfung der Grenzwerte und Entwurf des deutschen Prüfprotokolls.",
-  "guard": "Die KI markiert verdächtige Werte; das Protokoll unterschreibt eine Elektrofachkraft.",
+  "lead": "Der Elektriker trägt die Messwerte je Stromkreis ein oder fotografiert das Messgerät. Regeln prüfen die Grenzwerte, die KI findet Eintragsfehler, und aus den korrekten Messungen entsteht der Entwurf des deutschen Prüfprotokolls. Das Protokoll unterschreibt eine Elektrofachkraft, nicht die KI.",
+  "guard": "Die KI markiert verdächtige Werte und sagt, warum und wie sicher sie ist; der Elektriker entscheidet, was neu gemessen wird. Das Protokoll unterschreibt eine Elektrofachkraft, nie die KI.",
+  "banner": "Grenzwerte für die Demo vereinfacht (Isolation ≥ {{ins}} MΩ, Schleifenimpedanz ≤ {{zs}}, RCD ≤ {{rcd}} ms). Nicht für echte Prüfungen verwenden; dies ist keine Fachberatung.",
+  "meta": "{{site}} · {{where}} · gemessen von {{who}} · {{meter}}",
   "plan": {
     "readings": "Messwerte je Stromkreis: Isolation (MΩ), Schleifenimpedanz (Ω), RCD-Auslösezeit (ms)",
     "limits": "Prüfung gegen vereinfachte Grenzwerte, mit Hinweis, dass dies keine Fachberatung ist",
     "suspicion": "KI-Verdacht bei unmöglichen oder kopierten Werten (0 ms, überall derselbe Wert)",
     "report": "Entwurf des deutschen Prüfprotokolls; unterschreibt eine Elektrofachkraft, nie die KI"
+  },
+  "steps": {
+    "readings": "Messwerte",
+    "review": "Zu prüfen",
+    "report": "Prüfprotokoll"
+  },
+  "kpi": {
+    "circuits": "Gemessene Stromkreise",
+    "ok": "Stromkreise in Ordnung",
+    "open": "Offene Befunde",
+    "resolved": "Erledigte Befunde"
+  },
+  "table": {
+    "title": "Messwerte je Stromkreis",
+    "lead": "Rot: Wert hält den Grenzwert nicht ein. Gelb: KI-Verdacht auf einen Eintragsfehler.",
+    "circuit": "Stromkreis",
+    "what": "Beschreibung",
+    "protection": "Schutz",
+    "check": "Prüfung"
+  },
+  "check": {
+    "ok": "in Ordnung",
+    "fail": "nicht bestanden",
+    "ai": "KI-Verdacht",
+    "resolved": "erledigt"
+  },
+  "field": {
+    "insulationMOhm": "Isolationswiderstand",
+    "loopOhm": "Schleifenimpedanz Zs",
+    "rcdMs": "RCD-Auslösezeit"
+  },
+  "short": {
+    "insulationMOhm": "Isolation",
+    "loopOhm": "Zs",
+    "rcdMs": "RCD"
+  },
+  "circuit": "Stromkreis {{n}} · {{what}}",
+  "expected": {
+    "insulationMOhm": "≥ {{v}} MΩ",
+    "loopOhm": "≤ {{v}} Ω ({{formula}} für {{prot}})",
+    "rcdMs": "über 0 und ≤ {{v}} ms"
+  },
+  "why": {
+    "insulationMOhm": "Ein zu niedriger Isolationswiderstand bedeutet Fehlerstrom; der Stromkreis darf so nicht in Betrieb gehen.",
+    "loopOhm": "Zu hohe Schleifenimpedanz: Die Schutzeinrichtung schaltet im Fehlerfall womöglich nicht schnell genug ab.",
+    "rcdMs": "Der RCD löst langsamer aus als erlaubt."
+  },
+  "fix": {
+    "insulationMOhm": "Feuchtigkeit oder beschädigtes Kabel suchen, dann neu messen.",
+    "loopOhm": "Klemmstellen und Leitungsquerschnitt prüfen, dann neu messen.",
+    "rcdMs": "RCD prüfen und neu messen."
+  },
+  "ai": {
+    "kind": "KI-Verdacht · {{field}}",
+    "seen": "Eingetragen: {{v}}",
+    "copied": "Derselbe Wert ({{v}}) in jedem Stromkreis; vermutlich kopiert, nicht gemessen.",
+    "why": "Warum: {{reason}}"
+  },
+  "resolve": {
+    "remeasure": "Neu messen",
+    "correct": "Eintrag korrigieren",
+    "accept": "Mit Begründung annehmen",
+    "newValue": "Neuer Wert: {{field}} ({{unit}})",
+    "note": "Begründung (Pflicht)",
+    "save": "Entscheidung speichern",
+    "cancel": "Abbrechen",
+    "undo": "Zurücknehmen",
+    "change": "{{field}}: {{old}} → {{now}} {{unit}}",
+    "by": "entschieden von {{who}}",
+    "done": {
+      "remeasure": "Neu gemessen",
+      "correct": "Eintrag korrigiert",
+      "accept": "Mit Begründung angenommen"
+    },
+    "err": {
+      "empty": "Ohne neuen Wert bleibt der Befund offen.",
+      "number": "Die Eingabe ist keine Zahl; Ziffern und Komma verwenden.",
+      "limit": "Der neue Wert hält den Grenzwert weiterhin nicht ein.",
+      "fixValue": "Den Wert vom Messgerät eintragen; hält er weiter nicht, mit Begründung annehmen oder die Anlage instand setzen.",
+      "noteField": "Begründung",
+      "noteExpected": "eine kurze Begründung (mindestens 5 Zeichen)",
+      "noteReason": "Jede angenommene Abweichung braucht eine Begründung im Protokoll.",
+      "noteFix": "Schreiben, warum der Wert vertretbar ist."
+    }
+  },
+  "review": {
+    "title": "Zu prüfen",
+    "lead": "Jeden Befund erledigt ein Mensch: neu messen, Eintrag korrigieren oder mit Begründung annehmen. Jede Entscheidung kommt ins Entscheidungsprotokoll.",
+    "none": "Keine Befunde."
+  },
+  "report": {
+    "title": "Entwurf des Prüfprotokolls (Deutsch)",
+    "lead": "Das Prüfprotokoll ist immer auf Deutsch, in beiden Sprachen der App. Die KI unterschreibt und versendet es nicht.",
+    "pending": "Nicht freigegeben: {{n}} offene Befunde. Das Protokoll wird erst frei, wenn ein Mensch jeden Befund erledigt hat.",
+    "ready": "Bereit zur Unterschrift durch eine Elektrofachkraft. Es unterschreibt ein Mensch, nie die KI."
+  },
+  "log": {
+    "title": "Entscheidungsprotokoll",
+    "lead": "Jede Entscheidung zu einem Befund, mit Uhrzeit und wer entschieden hat. Neueste zuerst.",
+    "empty": "Noch keine Entscheidungen.",
+    "undone": "Zurückgenommen"
   }
 }

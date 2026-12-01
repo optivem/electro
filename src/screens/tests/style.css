@@ -1,2 +1,61 @@
 /* Styles of the tests screen only; shared parts are in src/styles/. */
-[data-plan="tests"] { max-width: 760px; }
+
+/* Banner: the limits are simplified for the demo */
+.ts-banner { margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--t-warn); border-left-width: 4px; background: var(--t-warn-bg); color: var(--t-ink); border-radius: var(--t-radius-btn); font-size: 14px; overflow-wrap: anywhere; }
+.ts-meta { margin: 0 0 12px; overflow-wrap: anywhere; }
+
+/* Readings: a table in its card; on phones one card per circuit */
+.ts-scroll { overflow-x: auto; margin-top: 8px; }
+.ts-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ts-table th, .ts-table td { padding: 8px; border-bottom: 1px solid var(--t-border); text-align: left; vertical-align: middle; }
+.ts-table th { color: var(--t-muted); font-size: 12px; font-weight: 600; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+.ts-table th.num, .ts-table td.num { text-align: right; }
+.ts-table tbody tr:last-child td { border-bottom: 0; }
+.ts-val.ts-bad { color: var(--t-danger); background: var(--t-danger-bg); font-weight: 700; }
+.ts-val.ts-warn { color: var(--t-warn); background: var(--t-warn-bg); font-weight: 700; }
+.ts-tags { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.ts-c { font-weight: 700; }
+
+@media (max-width: 640px) {
+  .ts-table, .ts-table tbody { display: block; }
+  .ts-table thead { display: none; }
+  .ts-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "head head head" "v1 v2 v3" "check check check"; gap: 6px 8px; padding: 12px 0; border-bottom: 1px solid var(--t-border); }
+  .ts-table tbody tr:last-child { border-bottom: 0; }
+  .ts-table td { display: block; border: 0; padding: 0; min-width: 0; overflow-wrap: anywhere; }
+  .ts-table td.ts-c { grid-area: head; }
+  .ts-table td.ts-what, .ts-table td.ts-prot { display: none; }
+  .ts-table td.ts-c::after { content: attr(data-head); font-weight: 600; }
+  .ts-table td.ts-val { text-align: left; padding: 4px 6px; border-radius: 6px; background: var(--t-bg); white-space: normal; }
+  .ts-table td.ts-val::before { content: attr(data-label); display: block; color: var(--t-muted); font-size: 11px; font-weight: 600; }
+  .ts-table td.ts-val.ts-bad { background: var(--t-danger-bg); }
+  .ts-table td.ts-val.ts-warn { background: var(--t-warn-bg); }
+  .ts-table td.ts-check { grid-area: check; }
+}
+
+/* Findings */
+.ts-finding { display: grid; gap: 10px; }
+.ts-finding .ai-line { margin: 0; overflow-wrap: anywhere; }
+.ts-ai { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; border: 1px solid var(--t-warn); background: var(--t-warn-bg); border-radius: var(--t-radius-btn); padding: 10px 12px; }
+.ts-ai-text { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.ts-ai .ai-kind { color: var(--t-warn); }
+.ts-ai p { color: var(--t-ink); }
+.ts-ai-seen { font-family: var(--t-mono); font-size: 13px; margin: 2px 0 4px !important; }
+.ts-ai-conf { flex: 0 1 180px; min-width: 140px; display: flex; flex-direction: column; gap: 4px; }
+.ts-ai-conf .band { align-self: flex-start; }
+.ts-hows { display: flex; flex-wrap: wrap; gap: 8px; }
+.ts-hows .btn { flex: 1 1 auto; }
+.ts-done { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; overflow-wrap: anywhere; }
+.ts-note { min-width: 0; }
+
+/* Resolve form */
+.ts-form { display: grid; gap: 10px; border-top: 1px solid var(--t-border); padding-top: 10px; }
+.ts-input { display: grid; gap: 6px; min-width: 0; }
+.ts-input label { font-weight: 600; font-size: 14px; }
+.ts-input input, .ts-input textarea { width: 100%; min-height: var(--t-tap); font: inherit; color: var(--t-ink); background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); padding: 8px 10px; }
+.ts-input textarea { resize: vertical; }
+.ts-input input[aria-invalid="true"], .ts-input textarea[aria-invalid="true"] { border-color: var(--t-danger); }
+.ts-input input:focus-visible, .ts-input textarea:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+.ts-form-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* German test report */
+.ts-doc { margin: 12px 0 0; padding: 12px; background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); font-family: var(--t-mono); font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
