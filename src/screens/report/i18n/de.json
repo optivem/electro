@@ -1,10 +1,69 @@
 {
-  "lead": "Der Vorarbeiter spricht eine Nachricht auf Serbisch ein und schickt Fotos; die KI entwirft das deutsche Bautagebuch.",
-  "guard": "Die KI schlägt vor, der Vorarbeiter bestätigt. Nichts geht vor der Bestätigung an den Kunden.",
+  "lead": "Der Vorarbeiter schreibt keinen Bericht: Er spricht 30 Sekunden auf Serbisch ein und schickt drei Fotos. Die KI entwirft das deutsche Bautagebuch, hält Material und Behinderungen fest und schlägt Aufgaben vor. Der Vorarbeiter bestätigt, dann geht der Bericht an die deutsche Bauleitung.",
+  "guard": "Die KI schlägt vor, der Vorarbeiter bestätigt. Nichts geht vor der Bestätigung an den Kunden, und Aufgaben nimmt ein Mensch an.",
   "plan": {
     "voice": "Sprachnachricht auf Serbisch und drei Fotos",
     "extract": "Erkannte Angaben: Kolonne, Stunden, Arbeit, Material, Behinderung, jeweils mit Konfidenz",
     "diary": "Entwurf des deutschen Bautagebuchs",
     "tasks": "Vorgeschlagene Aufgaben: Material bestellen, schriftliche Behinderungsanzeige"
+  },
+  "steps": {
+    "voice": "Nachricht von der Baustelle",
+    "extract": "Erkannte Angaben",
+    "diary": "Bautagebuch",
+    "tasks": "Aufgaben und Protokoll"
+  },
+  "picker": "Bericht",
+  "phone": {
+    "label": "Was der Vorarbeiter tut (Handy)",
+    "voice": "Sprachnachricht · {{len}} · {{who}}",
+    "photos": "Fotos",
+    "photo": "Foto: {{caption}}",
+    "confirm": "Bestätigen und senden",
+    "correct": "Korrigieren",
+    "confirmed": "Bestätigt, an die Bauleitung gesendet",
+    "corrected": "Zur Korrektur zurückgegeben",
+    "hint": "Mit „Bestätigen und senden“ bestätigt der Vorarbeiter den Entwurf; erst dann geht der Bericht an die deutsche Bauleitung."
+  },
+  "extract": {
+    "title": "Was die KI aus der Nachricht erkannt hat",
+    "lead": "Jede Angabe hat eine Konfidenz. Unter 90 % prüft der Vorarbeiter besonders vor der Bestätigung.",
+    "check": "prüfen"
+  },
+  "fields": {
+    "crew": "Kolonne",
+    "hours": "Arbeitszeit",
+    "done": "Ausgeführte Arbeiten",
+    "used": "Verbrauchtes Material",
+    "missing": "Fehlendes Material",
+    "blocker": "Behinderung",
+    "weather": "Wetter"
+  },
+  "diary": {
+    "title": "Bautagebuch (Deutsch, für die Bauleitung)",
+    "lead": "Der Entwurf ist immer auf Deutsch, in beiden Sprachen der App. Die KI sendet ihn nicht selbst.",
+    "pending": "Wartet auf die Bestätigung des Vorarbeiters. Nichts wurde an den Kunden gesendet.",
+    "sent": "Der Vorarbeiter hat bestätigt; das Bautagebuch ging an die deutsche Bauleitung.",
+    "corrected": "Zur Korrektur an den Vorarbeiter zurückgegeben. Nichts wurde an den Kunden gesendet."
+  },
+  "tasks": {
+    "title": "KI-Vorschlag für Aufgaben",
+    "lead": "Jede Aufgabe nimmt ein Mensch an oder lehnt sie ab; die Entscheidung kommt ins Protokoll.",
+    "why": "Warum: {{reason}}",
+    "noBlocker": "Keine Behinderung gemeldet, daher keine schriftliche Anzeige an den Auftraggeber.",
+    "accept": "Aufgabe anlegen",
+    "reject": "Nicht nötig",
+    "accepted": "Aufgabe angelegt",
+    "rejected": "Nicht nötig",
+    "to": { "purchasing": "Einkauf", "projectLead": "Projektleitung" }
+  },
+  "log": {
+    "title": "Entscheidungsprotokoll",
+    "lead": "Jede Bestätigung, Korrektur und Entscheidung über eine Aufgabe, mit Uhrzeit und wer entschieden hat. Neueste zuerst.",
+    "empty": "Noch keine Entscheidungen.",
+    "office": "Büro",
+    "report": { "confirmed": "Bestätigt und gesendet", "rejected": "Zur Korrektur zurückgegeben" },
+    "task": { "confirmed": "Aufgabe angelegt", "rejected": "Aufgabe nicht nötig" },
+    "undone": "Zurückgenommen"
   }
 }

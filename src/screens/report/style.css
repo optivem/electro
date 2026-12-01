@@ -1,2 +1,40 @@
 /* Styles of the report screen only; shared parts are in src/styles/. */
-[data-plan="report"] { max-width: 760px; }
+.rp-picker button { min-height: var(--t-tap); padding: 0 12px; border-radius: var(--t-radius-btn); cursor: pointer; font: inherit; font-size: 14px; }
+.rp-lbl { color: var(--t-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; }
+
+/* The foreman's phone */
+.rp-phone-wrap { max-width: 380px; margin: 0 auto 8px; }
+.rp-phone { border: 8px solid var(--t-chrome); border-radius: 28px; background: var(--t-surface); padding: 14px 12px 16px; overflow-wrap: anywhere; }
+.rp-bar { text-align: center; color: var(--t-muted); font-size: 12px; margin-bottom: 8px; }
+.rp-voice { background: var(--t-primary-subtle); color: var(--t-ink); border-radius: 14px 14px 14px 4px; padding: 10px 12px; font-size: 14px; margin: 8px 0; }
+.rp-voice p { margin: 0; }
+.rp-meta { color: var(--t-muted); font-size: 12px; margin-bottom: 4px; }
+.rp-photos { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.rp-photo { aspect-ratio: 1; border-radius: 8px; background: var(--t-neutral-bg); color: var(--t-muted); display: flex; align-items: flex-end; padding: 4px; font-size: 11px; line-height: 1.2; min-width: 0; }
+.rp-photo.img { background-size: cover; background-position: center; }
+.rp-phone .ai-btns { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 8px; }
+.rp-phone .ai-btns .btn:not(.link) { width: 100%; min-height: 52px; font-size: 16px; }
+.rp-phone .ai-btns .tag { align-self: center; }
+.rp-hint { margin-top: 8px; }
+
+/* Extracted fields */
+.rp-fields { margin: 8px 0 0; }
+.rp-field { display: grid; grid-template-columns: minmax(0, 160px) minmax(0, 1fr); gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--t-border); }
+.rp-field:last-child { border-bottom: 0; }
+.rp-field dt { color: var(--t-muted); font-size: 14px; }
+.rp-field dd { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; min-width: 0; }
+.rp-value { min-width: 0; overflow-wrap: anywhere; }
+.rp-conf { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rp-field.check { border-left: 3px solid var(--t-info); padding-left: 8px; }
+@media (max-width: 480px) { .rp-field { grid-template-columns: minmax(0, 1fr); } }
+
+/* German site diary */
+.rp-doc { margin: 12px 0 0; padding: 12px; background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); font-family: var(--t-mono); font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Tasks: the side column goes under the text on phones */
+.rp-task .ai-side { width: 220px; }
+@media (max-width: 640px) {
+  .rp-task { flex-direction: column; }
+  .rp-task .ai-side { width: 100%; text-align: left; align-items: stretch; }
+  .rp-task .ai-btns { justify-content: flex-start; }
+}

@@ -111,3 +111,40 @@ test('light theme by default, even when the OS prefers dark', async ({ browser }
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await context.close();
 });
+
+test('/report: accepting a task logs the decision; the report without a blocker has no obstruction notice', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/report?lang=sr&theme=light#step-4');
+  const tasks = page.getByTestId('tasks');
+  await expect(tasks.locator('[data-kind="obstruction"]')).toHaveCount(1);
+  const order = page.getByTestId('task-DR-P2-1127-T1');
+  await order.getByRole('button', { name: 'Направи задатак' }).click();
+  await expect(order.locator('.tag')).toHaveText('Задатак направљен');
+  const log = page.locator('.audit li');
+  await expect(log).toHaveCount(1);
+  await expect(log.first()).toContainText('Задатак направљен');
+  await expect(log.first()).toContainText('Уводнице M25');
+  await expectNoHorizontalScroll(page);
+
+  await page.getByTestId('pick-P3').click();
+  await expect(tasks.locator('article')).toHaveCount(1);
+  await expect(tasks.locator('[data-kind="obstruction"]')).toHaveCount(0);
+  await expect(tasks).not.toContainText('Behinderungsanzeige');
+
+  // The decision survives a reload (saved through the mock API).
+  await page.reload();
+  await expect(page.locator('.audit li')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test('/report: nothing is sent before the foreman confirms', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/report?lang=de&theme=dark#step-3');
+  await expect(page.getByTestId('diary-status')).toContainText('Nichts wurde an den Kunden gesendet');
+  await page.goto('/report?lang=de&theme=dark#step-1');
+  await page.getByTestId('phone').getByRole('button', { name: 'Bestätigen und senden' }).click();
+  await expect(page.getByTestId('phone').locator('.tag')).toHaveText('Bestätigt, an die Bauleitung gesendet');
+  await page.getByRole('button', { name: /Bautagebuch/ }).first().click();
+  await expect(page.getByTestId('diary-status')).toContainText('an die deutsche Bauleitung');
+});

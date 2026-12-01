@@ -20,8 +20,12 @@ export interface ExtractedField {
   conf: number;
 }
 
+/** What a suggested task is: order material, a written obstruction notice to the customer, or a follow-up with the customer. */
+export type TaskKind = "order" | "obstruction" | "followUp";
+
 export interface SuggestedTask {
   id: string;
+  kind: TaskKind;
   /** Who gets the task. */
   to: "purchasing" | "projectLead";
   text: Text;
@@ -85,12 +89,14 @@ const REPORTS: DailyReport[] = [
     tasks: [
       {
         id: "DR-P2-1127-T1",
+        kind: "order",
         to: "purchasing",
         text: { sr: "Уводнице M25 за P2, испорука до 01.12.", de: "Kabelverschraubungen M25 für P2, Lieferung bis 01.12." },
         reason: { sr: "Пословођа каже да су уводнице нестале.", de: "Der Vorarbeiter meldet, dass die Kabelverschraubungen aufgebraucht sind." },
       },
       {
         id: "DR-P2-1127-T2",
+        kind: "obstruction",
         to: "projectLead",
         text: { sr: "Писмена пријава ометања (Behinderungsanzeige) немачком купцу: скела на 3. спрату.", de: "Schriftliche Behinderungsanzeige an den Auftraggeber: Gerüst im 3. OG." },
         reason: { sr: "Усмена порука није довољна; писмена штити фирму од пенала за кашњење.", de: "Eine mündliche Mitteilung reicht nicht; die schriftliche Anzeige schützt die Firma vor Vertragsstrafen wegen Verzug." },
@@ -126,6 +132,7 @@ const REPORTS: DailyReport[] = [
     tasks: [
       {
         id: "DR-P3-1127-T1",
+        kind: "followUp",
         to: "projectLead",
         text: { sr: "Потврди немачком купцу термин пуштања у рад: 30.11. у 09:00.", de: "Termin der Inbetriebnahme beim Auftraggeber bestätigen: 30.11., 09:00." },
         reason: { sr: "Термин је поменут само усмено; писмена потврда спречава чекање на испитивача.", de: "Der Termin wurde nur mündlich genannt; eine schriftliche Bestätigung vermeidet Wartezeit auf den Prüfer." },
