@@ -61,3 +61,16 @@ for (const width of [360, 1280] as const) {
     expect(errors, 'console errors').toEqual([]);
   });
 }
+
+test('home: technical administrator sees the "waiting for me" queue and follows a link', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto('/?lang=en&theme=light&role=foreman');
+  await expect(page.locator('[data-techadmin-queue]')).toHaveCount(0);
+  await page.goto('/?lang=en&theme=light&role=techAdmin');
+  await expect(page.locator('[data-techadmin-queue]')).toBeVisible();
+  await expect(page.locator('[data-techadmin-row="inbox"]')).toBeVisible();
+  await expect(page.locator('[data-techadmin-row="regie"]')).toBeVisible();
+  await page.locator('[data-techadmin-row="inbox"] a').click();
+  await expect(page).toHaveURL(/\/inbox/);
+  expect(errors, 'console errors').toEqual([]);
+});

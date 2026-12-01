@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ApiScreen } from "@/components/ApiScreen";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { NeedsAttention } from "@/module-template/NeedsAttention";
+import { TechAdminQueue } from "./TechAdminQueue";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { StackTable } from "@/module-template/StackTable";
 import { api } from "@/lib/api";
@@ -80,6 +81,7 @@ function HomeScreen({ dto }: { dto: HomeDto }) {
           ]} />
         </div>
         <TodaySites data={dto.data} />
+        <TechAdminQueue />
         <NeedsAttention />
         {modulesByArea(screenSlugs).map(({ area, modules }) => (
           <section key={area} className="tile-group">
