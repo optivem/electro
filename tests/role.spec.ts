@@ -62,7 +62,7 @@ test('role: the helper may not send the daily report or decide who travels', asy
   await expect(phone.locator('.sticky-action').getByRole('button').first()).toBeDisabled();
 
   await page.goto('/papers?lang=de&theme=light#step-3');
-  await expect(page.locator('[data-role-blocked="who-travels"]')).toContainText('Nicht erlaubt für Helfer');
+  await expect(page.locator('[data-role-blocked="who-travels"]')).toContainText('Nicht erlaubt für Elektrohelfer');
   await expect(page.getByTestId('warning-W-nenad-visa').getByRole('button').first()).toBeDisabled();
   await expectNoHorizontalScroll(page);
   expect(errors).toEqual([]);

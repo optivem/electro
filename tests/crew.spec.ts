@@ -27,9 +27,9 @@ test('/crew: a card per site with its crew and papers; next week shows the confl
   await expect(page.getByTestId('sites').locator('> li')).toHaveCount(3);
   await expect(kpi(page, 'Распоређених радника')).toHaveText('7');
   await expect(kpi(page, 'Папири у ризику')).toHaveText('4');
-  await expect(kpi(page, 'Помоћници без монтера')).toHaveText('1');
+  await expect(kpi(page, 'Помоћници без електромонтера')).toHaveText('1');
   // #26: Miloš works on P3 next to the foreman only, so he has no fitter.
-  await expect(page.getByTestId('pair-milos-P3')).toContainText('Милош К.: нема монтера');
+  await expect(page.getByTestId('pair-milos-P3')).toContainText('Милош К.: нема електромонтера');
   await expect(page.getByTestId('site-P1')).toContainText('Пословођа: Марко П.');
   await expect(page.getByTestId('posting-milos-P3')).toContainText('Потврда о осигурању (RS–DE): нема');
   // #37: each crew row leads with the worker's initials (decorative).
@@ -92,8 +92,8 @@ test('/crew: a helper without a fitter gets a suggested fitter; the apply-by rul
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/crew?lang=en&theme=light#step-2');
   const pair = page.getByTestId('conflict-C-milos-pair');
-  await expect(pair).toContainText('Helper without a fitter');
-  await expect(pair).toContainText('Suggested fitter: Ivan R.');
+  await expect(pair).toContainText('Helper without an electrician');
+  await expect(pair).toContainText('Suggested electrician: Ivan R.');
   await expect(pair).toContainText('72%');
   await pair.getByRole('button', { name: 'Edit' }).click();
   await page.getByTestId('edit-C-milos-pair').fill('Pair Miloš with Stefan I. from 7 Dec; until then only trays and cables.');
@@ -115,7 +115,7 @@ test('/crew: skills per worker and the helper-to-fitter checklist; changes and t
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/crew?lang=en&theme=light&role=foreman#step-3');
   await expect(page.getByTestId('progress-milos')).toContainText('3 of 6 steps');
-  await expect(page.getByTestId('skill-milos-sockets')).toContainText('Only with a fitter');
+  await expect(page.getByTestId('skill-milos-sockets')).toContainText('Only with an electrician');
 
   // The AI suggests the next step with reason and confidence; the foreman accepts it.
   const s = page.getByTestId('suggestion-S-milos-sockets');

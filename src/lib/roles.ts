@@ -15,13 +15,13 @@ export const ROLES = [
   {
     id: "helper",
     person: { en: "Nikola B.", de: "Nikola B.", sr: "Никола Б." },
-    label: { en: "Helper", de: "Helfer", sr: "Помоћник" },
-    does: { en: "Works next to a fitter, clocks in, photographs defects.", de: "Arbeitet mit einem Monteur, stempelt, fotografiert Mängel.", sr: "Ради уз монтера, пријављује долазак, слика недостатке." },
+    label: { en: "Electrician's helper", de: "Elektrohelfer", sr: "Помоћни електричар" },
+    does: { en: "Works next to an electrician, clocks in, photographs defects.", de: "Arbeitet neben einem Elektromonteur, stempelt, fotografiert Mängel.", sr: "Ради уз електромонтера, пријављује долазак, слика недостатке." },
   },
   {
     id: "fitter",
     person: { en: "Stefan I.", de: "Stefan I.", sr: "Стефан И." },
-    label: { en: "Fitter", de: "Monteur", sr: "Монтер" },
+    label: { en: "Electrician", de: "Elektromonteur", sr: "Електромонтер" },
     does: { en: "Installs, measures, closes defects with a photo.", de: "Montiert, misst, schließt Mängel mit Foto.", sr: "Монтира, мери, затвара недостатке са сликом." },
   },
   {
@@ -34,12 +34,12 @@ export const ROLES = [
     id: "techAdmin",
     person: { en: "Tamara Lj.", de: "Tamara Lj.", sr: "Тамара Љ." },
     label: { en: "Technical administrator", de: "Technischer Administrator", sr: "Технички администратор" },
-    does: { en: "Works remotely in German: reports, Nachträge, letters.", de: "Arbeitet remote auf Deutsch: Berichte, Nachträge, Schreiben.", sr: "Ради на даљину на немачком: извештаји, Nachträge, преписка." },
+    does: { en: "Electrical technician working remotely in German: reports, Nachträge, letters.", de: "Elektrotechniker, arbeitet remote auf Deutsch: Berichte, Nachträge, Schreiben.", sr: "Електротехничар, ради на даљину на немачком: извештаји, Nachträge, преписка." },
   },
   {
     id: "office",
     person: { en: "Jelena M.", de: "Jelena M.", sr: "Јелена М." },
-    label: { en: "Office", de: "Büro", sr: "Канцеларија" },
+    label: { en: "Office administrator", de: "Büroverwaltung", sr: "Административни радник" },
     does: { en: "Hours, billing, worker papers; proposes who travels.", de: "Stunden, Abrechnung, Arbeiterunterlagen; schlägt vor, wer reist.", sr: "Сати, наплата, папири радника; предлаже ко путује." },
   },
   {

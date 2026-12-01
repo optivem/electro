@@ -122,7 +122,7 @@ const CONFLICTS: CrewConflict[] = [
     sites: ["P1"],
     worker: null,
     title: { en: "P1 Leipzig has no foreman from 30 Nov", de: "P1 Leipzig hat ab 30.11. keinen Vorarbeiter", sr: "P1 Лајпциг нема пословођу од 30.11." },
-    reason: { en: "Marko P. travels home on 28 Nov and no other foreman is planned on P1. Stefan I. is a fitter and Miloš K. a helper.", de: "Marko P. fährt am 28.11. nach Hause, und auf P1 ist kein anderer Vorarbeiter geplant. Stefan I. ist Monteur, Miloš K. Helfer.", sr: "Марко П. путује кући 28.11, а на P1 није планиран други пословођа. Стефан И. је монтер, а Милош К. помоћник." },
+    reason: { en: "Marko P. travels home on 28 Nov and no other foreman is planned on P1. Stefan I. is an electrician and Miloš K. a helper.", de: "Marko P. fährt am 28.11. nach Hause, und auf P1 ist kein anderer Vorarbeiter geplant. Stefan I. ist Elektromonteur, Miloš K. Helfer.", sr: "Марко П. путује кући 28.11, а на P1 није планиран други пословођа. Стефан И. је електромонтер, а Милош К. помоћник." },
     suggestion: { en: "Petar V. (P4 Dresden, measurements done on 27 Nov) leads P1 from 30 Nov. His safety training expired on 20 Nov: renew it before he starts.", de: "Petar V. (P4 Dresden, Messungen am 27.11. fertig) leitet P1 ab 30.11. Seine Sicherheitsunterweisung ist am 20.11. abgelaufen: vor dem Start erneuern.", sr: "Петар В. (P4 Дрезден, мерења завршена 27.11) води P1 од 30.11. Обука о безбедности му је истекла 20.11: обновити је пре почетка." },
     conf: 64,
   },
@@ -132,8 +132,8 @@ const CONFLICTS: CrewConflict[] = [
     week: "this",
     sites: ["P3"],
     worker: "milos",
-    title: { en: "Miloš K. (helper) has no fitter on P3 from 25 Nov to 4 Dec", de: "Miloš K. (Helfer) hat vom 25.11. bis 4.12. keinen Monteur auf P3", sr: "Милош К. (помоћник) нема монтера на P3 од 25.11. до 4.12." },
-    reason: { en: "On P3 only Dejan S. is planned, and he leads the site as foreman. A helper works next to a fitter; the foreman is not counted as the pair. Ivan R. is the only fitter whose site keeps a foreman and has no helper until 7 Dec.", de: "Auf P3 ist nur Dejan S. geplant, und er leitet die Baustelle als Vorarbeiter. Ein Helfer arbeitet neben einem Monteur; der Vorarbeiter zählt nicht als Partner. Ivan R. ist der einzige Monteur, dessen Baustelle einen Vorarbeiter behält und bis 7.12. keinen Helfer hat.", sr: "На P3 је планиран само Дејан С., а он води градилиште као пословођа. Помоћник ради уз монтера; пословођа се не рачуна као пар. Иван Р. је једини монтер чије градилиште задржава пословођу и нема помоћника до 7.12." },
+    title: { en: "Miloš K. (helper) has no electrician on P3 from 25 Nov to 4 Dec", de: "Miloš K. (Helfer) hat vom 25.11. bis 4.12. keinen Elektromonteur auf P3", sr: "Милош К. (помоћник) нема електромонтера на P3 од 25.11. до 4.12." },
+    reason: { en: "On P3 only Dejan S. is planned, and he leads the site as foreman. A helper works next to an electrician; the foreman is not counted as the pair. Ivan R. is the only electrician whose site keeps a foreman and has no helper until 7 Dec.", de: "Auf P3 ist nur Dejan S. geplant, und er leitet die Baustelle als Vorarbeiter. Ein Helfer arbeitet neben einem Elektromonteur; der Vorarbeiter zählt nicht als Partner. Ivan R. ist der einzige Elektromonteur, dessen Baustelle einen Vorarbeiter behält und bis 7.12. keinen Helfer hat.", sr: "На P3 је планиран само Дејан С., а он води градилиште као пословођа. Помоћник ради уз електромонтера; пословођа се не рачуна као пар. Иван Р. је једини електромонтер чије градилиште задржава пословођу и нема помоћника до 7.12." },
     suggestion: { en: "Pair Miloš with Ivan R.: Ivan moves from P2 to P3 from 30 Nov to 4 Dec and is back on P2 on 7 Dec, when Luka M. starts. Until 30 Nov Dejan S. gives Miloš only work he may do alone.", de: "Miloš mit Ivan R. als Paar einteilen: Ivan wechselt vom 30.11. bis 4.12. von P2 auf P3 und ist am 7.12., wenn Luka M. anfängt, wieder auf P2. Bis 30.11. gibt Dejan S. Miloš nur Arbeiten, die er allein machen darf.", sr: "Милош у пару са Иваном Р.: Иван прелази са P2 на P3 од 30.11. до 4.12. и враћа се на P2 7.12, кад Лука М. почиње. До 30.11. Дејан С. даје Милошу само послове које сме сам да ради." },
     conf: 72,
     fitter: "ivan",
@@ -162,9 +162,9 @@ const TASKS: CrewData["tasks"] = [
 const STEPS: CrewData["steps"] = [
   { key: "induction", label: { en: "Safety induction and first-aid course", de: "Sicherheitsunterweisung und Erste-Hilfe-Kurs", sr: "Обука о безбедности и курс прве помоћи" } },
   { key: "trays", label: { en: "Two weeks of trays and cable pulling alone, no findings", de: "Zwei Wochen Trassen und Kabelziehen allein, ohne Befund", sr: "Две недеље регала и провлачења каблова сам, без примедби" } },
-  { key: "sockets", label: { en: "20 sockets and switches connected, checked by a fitter or foreman", de: "20 Steckdosen und Schalter angeschlossen, von Monteur oder Vorarbeiter geprüft", sr: "20 утичница и прекидача повезано, проверио монтер или пословођа" } },
-  { key: "board", label: { en: "One sub-distribution board wired together with a fitter", de: "Einen Unterverteiler zusammen mit einem Monteur verdrahtet", sr: "Један разводни орман повезан заједно са монтером" } },
-  { key: "measure", label: { en: "Measurement basics (insulation, loop impedance) with a fitter", de: "Messgrundlagen (Isolation, Schleifenimpedanz) mit einem Monteur", sr: "Основе мерења (изолација, импеданса петље) са монтером" } },
+  { key: "sockets", label: { en: "20 sockets and switches connected, checked by an electrician or foreman", de: "20 Steckdosen und Schalter angeschlossen, von Elektromonteur oder Vorarbeiter geprüft", sr: "20 утичница и прекидача повезано, проверио електромонтер или пословођа" } },
+  { key: "board", label: { en: "One sub-distribution board wired together with an electrician", de: "Einen Unterverteiler zusammen mit einem Elektromonteur verdrahtet", sr: "Један разводни орман повезан заједно са електромонтером" } },
+  { key: "measure", label: { en: "Measurement basics (insulation, loop impedance) with an electrician", de: "Messgrundlagen (Isolation, Schleifenimpedanz) mit einem Elektromonteur", sr: "Основе мерења (изолација, импеданса петље) са електромонтером" } },
   { key: "terms", label: { en: "German site terms and the daily report: short check with the foreman", de: "Deutsche Baustellenbegriffe und Bautagebuch: kurze Prüfung mit dem Vorarbeiter", sr: "Немачки појмови са градилишта и дневни извештај: кратка провера са пословођом" } },
 ];
 

@@ -10,7 +10,7 @@
     "posted": "Eingesetzte Arbeiter",
     "open": "Offene Konflikte",
     "risk": "Unterlagen gefährdet",
-    "unpaired": "Helfer ohne Monteur"
+    "unpaired": "Helfer ohne Elektromonteur"
   },
   "week": {
     "label": "Woche",
@@ -28,7 +28,7 @@
   },
   "role": {
     "foreman": "Vorarbeiter",
-    "fitter": "Monteur",
+    "fitter": "Elektromonteur",
     "helper": "Helfer"
   },
   "member": {
@@ -56,7 +56,7 @@
     "double": "Arbeiter auf zwei Baustellen",
     "papers": "Unterlagen laufen im Einsatz ab",
     "foreman": "Baustelle ohne Vorarbeiter",
-    "pair": "Helfer ohne Monteur",
+    "pair": "Helfer ohne Elektromonteur",
     "applyBy": "Unterlagen nicht rechtzeitig beantragt"
   },
   "conflicts": {
@@ -76,7 +76,7 @@
     "accepted": "Tausch angenommen",
     "edited": "Mit Änderungen angenommen",
     "rejected": "Abgelehnt",
-    "fitter": "Vorgeschlagener Monteur:",
+    "fitter": "Vorgeschlagener Elektromonteur:",
     "ruleKind": "Regel: Antragsfrist",
     "rule": "Regel: {{papers}} fehlt. Anreise {{travel}} − {{lead}} Wochen Bearbeitung − {{buffer}} Woche Puffer = beantragen bis {{date}}, noch {{days}} Tage.",
     "ruleLate": "Regel: {{papers}} fehlt. Anreise {{travel}} − {{lead}} Wochen Bearbeitung − {{buffer}} Woche Puffer = beantragen bis {{date}}, seit {{days}} Tagen vorbei. Die Bearbeitungszeit ist ein erfundener Demo-Wert."
@@ -97,7 +97,7 @@
     "skillsTitle": "Protokoll Qualifikationen",
     "skillsLead": "Jede Änderung einer Qualifikation oder eines Checklistenschritts und jeder entschiedene KI-Vorschlag, mit Zeit und Person. Neueste zuerst.",
     "alone": "Darf allein",
-    "withFitter": "Nur mit Monteur",
+    "withFitter": "Nur mit Elektromonteur",
     "viaAi": "aus dem KI-Vorschlag",
     "stepDone": "Schritt erledigt",
     "stepOpen": "Schritt wieder offen",
@@ -105,9 +105,9 @@
     "suggestRejected": "Vorschlag abgelehnt"
   },
   "pairs": {
-    "title": "Paare (Helfer + Monteur)",
+    "title": "Paare (Helfer + Elektromonteur)",
     "pair": "{{helper}} + {{fitter}}",
-    "alone": "{{helper}}: kein Monteur",
+    "alone": "{{helper}}: kein Elektromonteur",
     "suggested": "KI schlägt {{fitter}} vor · offen",
     "decided": "Vorschlag {{fitter}} · entschieden"
   },
@@ -122,12 +122,12 @@
     "accepted": "Angenommen",
     "already": "Bereits von einer Person gesetzt.",
     "alone": "Darf allein",
-    "withFitter": "Nur mit Monteur",
+    "withFitter": "Nur mit Elektromonteur",
     "setAlone": "Allein erlauben",
-    "setWithFitter": "Nur mit Monteur",
-    "path": "Helfer → Monteur",
+    "setWithFitter": "Nur mit Elektromonteur",
+    "path": "Helfer → Elektromonteur",
     "progress": "{{done}} von {{total}} Schritten",
-    "othersTitle": "Monteure und Vorarbeiter",
+    "othersTitle": "Elektromonteure und Vorarbeiter",
     "othersLead": "Namen öffnen, um eine Tätigkeit zu ändern.",
     "count": "{{n}} von {{total}} Tätigkeiten allein"
   }

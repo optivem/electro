@@ -10,7 +10,7 @@
     "posted": "Workers posted",
     "open": "Conflicts open",
     "risk": "Papers at risk",
-    "unpaired": "Helpers without a fitter"
+    "unpaired": "Helpers without an electrician"
   },
   "week": {
     "label": "Week",
@@ -28,7 +28,7 @@
   },
   "role": {
     "foreman": "Foreman",
-    "fitter": "Fitter",
+    "fitter": "Electrician",
     "helper": "Helper"
   },
   "member": {
@@ -56,7 +56,7 @@
     "double": "Worker on two sites",
     "papers": "Papers expire during the posting",
     "foreman": "Site without a foreman",
-    "pair": "Helper without a fitter",
+    "pair": "Helper without an electrician",
     "applyBy": "Papers not applied for in time"
   },
   "conflicts": {
@@ -76,7 +76,7 @@
     "accepted": "Swap accepted",
     "edited": "Accepted with changes",
     "rejected": "Rejected",
-    "fitter": "Suggested fitter:",
+    "fitter": "Suggested electrician:",
     "ruleKind": "Rule: apply by",
     "rule": "Rule: {{papers}} missing. Travel {{travel}} − {{lead}} weeks processing − {{buffer}} week buffer = apply by {{date}}, {{days}} days left.",
     "ruleLate": "Rule: {{papers}} missing. Travel {{travel}} − {{lead}} weeks processing − {{buffer}} week buffer = apply by {{date}}, passed {{days}} days ago. The lead time is an invented demo value."
@@ -97,7 +97,7 @@
     "skillsTitle": "Skills log",
     "skillsLead": "Every change of a skill or a checklist step and every AI suggestion decided, with the time and who decided. Newest first.",
     "alone": "May do alone",
-    "withFitter": "Only with a fitter",
+    "withFitter": "Only with an electrician",
     "viaAi": "from the AI suggestion",
     "stepDone": "Step done",
     "stepOpen": "Step reopened",
@@ -105,9 +105,9 @@
     "suggestRejected": "Suggestion rejected"
   },
   "pairs": {
-    "title": "Pairs (helper + fitter)",
+    "title": "Pairs (helper + electrician)",
     "pair": "{{helper}} + {{fitter}}",
-    "alone": "{{helper}}: no fitter",
+    "alone": "{{helper}}: no electrician",
     "suggested": "AI suggests {{fitter}} · open",
     "decided": "Suggested {{fitter}} · decided"
   },
@@ -122,12 +122,12 @@
     "accepted": "Accepted",
     "already": "Already set by a person.",
     "alone": "May do alone",
-    "withFitter": "Only with a fitter",
+    "withFitter": "Only with an electrician",
     "setAlone": "Allow alone",
-    "setWithFitter": "Only with a fitter",
-    "path": "Helper → fitter",
+    "setWithFitter": "Only with an electrician",
+    "path": "Helper → electrician",
     "progress": "{{done}} of {{total}} steps",
-    "othersTitle": "Fitters and foremen",
+    "othersTitle": "Electricians and foremen",
     "othersLead": "Open a name to change a task.",
     "count": "{{n}} of {{total}} tasks alone"
   }
