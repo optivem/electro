@@ -1,0 +1,53 @@
+{
+  "lead": "Soll und Ist je Baustelle und Abschnitt. Die KI liest den letzten Tagesbericht und schätzt, wie weit jeder Abschnitt ist; der Polier oder die Bauleitung bestätigt.",
+  "guard": "Die KI schätzt nur. Ein Mensch übernimmt, korrigiert oder verwirft jede Zahl, und jede Entscheidung wird mit Person und Zeit protokolliert. Die Zahlen sind erfunden.",
+  "asOf": "Stand {{date}}",
+  "site": { "label": "Baustelle", "all": "Alle Baustellen", "foreman": "Polier: {{name}}" },
+  "kpi": { "done": "Fertig im Schnitt", "planned": "geplant", "behind": "Abschnitte im Verzug", "open": "Schätzungen zu prüfen" },
+  "status": { "ahead": "Im Plan oder voraus", "onPlan": "Leicht hinter Plan", "behind": "Im Verzug" },
+  "bar": "{{done}} % fertig, {{planned}} % geplant",
+  "est": {
+    "title": "KI-Schätzungen aus den Tagesberichten",
+    "lead": "Jede Karte zeigt den Bericht, den die KI gelesen hat, ihre Schätzung, die Begründung und wie sicher sie ist.",
+    "report": "Tagesbericht {{date}}",
+    "figure": "Fertig: {{from}} % → {{to}} %",
+    "why": "Begründung: {{reason}}",
+    "lowFlag": "Geringe Sicherheit: Zahl vor dem Übernehmen mit der Kolonne prüfen.",
+    "edited": "Korrigiert auf {{value}} %",
+    "editLabel": "Fertig in % (0–100)",
+    "editInvalid": "Bitte eine ganze Zahl von 0 bis 100 eingeben.",
+    "save": "Zahl speichern",
+    "accept": "Übernehmen",
+    "reject": "Verwerfen",
+    "edit": "Korrigieren",
+    "accepted": "Zahl bestätigt",
+    "rejected": "Schätzung verworfen"
+  },
+  "steps": { "estimates": "Schätzungen prüfen", "progress": "Fortschritt gegen Plan" },
+  "table": {
+    "title": "Fortschritt je Abschnitt",
+    "lead": "Im Verzug = mehr als {{n}} Punkte unter dem Soll.",
+    "site": "Baustelle",
+    "section": "Abschnitt",
+    "planned": "Soll %",
+    "done": "Ist %",
+    "gap": "Abweichung",
+    "status": "Status",
+    "progress": "Ist / Soll",
+    "source": "Zahl",
+    "figures": "{{done}} % / {{planned}} %",
+    "fromAi": "Heute bestätigt",
+    "kept": "Letzte Zahl behalten",
+    "waiting": "Letzte Zahl, Schätzung offen"
+  },
+  "log": {
+    "title": "Entscheidungsprotokoll",
+    "lead": "Wer welche Zahl wann bestätigt hat.",
+    "empty": "Noch keine Entscheidungen.",
+    "accepted": "Übernommen",
+    "edited": "Korrigiert",
+    "rejected": "Verworfen",
+    "undone": "Zurückgenommen"
+  },
+  "csv": "CSV exportieren"
+}

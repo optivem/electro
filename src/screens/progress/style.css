@@ -1,0 +1,39 @@
+/* Styles of the progress screen only; shared parts are in src/styles/. */
+.pg-head { display: grid; gap: 8px; }
+.pg-date { margin: 0; font-weight: 600; }
+.pg-sites { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); }
+.pg-sites .btn { height: auto; min-height: var(--t-tap); white-space: normal; text-align: center; }
+
+/* One estimate: the report it read, the figure, reason, confidence and the decision. */
+.pg-split .ai-side { width: 220px; }
+.pg-report { margin: 6px 0; padding: 8px 12px; border-left: 3px solid var(--t-border); background: var(--t-bg); border-radius: var(--t-radius-chip); display: flex; flex-direction: column; gap: 2px; font-size: 14px; overflow-wrap: anywhere; }
+.pg-report small { font-size: 12px; }
+.pg-flag { margin: 6px 0 0; color: var(--t-warn); font-size: 14px; font-weight: 600; }
+.pg-edit { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.pg-edit-row { display: flex; align-items: center; gap: 6px; }
+.pg-edit input { width: 96px; min-height: var(--t-tap); box-sizing: border-box; font: inherit; padding: 0 10px; color: var(--t-ink); background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); }
+.pg-edit input[aria-invalid="true"] { border-color: var(--t-danger); }
+.pg-edit input:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+.pg-edit .ai-btns { justify-content: flex-start; }
+.pg-err { margin: 0; color: var(--t-danger); }
+
+/* Planned vs done: filled bar for done, a marker line for the plan. */
+.pg-name { display: flex; flex-direction: column; min-width: 0; }
+.pg-name small { font-weight: 400; font-size: 12px; }
+.pg-cell { display: flex; flex-direction: column; gap: 4px; min-width: 120px; }
+.pg-nums { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pg-bar { position: relative; height: 8px; border-radius: 4px; background: var(--t-neutral-bg); overflow: visible; }
+.pg-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--t-primary); }
+.pg-bar.ahead .pg-fill { background: var(--t-success); }
+.pg-bar.behind .pg-fill { background: var(--t-warn); }
+.pg-plan { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--t-ink); }
+
+@media (max-width: 640px) {
+  .pg-split { flex-direction: column; }
+  .pg-split .ai-side { width: 100%; text-align: left; align-items: stretch; }
+  .pg-split .ai-btns { justify-content: flex-start; }
+  .pg-split .ai-btns .btn:not(.link) { flex: 1 1 100%; }
+}
+@media (max-width: 480px) {
+  .pg-table .pg-cell { min-width: 110px; }
+}

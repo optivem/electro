@@ -18,7 +18,8 @@
     "material": "Material",
     "inbox": "Posteingang",
     "handover": "Abnahme",
-    "safety": "Sicherheitsunterweisung"
+    "safety": "Sicherheitsunterweisung",
+    "progress": "Fortschritt gegen Plan"
   },
   "shell": {
     "home": "Start",

@@ -17,6 +17,7 @@ export const MODULES: readonly ModuleEntry[] = [
   { slug: "papers", area: "office", help: false },
   { slug: "changes", area: "office", help: false },
   { slug: "inbox", area: "office", help: false },
+  { slug: "progress", area: "office", help: false },
   { slug: "automation-map", area: "planning", help: false },
   { slug: "crew", area: "planning", help: false },
   { slug: "roles", area: "planning", help: false },

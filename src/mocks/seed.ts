@@ -15,11 +15,12 @@ import * as material from "@/screens/material/data";
 import * as inbox from "@/screens/inbox/data";
 import * as handover from "@/screens/handover/data";
 import * as safety from "@/screens/safety/data";
+import * as progress from "@/screens/progress/data";
 
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** Slices that hold a viewer's saved state; `null` = nothing saved yet, the screen starts from its seed. */
-export const STATE_SLUGS = ["report", "tests", "defects", "hours", "papers", "crew", "changes", "material", "inbox", "handover", "safety"] as const;
+export const STATE_SLUGS = ["report", "tests", "defects", "hours", "papers", "crew", "changes", "material", "inbox", "handover", "safety", "progress"] as const;
 export type StateSlug = (typeof STATE_SLUGS)[number];
 
 export type Db = { [K in StateSlug]: Record<string, unknown> | null };
@@ -47,4 +48,5 @@ export const DATA = {
   inbox: () => inbox.DATA,
   handover: () => handover.DATA,
   safety: () => safety.DATA,
+  progress: () => progress.DATA,
 };

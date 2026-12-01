@@ -1,0 +1,53 @@
+{
+  "lead": "Planned vs done per site and section. The AI reads the latest daily report and estimates how far each section is; the foreman or the technical administrator confirms.",
+  "guard": "The AI only estimates. A person accepts, corrects or rejects every figure, and every decision is logged with who and when. Figures are invented.",
+  "asOf": "Status as of {{date}}",
+  "site": { "label": "Site", "all": "All sites", "foreman": "Foreman: {{name}}" },
+  "kpi": { "done": "Done on average", "planned": "planned", "behind": "Sections behind plan", "open": "Estimates to check" },
+  "status": { "ahead": "On or ahead of plan", "onPlan": "Slightly behind", "behind": "Behind plan" },
+  "bar": "{{done}}% done, {{planned}}% planned",
+  "est": {
+    "title": "AI estimates from the daily reports",
+    "lead": "Each card shows the report the AI read, its estimate, the reason and how sure it is.",
+    "report": "Daily report {{date}}",
+    "figure": "Done: {{from}}% → {{to}}%",
+    "why": "Why: {{reason}}",
+    "lowFlag": "Low confidence: check the figure with the crew before accepting.",
+    "edited": "Corrected to {{value}}%",
+    "editLabel": "Done in % (0–100)",
+    "editInvalid": "Enter a whole number from 0 to 100.",
+    "save": "Save figure",
+    "accept": "Accept",
+    "reject": "Reject",
+    "edit": "Correct",
+    "accepted": "Figure confirmed",
+    "rejected": "Estimate rejected"
+  },
+  "steps": { "estimates": "Check estimates", "progress": "Progress vs plan" },
+  "table": {
+    "title": "Progress per section",
+    "lead": "Behind plan = more than {{n}} points under the planned figure.",
+    "site": "Site",
+    "section": "Section",
+    "planned": "Planned %",
+    "done": "Done %",
+    "gap": "Difference",
+    "status": "Status",
+    "progress": "Done / planned",
+    "source": "Figure",
+    "figures": "{{done}}% / {{planned}}%",
+    "fromAi": "Confirmed today",
+    "kept": "Last figure kept",
+    "waiting": "Last figure, estimate open"
+  },
+  "log": {
+    "title": "Decision log",
+    "lead": "Who confirmed which figure, and when.",
+    "empty": "No decisions yet.",
+    "accepted": "Accepted",
+    "edited": "Corrected",
+    "rejected": "Rejected",
+    "undone": "Undone"
+  },
+  "csv": "Export CSV"
+}

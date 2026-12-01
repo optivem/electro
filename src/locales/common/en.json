@@ -18,7 +18,8 @@
     "material": "Material",
     "inbox": "Inbox",
     "handover": "Handover",
-    "safety": "Safety briefing"
+    "safety": "Safety briefing",
+    "progress": "Progress vs plan"
   },
   "shell": {
     "home": "Home",
