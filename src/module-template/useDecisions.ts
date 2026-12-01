@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { reviveDates, useSyncDecisions, type Wire } from "@/lib/wire";
 import type { DecisionRequest } from "@/lib/contracts";
+import { useRoleId } from "@/lib/useRole";
 
 // The one decision hook of every module: decide / undo / audit entries / persistence.
 // Transport-agnostic: the hook only knows `persist.saved` (what the API returned) and `persist.save` (sends one decision: POST /api/<slug>/decisions,
@@ -18,6 +19,8 @@ export interface LogEntry<M = undefined> {
   id: string;
   action: LogAction;
   reason?: number;
+  /** Role id of the person who decided (the role picked in the shell); show it with `useRole().who(by)`. */
+  by?: string;
   meta: M;
 }
 
@@ -58,15 +61,17 @@ export function useDecisionStore<D = Decision, L = LogEntry, X extends object = 
   return { state: st, decisions: st.decisions, log: st.log, update, decide, undo };
 }
 
-/** The standard case: confirm / reject / undo with a reason code and screen-defined `meta` in the audit log. */
+/** The standard case: confirm / reject / undo with a reason code and screen-defined `meta` in the audit log.
+ *  Every entry records the role picked in the shell as `by`. */
 export function useDecisions<M = undefined>(persist: Persist<DecisionsState<Decision, LogEntry<M>>>) {
   const s = useDecisionStore<Decision, LogEntry<M>>(persist);
   const { decide: put, undo: drop } = s;
+  const by = useRoleId();
   const decide = useCallback((id: string, action: LogAction, meta: M, reason?: number) => {
-    const entry = (): LogEntry<M> => ({ at: new Date(), id, action, reason, meta });
+    const entry = (): LogEntry<M> => ({ at: new Date(), id, action, reason, ...(by ? { by } : {}), meta });
     if (action === "undone") drop(id, entry);
     else put(id, { action, reason }, entry);
-  }, [put, drop]);
+  }, [put, drop, by]);
   return { decisions: s.decisions, log: s.log, decide };
 }
 

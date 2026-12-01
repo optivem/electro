@@ -1,0 +1,74 @@
+{
+  "lead": "Wenn einem Trupp Material fehlt, steht das im Tagesbericht. Die KI macht aus jedem Fehlbestand eine Bestellposition (Artikel, Menge, Baustelle) mit Begründung und Konfidenz. Der Vorarbeiter bestätigt, ändert oder lehnt ab; das Büro bestellt und trägt den Liefertermin ein.",
+  "guard": "Die KI schlägt nur Bestellpositionen vor. Der Vorarbeiter entscheidet, was gebraucht wird, und das Büro bestellt über sein eigenes Lieferantenkonto und markiert es hier. Die KI bestellt nichts.",
+  "steps": {
+    "lines": "Fehlbestände bestätigen",
+    "office": "Bestellungen im Büro",
+    "sites": "Lieferungen je Baustelle"
+  },
+  "unit": {
+    "pcs": "Stk.",
+    "m": "m"
+  },
+  "kpi": {
+    "confirm": "Fehlbestände zu bestätigen",
+    "office": "warten auf das Büro",
+    "open": "offene Bestellungen",
+    "due": "fällig diese Woche"
+  },
+  "line": {
+    "title": "KI-Bestellpositionen aus den Tagesberichten",
+    "lead": "Jede Position zitiert den Tagesbericht wörtlich (auf Serbisch, wie gesprochen) und zeigt die Bestellposition der KI mit Begründung und Konfidenz. Der Vorarbeiter der Baustelle bestätigt, ändert die Menge oder lehnt ab.",
+    "kind": "{{site}} · gesagt von {{who}}",
+    "from": "Aus dem Tagesbericht, {{date}}",
+    "why": "Begründung: {{reason}}",
+    "editQty": "Menge ändern",
+    "qtyLabel": "Menge ({{unit}})",
+    "qtyBad": "Eine ganze Zahl von 1 bis 9999 eingeben.",
+    "saveQty": "Speichern und bestätigen",
+    "pending": "Noch nichts bestellt · wartet auf {{who}}",
+    "toOffice": "Bestätigt. In der Warteschlange des Büros, noch nicht bestellt.",
+    "ordered": "Vom Büro bestellt; Lieferung erwartet am {{date}}.",
+    "rejected": "Abgelehnt. Nichts wird bestellt.",
+    "low": "Niedrige Konfidenz: das Zitat vor dem Bestätigen noch einmal lesen.",
+    "empty": "Kein Fehlbestand wartet auf den Vorarbeiter.",
+    "rejectWhy": {
+      "0": "Wird nicht mehr gebraucht",
+      "1": "Falscher Artikel oder falsche Menge",
+      "2": "Auf der Baustelle gekauft"
+    }
+  },
+  "office": {
+    "name": "Büro",
+    "title": "Warteschlange des Büros: bestätigte Positionen bestellen",
+    "lead": "Das Büro bestellt jede bestätigte Position beim Lieferanten und trägt den erwarteten Liefertermin ein. Vorgeschlagen ist der übliche Termin des Lieferanten; das Büro kann einen anderen wählen.",
+    "confirmedBy": "Bestätigt von {{who}}",
+    "usual": "übliche Lieferung {{date}}",
+    "eta": "Erwartete Lieferung",
+    "etaBad": "Ein Datum ab heute wählen.",
+    "mark": "Als bestellt markieren",
+    "orderedOn": "Bestellt · Lieferung {{date}}",
+    "empty": "Noch keine bestätigte Position. Der Vorarbeiter bestätigt die Positionen im ersten Schritt.",
+    "allDone": "Jede bestätigte Position ist bestellt."
+  },
+  "sites": {
+    "title": "Offene Bestellungen und Liefertermine je Baustelle",
+    "lead": "Früher und heute aufgegebene Bestellungen je Baustelle, nach Liefertermin. Bestätigte Positionen, die das Büro noch nicht bestellt hat, stehen auch hier.",
+    "none": "Nichts bestellt.",
+    "eta": "Lieferung {{date}}",
+    "thisWeek": "diese Woche",
+    "late": "verspätet",
+    "notOrdered": "noch nicht bestellt"
+  },
+  "log": {
+    "title": "Entscheidungsprotokoll",
+    "lead": "Jede Bestätigung, Änderung, Ablehnung und Bestellung mit Uhrzeit und wer entschieden hat. Neueste zuerst.",
+    "empty": "Noch keine Entscheidungen.",
+    "line": { "confirmed": "Bestellposition bestätigt", "rejected": "Bestellposition abgelehnt" },
+    "edited": "Menge geändert und bestätigt",
+    "ordered": "Als bestellt markiert",
+    "qty": "{{from}} → {{to}} {{unit}}",
+    "eta": "Lieferung {{date}}",
+    "undone": "Rückgängig gemacht"
+  }
+}

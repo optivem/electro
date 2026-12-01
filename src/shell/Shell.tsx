@@ -3,8 +3,10 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { applyTheme, saveTheme, type Theme } from "@/lib/prefs";
+import { RoleProvider } from "@/lib/useRole";
 import { Nav } from "./Nav";
 import { Toggles } from "./Toggles";
+import { RolePicker } from "./RolePicker";
 
 function Brand() {
   const { t } = useTranslation();
@@ -17,7 +19,7 @@ function Brand() {
   );
 }
 
-/** App shell: top bar + menu drawer on phones, left sidebar from 900px. */
+/** App shell: top bar + menu drawer on phones, left sidebar from 900px. The role picker sits in both; the role is shared through RoleProvider. */
 export function Shell({ initialTheme }: { initialTheme: Theme }) {
   const { t } = useTranslation();
   const [theme, setThemeState] = useState<Theme>(initialTheme);
@@ -33,6 +35,7 @@ export function Shell({ initialTheme }: { initialTheme: Theme }) {
   useEffect(() => setOpen(false), [pathname]);
 
   return (
+    <RoleProvider>
     <div className="shell">
       <header className="topbar">
         <Dialog open={open} onOpenChange={setOpen}>
@@ -55,6 +58,7 @@ export function Shell({ initialTheme }: { initialTheme: Theme }) {
           </DialogContent>
         </Dialog>
         <Brand />
+        <RolePicker variant="compact" />
         <Toggles theme={theme} setTheme={setTheme} />
       </header>
 
@@ -62,6 +66,7 @@ export function Shell({ initialTheme }: { initialTheme: Theme }) {
         <div className="sidebar-brand"><Brand /></div>
         <Nav />
         <div className="sidebar-footer">
+          <RolePicker variant="full" />
           <Toggles theme={theme} setTheme={setTheme} />
         </div>
       </aside>
@@ -70,5 +75,6 @@ export function Shell({ initialTheme }: { initialTheme: Theme }) {
         <Suspense fallback={null}><Outlet /></Suspense>
       </div>
     </div>
+    </RoleProvider>
   );
 }

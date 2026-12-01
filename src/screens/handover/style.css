@@ -1,0 +1,54 @@
+/* Styles of the handover screen only; shared parts are in src/styles/. */
+
+/* Banner: a simplified demo protocol */
+.ho-banner { margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--t-warn); border-left-width: 4px; background: var(--t-warn-bg); color: var(--t-ink); border-radius: var(--t-radius-btn); font-size: 14px; overflow-wrap: anywhere; }
+.ho-meta { margin: 0 0 12px; overflow-wrap: anywhere; }
+
+/* Readiness per section */
+.ho-section { display: grid; gap: 10px; overflow-x: visible; }
+.ho-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.ho-head h3 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.ho-where { margin: 0; overflow-wrap: anywhere; }
+.ho-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ho-checks > li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-bg); min-width: 0; }
+.ho-checks > li.ok { border-left: 4px solid var(--t-success); }
+.ho-checks > li.bad { border-left: 4px solid var(--t-danger); }
+.ho-mark { flex: none; width: 20px; font-weight: 700; text-align: center; }
+.ho-checks > li.ok .ho-mark { color: var(--t-success); }
+.ho-checks > li.bad .ho-mark { color: var(--t-danger); }
+.ho-check-body { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
+.ho-defects { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+
+/* Drafts */
+.ho-draft { display: grid; gap: 10px; }
+.ho-draft .ai-line { margin: 0; overflow-wrap: anywhere; }
+.ho-why { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
+.ho-why-text { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.ho-conf { flex: 0 1 180px; min-width: 140px; display: flex; flex-direction: column; gap: 4px; }
+.ho-conf .band { align-self: flex-start; }
+.ho-notready { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; overflow-wrap: anywhere; }
+.ho-doc { margin: 0; padding: 12px; background: var(--t-bg); color: var(--t-ink); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); font-family: var(--t-mono); font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ho-doc-title { margin: 12px 0 6px; }
+
+/* Forms: the edited draft and the signatures */
+.ho-form, .ho-input { display: grid; gap: 6px; min-width: 0; }
+.ho-form label, .ho-input label, .ho-padlabel { font-weight: 600; font-size: 14px; }
+.ho-form textarea, .ho-input input { width: 100%; min-height: var(--t-tap); font: inherit; color: var(--t-ink); background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); padding: 8px 10px; }
+.ho-form textarea { font-family: var(--t-mono); font-size: 13px; resize: vertical; }
+.ho-form textarea[aria-invalid="true"], .ho-input input[aria-invalid="true"] { border-color: var(--t-danger); }
+.ho-form textarea:focus-visible, .ho-input input:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+.ho-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Signatures */
+.ho-sign { display: grid; gap: 10px; overflow-x: visible; }
+.ho-sign h3 { margin: 0; overflow-wrap: anywhere; }
+.ho-sign > p { margin: 0; }
+.ho-signers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.ho-signer { display: grid; gap: 8px; align-content: start; padding: 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-card); background: var(--t-surface); min-width: 0; }
+.ho-signer.signed { border-color: var(--t-success); }
+.ho-signer p { margin: 0; overflow-wrap: anywhere; }
+.ho-role { font-weight: 700; }
+.ho-pad { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; touch-action: none; cursor: crosshair; color: var(--t-ink); background: var(--t-bg); border: 2px dashed var(--t-border); border-radius: var(--t-radius-btn); }
+.ho-pad[aria-invalid="true"] { border-color: var(--t-danger); }
+.ho-sigimg { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; color: var(--t-ink); background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); }
+.ho-sign > .tag { justify-self: start; font-size: 14px; }

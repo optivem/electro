@@ -1,0 +1,49 @@
+/* Styles of the change-orders screen only; shared parts are in src/styles/. */
+
+/* The list */
+.ch-site { display: block; font-weight: 400; }
+.ch-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ch-orig { display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.ch-list td { vertical-align: top; }
+.ch-list td.st-status .tag { white-space: nowrap; }
+
+/* A draft: the site's note with its photo, the German justification, the estimate */
+.ch-body { display: flex; flex-direction: column; gap: 12px; margin: 8px 0; min-width: 0; }
+.ch-body h4 { margin: 0 0 4px; font-size: 14px; }
+.ch-site-note { display: flex; gap: 12px; align-items: flex-start; }
+.ch-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ch-text p { margin: 0 0 4px; }
+.ch-photo { width: 140px; flex-shrink: 0; aspect-ratio: 4 / 3; border-radius: 8px; background: var(--t-neutral-bg); border: 1px solid var(--t-border); color: var(--t-muted); display: flex; align-items: flex-end; padding: 6px; font-size: 12px; line-height: 1.2; overflow-wrap: anywhere; box-sizing: border-box; }
+.ch-block { min-width: 0; }
+.ch-why { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 6px; }
+.ch-doc { margin: 0 0 6px; padding: 12px; background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); font-family: var(--t-mono); font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ch-edit { display: flex; flex-direction: column; gap: 6px; }
+.ch-edit textarea { width: 100%; box-sizing: border-box; font-family: var(--t-mono); font-size: 13px; line-height: 1.5; padding: 10px; color: var(--t-ink); background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); resize: vertical; }
+.ch-edit .ai-btns { justify-content: flex-start; }
+
+/* Estimate lines: position on the left, qty × price = total on the right; stacked on phones */
+.ch-lines { list-style: none; margin: 0; padding: 0; border: 1px solid var(--t-border); border-radius: var(--t-radius-card); }
+.ch-lines li { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; padding: 8px 10px; border-top: 1px solid var(--t-border); }
+.ch-lines li:first-child { border-top: 0; }
+.ch-pos { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.ch-calc { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.ch-total { margin: 6px 0 0; text-align: right; font-variant-numeric: tabular-nums; }
+.ch-total b { font-size: 16px; }
+
+/* Office: one card per order */
+.ch-cards { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.ch-card { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-card); min-width: 0; }
+.ch-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; overflow-wrap: anywhere; }
+.ch-card-text p { margin: 0; }
+.ch-main { font-weight: 600; }
+.ch-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 360px; }
+
+@media (max-width: 640px) {
+  .ch-site-note { flex-direction: column; }
+  .ch-photo { width: 160px; }
+  .ch-lines li { flex-direction: column; align-items: stretch; }
+  .ch-calc { white-space: normal; }
+  .ch-card { flex-direction: column; align-items: stretch; }
+  .ch-btns { justify-content: flex-start; max-width: none; }
+  .ch-btns .btn { flex: 1 1 auto; }
+}

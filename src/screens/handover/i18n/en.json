@@ -1,0 +1,126 @@
+{
+  "lead": "Handing a section over to the customer (Abnahme). A section is ready only when no defect is open and the test report is released. The AI then drafts the German handover protocol (Abnahmeprotokoll); the project lead checks and edits it, and the customer and the project lead sign it on the phone.",
+  "guard": "The AI drafts the protocol and says why and how sure it is; the project lead decides. Only people sign: the customer and the project lead, never the AI.",
+  "banner": "Simplified handover protocol for the demo. Not legal advice; a real Abnahme follows the contract.",
+  "plan": {
+    "readiness": "Readiness per section: open defects and the status of the test report",
+    "draft": "AI draft of the German handover protocol, with its reason and confidence",
+    "signatures": "Signatures of the customer and the project lead on the phone"
+  },
+  "steps": {
+    "readiness": "Readiness",
+    "draft": "Protocol draft",
+    "signatures": "Signatures"
+  },
+  "kpi": {
+    "ready": "Sections ready",
+    "drafts": "Drafts approved",
+    "signatures": "Signatures",
+    "handed": "Handed over"
+  },
+  "readiness": {
+    "lead": "Read from the customer's defect lists and the test reports. A section is ready only when every check is green."
+  },
+  "section": {
+    "where": "{{site}} · {{doc}}",
+    "ready": "Ready for handover",
+    "blocked": "Not ready"
+  },
+  "check": {
+    "defects": "Defects:",
+    "defectsNone": "none reported.",
+    "defectsOpen": "{{n}} of {{total}} still open.",
+    "defectsClosed": "all {{n}} closed.",
+    "open": "open",
+    "closed": "closed",
+    "report": "Test report:",
+    "reportReleased": "released",
+    "reportReleasedOn": "released on {{date}}",
+    "reportOpen": "not released, {{n}} open findings"
+  },
+  "block": {
+    "defects": {
+      "field": "Open defects",
+      "seen": "{{n}} open: {{ids}}",
+      "expected": "no open defect",
+      "reason": "The customer accepts the work only without open defects; otherwise the handover is refused.",
+      "fix": "Close the defects with a photo first.",
+      "link": "Go to Defects"
+    },
+    "report": {
+      "field": "Test report",
+      "seen": "not released ({{n}} open findings)",
+      "expected": "released: every finding resolved by a person",
+      "reason": "Without a released test report the installation must not be handed over.",
+      "fix": "Resolve the open findings of the test report.",
+      "link": "Go to Measurements"
+    }
+  },
+  "draft": {
+    "title": "Handover protocol (German)",
+    "lead": "The Abnahmeprotokoll is always in German, in every language of the app. The AI drafts it only for ready sections; the project lead accepts, edits or rejects it.",
+    "kind": "AI draft · Abnahmeprotokoll",
+    "why": "Why: {{reason}}",
+    "accept": "Accept draft",
+    "reject": "Reject",
+    "undo": "Undo",
+    "edit": "Edit",
+    "accepted": "Approved",
+    "rejected": "Rejected",
+    "edited": "Edited by the project lead",
+    "label": "Protocol text (German)",
+    "save": "Save and approve",
+    "cancel": "Cancel",
+    "locked": "Already signed: take the signatures back before changing the draft.",
+    "notReady": "no draft until the section is ready.",
+    "goReadiness": "See readiness",
+    "err": {
+      "field": "Protocol text",
+      "expected": "the protocol text (at least 20 characters)",
+      "reason": "An empty protocol cannot be signed.",
+      "fix": "Write the text or cancel to keep the AI's draft."
+    }
+  },
+  "role": {
+    "customer": "Customer",
+    "lead": "Project lead"
+  },
+  "sign": {
+    "lead": "Each person signs on their own: with a finger on the phone or with the mouse. The AI never signs.",
+    "name": "Name of the person signing",
+    "pad": "Signature",
+    "padLabel": "Signature pad: {{who}}",
+    "imageOf": "Signature of {{name}}",
+    "clear": "Clear",
+    "save": "Sign",
+    "signed": "Signed",
+    "signedBy": "{{name}}, {{time}}",
+    "undo": "Take signature back",
+    "needDraft": "Approve the protocol draft first.",
+    "goDraft": "Go to the draft",
+    "handed": "Handed over: both signatures are in.",
+    "waiting": "Waiting for {{n}} signature(s).",
+    "doc": "Protocol to sign (German)",
+    "err": {
+      "nameField": "Name",
+      "nameExpected": "the name of the person signing",
+      "nameReason": "A signature without a name cannot be traced later.",
+      "nameFix": "Enter the name.",
+      "padField": "Signature: {{who}}",
+      "padExpected": "a signature on the pad",
+      "padReason": "Without both signatures the handover is not declared.",
+      "padFix": "Sign in the box with a finger or the mouse."
+    }
+  },
+  "log": {
+    "title": "Decision log",
+    "lead": "Every decision on a draft and every signature, with the time and who it was. Newest first.",
+    "empty": "No decisions yet.",
+    "undone": "Undone",
+    "accepted": "Draft approved",
+    "edited": "Edited and approved",
+    "rejected": "Draft rejected",
+    "signed": "Signed",
+    "draft": "Protocol draft"
+  }
+}

@@ -9,6 +9,7 @@ import { DecisionButtons } from "@/module-template/DecisionButtons";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisions, type Decision, type Decisions, type DecisionsState, type LogEntry, type Persist } from "@/module-template/useDecisions";
 import { api } from "@/lib/api";
+import { useRole } from "@/lib/useRole";
 import { langOf, localeOf } from "@/i18n";
 import type { HomeDto, ReportDto, Text } from "@/lib/contracts";
 import type { DailyReport } from "./data";
@@ -74,6 +75,7 @@ function Phone({ r, home, decisions, decide }: { r: DailyReport; home: Home; dec
           onAccept={() => decide(r.id, "confirmed", meta)}
           onReject={() => decide(r.id, "rejected", meta)}
           onUndo={() => decide(r.id, "undone", meta)}
+          action="send-report"
         />
         <p className="muted small rp-hint">{t("phone.hint")}</p>
       </div>
@@ -169,6 +171,7 @@ function Report({ dto, home }: { dto: ReportDto; home: Home }) {
   const [current, setCurrent] = useState(reports[0].id);
   const r = reports.find((x) => x.id === current) ?? reports[0];
   const { decisions, log, decide } = useDecisions<Meta>({ saved: dto.state, save: api.report.save } as unknown as Persist<DecisionsState<Decision, LogEntry<Meta>>>);
+  const { who } = useRole();
 
   const locale = localeOf(i18n.language);
   const rows: AuditRow[] = log.map((e: LogEntry<Meta>, i) => {
@@ -183,7 +186,7 @@ function Report({ dto, home }: { dto: ReportDto; home: Home }) {
       actionLabel: e.action === "undone" ? t("log.undone") : t(`log.${e.meta?.kind === "task" ? "task" : "report"}.${e.action}`),
       title: where,
       subject: task ? tx(task.text) : undefined,
-      by: e.meta?.kind === "task" ? t("log.office") : foreman ? tx(foreman.name) : undefined,
+      by: who(e.by) ?? (e.meta?.kind === "task" ? t("log.office") : foreman ? tx(foreman.name) : undefined),
     };
   });
 

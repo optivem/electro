@@ -1,5 +1,6 @@
 {
   "lead": "Who may do what. The AI assistant drafts, flags and suggests, but it sends nothing to the customer, signs no reports and does not decide who travels.",
+  "you": "you",
   "guard": "The AI assistant suggests; sending, signing and approving is always done by a person.",
   "matrix": {
     "title": "Roles and rights",

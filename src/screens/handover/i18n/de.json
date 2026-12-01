@@ -1,0 +1,126 @@
+{
+  "lead": "Übergabe eines Abschnitts an den Auftraggeber (Abnahme). Ein Abschnitt ist erst bereit, wenn kein Mangel offen und das Prüfprotokoll freigegeben ist. Dann entwirft die KI das Abnahmeprotokoll; die Projektleitung prüft und bearbeitet es, Auftraggeber und Projektleitung unterschreiben auf dem Handy.",
+  "guard": "Die KI entwirft das Protokoll und sagt, warum und wie sicher; die Projektleitung entscheidet. Unterschreiben nur Menschen: Auftraggeber und Projektleitung, nie die KI.",
+  "banner": "Vereinfachtes Abnahmeprotokoll für die Demo. Keine Rechtsberatung; eine echte Abnahme richtet sich nach dem Vertrag.",
+  "plan": {
+    "readiness": "Bereitschaft je Abschnitt: offene Mängel und Status des Prüfprotokolls",
+    "draft": "KI-Entwurf des Abnahmeprotokolls, mit Begründung und Sicherheit",
+    "signatures": "Unterschriften von Auftraggeber und Projektleitung auf dem Handy"
+  },
+  "steps": {
+    "readiness": "Bereitschaft",
+    "draft": "Protokollentwurf",
+    "signatures": "Unterschriften"
+  },
+  "kpi": {
+    "ready": "Abschnitte bereit",
+    "drafts": "Entwürfe freigegeben",
+    "signatures": "Unterschriften",
+    "handed": "Übergeben"
+  },
+  "readiness": {
+    "lead": "Gelesen aus den Mängellisten des Auftraggebers und den Prüfprotokollen. Ein Abschnitt ist erst bereit, wenn jede Prüfung grün ist."
+  },
+  "section": {
+    "where": "{{site}} · {{doc}}",
+    "ready": "Bereit zur Abnahme",
+    "blocked": "Nicht bereit"
+  },
+  "check": {
+    "defects": "Mängel:",
+    "defectsNone": "keine gemeldet.",
+    "defectsOpen": "{{n}} von {{total}} noch offen.",
+    "defectsClosed": "alle {{n}} erledigt.",
+    "open": "offen",
+    "closed": "erledigt",
+    "report": "Prüfprotokoll:",
+    "reportReleased": "freigegeben",
+    "reportReleasedOn": "freigegeben am {{date}}",
+    "reportOpen": "nicht freigegeben, {{n}} offene Befunde"
+  },
+  "block": {
+    "defects": {
+      "field": "Offene Mängel",
+      "seen": "{{n}} offen: {{ids}}",
+      "expected": "kein offener Mangel",
+      "reason": "Der Auftraggeber nimmt nur ohne offene Mängel ab; sonst wird die Abnahme verweigert.",
+      "fix": "Zuerst die Mängel mit Foto schließen.",
+      "link": "Zu den Mängeln"
+    },
+    "report": {
+      "field": "Prüfprotokoll",
+      "seen": "nicht freigegeben ({{n}} offene Befunde)",
+      "expected": "freigegeben: jeder Befund von einer Person geklärt",
+      "reason": "Ohne freigegebenes Prüfprotokoll darf die Anlage nicht übergeben werden.",
+      "fix": "Die offenen Befunde im Prüfprotokoll klären.",
+      "link": "Zu den Messungen"
+    }
+  },
+  "draft": {
+    "title": "Abnahmeprotokoll (Deutsch)",
+    "lead": "Das Abnahmeprotokoll ist immer auf Deutsch, in jeder Sprache der App. Die KI entwirft es nur für bereite Abschnitte; die Projektleitung gibt es frei, bearbeitet oder verwirft es.",
+    "kind": "KI-Entwurf · Abnahmeprotokoll",
+    "why": "Warum: {{reason}}",
+    "accept": "Entwurf freigeben",
+    "reject": "Verwerfen",
+    "undo": "Rückgängig",
+    "edit": "Bearbeiten",
+    "accepted": "Freigegeben",
+    "rejected": "Verworfen",
+    "edited": "Von der Projektleitung bearbeitet",
+    "label": "Protokolltext (Deutsch)",
+    "save": "Speichern und freigeben",
+    "cancel": "Abbrechen",
+    "locked": "Bereits unterschrieben: erst die Unterschriften zurücknehmen, dann den Entwurf ändern.",
+    "notReady": "kein Entwurf, bis der Abschnitt bereit ist.",
+    "goReadiness": "Zur Bereitschaft",
+    "err": {
+      "field": "Protokolltext",
+      "expected": "der Protokolltext (mindestens 20 Zeichen)",
+      "reason": "Ein leeres Protokoll kann nicht unterschrieben werden.",
+      "fix": "Text schreiben oder abbrechen, um den KI-Entwurf zu behalten."
+    }
+  },
+  "role": {
+    "customer": "Auftraggeber",
+    "lead": "Projektleitung"
+  },
+  "sign": {
+    "lead": "Jede Person unterschreibt selbst: mit dem Finger auf dem Handy oder mit der Maus. Die KI unterschreibt nie.",
+    "name": "Name der unterschreibenden Person",
+    "pad": "Unterschrift",
+    "padLabel": "Unterschriftenfeld: {{who}}",
+    "imageOf": "Unterschrift von {{name}}",
+    "clear": "Löschen",
+    "save": "Unterschreiben",
+    "signed": "Unterschrieben",
+    "signedBy": "{{name}}, {{time}}",
+    "undo": "Unterschrift zurücknehmen",
+    "needDraft": "Zuerst den Protokollentwurf freigeben.",
+    "goDraft": "Zum Entwurf",
+    "handed": "Übergeben: beide Unterschriften liegen vor.",
+    "waiting": "Es fehlen noch {{n}} Unterschrift(en).",
+    "doc": "Protokoll zur Unterschrift (Deutsch)",
+    "err": {
+      "nameField": "Name",
+      "nameExpected": "der Name der unterschreibenden Person",
+      "nameReason": "Eine Unterschrift ohne Namen ist später nicht nachvollziehbar.",
+      "nameFix": "Den Namen eintragen.",
+      "padField": "Unterschrift: {{who}}",
+      "padExpected": "eine Unterschrift im Feld",
+      "padReason": "Ohne beide Unterschriften ist die Abnahme nicht erklärt.",
+      "padFix": "Im Feld mit dem Finger oder der Maus unterschreiben."
+    }
+  },
+  "log": {
+    "title": "Entscheidungsprotokoll",
+    "lead": "Jede Entscheidung zu einem Entwurf und jede Unterschrift, mit Uhrzeit und Person. Neueste zuerst.",
+    "empty": "Noch keine Entscheidungen.",
+    "undone": "Rückgängig",
+    "accepted": "Entwurf freigegeben",
+    "edited": "Bearbeitet und freigegeben",
+    "rejected": "Entwurf verworfen",
+    "signed": "Unterschrieben",
+    "draft": "Protokollentwurf"
+  }
+}

@@ -1,0 +1,56 @@
+/* Styles of the safety screen only; shared parts are in src/styles/. */
+.sf-banner { background: var(--t-warn-bg); color: var(--t-warn); border-radius: var(--t-radius-card); padding: 8px 12px; font-size: 14px; margin: 0 0 16px; overflow-wrap: anywhere; }
+.sf-locked { background: var(--t-info-bg); color: var(--t-info); border-radius: var(--t-radius-card); padding: 8px 12px; font-size: 14px; margin: 0 0 12px; overflow-wrap: anywhere; }
+
+/* Week, site picker and crew. */
+.sf-head { display: grid; gap: 8px; }
+.sf-week { margin: 0; font-weight: 600; }
+.sf-crew { margin: 0; overflow-wrap: anywhere; }
+.sf-sites { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); }
+.sf-sites .btn { height: auto; min-height: var(--t-tap); padding-top: 6px; padding-bottom: 6px; justify-content: flex-start; text-align: left; white-space: normal; }
+.sf-site-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; }
+.sf-site-btn small { font-size: 12px; font-weight: 400; opacity: .85; overflow-wrap: anywhere; }
+.sf-kpi-word { font-size: .7em; line-height: 1.2; overflow-wrap: anywhere; }
+
+/* Topics: one 44px checkbox row per topic. */
+.sf-topics { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.sf-topic { display: flex; align-items: center; gap: 12px; min-height: var(--t-tap); padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-card); background: var(--t-surface); cursor: pointer; }
+.sf-topic.on { border-color: var(--t-primary); }
+.sf-topic input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--t-primary); }
+.sf-topic > span { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.sf-topic small { font-size: 12px; }
+.sf-topic:has(input:disabled) { cursor: default; opacity: .8; }
+
+/* The AI draft: the Serbian text, the German rules folded away. */
+.sf-split .ai-side { width: 240px; }
+.sf-doubts { margin: 6px 0 0; padding-left: 18px; color: var(--t-warn); font-size: 14px; }
+.sf-lang { margin-top: 6px !important; font-size: 13px !important; }
+.sf-doc { margin: 8px 0; padding: 12px; background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); font-family: inherit; font-size: 14px; line-height: 1.5; color: var(--t-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.sf-edit { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.sf-edit textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; line-height: 1.5; padding: 10px; color: var(--t-ink); background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); resize: vertical; }
+.sf-edit textarea:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+.sf-edit .ai-btns { justify-content: flex-start; }
+.sf-rules { margin-top: 8px; font-size: 14px; }
+.sf-rules summary { min-height: var(--t-tap); display: flex; align-items: center; cursor: pointer; color: var(--t-primary); font-weight: 600; }
+.sf-rules ul { margin: 4px 0 0; padding-left: 18px; color: var(--t-muted); overflow-wrap: anywhere; }
+.sf-rules li { margin-bottom: 4px; }
+
+/* Crew: one row per worker with a big confirm button. */
+.sf-crewlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sf-worker { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--t-border); border-left: 4px solid var(--t-warn); border-radius: var(--t-radius-card); background: var(--t-surface); }
+.sf-worker.ok { border-left-color: var(--t-success); }
+.sf-who { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.sf-worker .tag i { font-style: normal; }
+.sf-worker .tag::before { display: none; }
+.sf-act { display: flex; justify-content: flex-end; }
+.sf-missing { margin: 12px 0 0; font-weight: 600; color: var(--t-warn); overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .sf-split { flex-direction: column; }
+  .sf-split .ai-side { width: 100%; text-align: left; align-items: stretch; }
+  .sf-split .ai-btns { justify-content: flex-start; }
+  .sf-split .ai-btns .btn:not(.link) { flex: 1 1 100%; }
+  .sf-worker { grid-template-columns: minmax(0, 1fr) auto; }
+  .sf-act { grid-column: 1 / -1; }
+  .sf-act .btn:not(.link) { flex: 1 1 100%; }
+}

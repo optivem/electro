@@ -11,6 +11,8 @@ import { ValidationIssue } from "@/module-template/ValidationIssue";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisions, type Decision, type Decisions, type DecisionsState, type LogEntry, type Persist } from "@/module-template/useDecisions";
 import { api } from "@/lib/api";
+import { useRole } from "@/lib/useRole";
+import { RoleNote, useGate } from "@/module-template/RoleNote";
 import { langOf, localeOf } from "@/i18n";
 import type { HomeDto, TestsDto, Text } from "@/lib/contracts";
 import type { Reading, TestsData } from "./data";
@@ -196,6 +198,8 @@ function FindingCard({ f, res, who, decide }: { f: Finding; res?: Resolution; wh
   const { t, tx, num, locale } = useFmt();
   const [how, setHow] = useState<How | null>(null);
   const r = f.reading;
+  const gate = useGate("sign-test");
+  const role = useRole();
 
   const expected = useExpected(r);
 
@@ -237,19 +241,20 @@ function FindingCard({ f, res, who, decide }: { f: Finding; res?: Resolution; wh
             <span key={x} className="small">{t("resolve.change", { field: t(`short.${x}`), old: num(res.old?.[x] ?? r[x]), now: num(res.values?.[x] ?? 0), unit: UNIT[x] })}</span>
           ))}
           {res.note && <span className="small ts-note">„{res.note}“</span>}
-          <small className="muted">{t("resolve.by", { who: res.by ?? who })}</small>
-          <Button variant="link" onClick={() => decide(f.id, "undone", res)} data-testid={`undo-${f.id}`}>{t("resolve.undo")}</Button>
+          <small className="muted">{t("resolve.by", { who: role.who(res.by) ?? res.by ?? who })}</small>
+          <Button variant="link" disabled={!gate.ok} onClick={() => decide(f.id, "undone", res)} data-testid={`undo-${f.id}`}>{t("resolve.undo")}</Button>
         </div>
       ) : (
         <>
           <div className="ts-hows" role="group" aria-label={t("circuit", { n: r.circuit, what: tx(r.what) })}>
             {(["remeasure", "correct", "accept"] as How[]).map((h) => (
-              <Button key={h} variant={how === h ? "primary" : "default"} aria-pressed={how === h} onClick={() => setHow(how === h ? null : h)} data-testid={`how-${f.id}-${h}`}>
+              <Button key={h} variant={how === h ? "primary" : "default"} aria-pressed={how === h} disabled={!gate.ok} onClick={() => setHow(how === h ? null : h)} data-testid={`how-${f.id}-${h}`}>
                 {t(`resolve.${h}`)}
               </Button>
             ))}
           </div>
-          {how && <ResolveForm key={how} f={f} how={how} onCancel={() => setHow(null)} onSave={(x) => { decide(f.id, "confirmed", { ...x, by: who }); setHow(null); }} />}
+          <RoleNote action="sign-test" />
+          {how && gate.ok && <ResolveForm key={how} f={f} how={how} onCancel={() => setHow(null)} onSave={(x) => { decide(f.id, "confirmed", { ...x, by: role.role }); setHow(null); }} />}
         </>
       )}
     </article>
@@ -292,6 +297,7 @@ function Tests({ dto, home }: { dto: TestsDto; home: Home }) {
   const all = findings(data.readings, data.suspicions);
   const { decisions, log, decide } = useDecisions<Resolution>({ saved: dto.state, save: api.tests.save } as unknown as Persist<DecisionsState<Decision, LogEntry<Resolution>>>);
   const res = resolutions(decisions, log);
+  const role = useRole();
   const person = home.people.find((p) => p.id === data.measuredBy);
   const who = person ? tx(person.name) : data.measuredBy;
   const site = home.sites.find((s) => s.id === data.site);
@@ -308,7 +314,7 @@ function Tests({ dto, home }: { dto: TestsDto; home: Home }) {
       action: e.action,
       actionLabel: e.action === "undone" ? t("log.undone") : t(`resolve.done.${e.meta?.how ?? "remeasure"}`),
       title: r ? t("circuit", { n: r.circuit, what: tx(r.what) }) : e.id,
-      by: e.meta?.by ?? who,
+      by: role.who(e.by) ?? role.who(e.meta?.by) ?? e.meta?.by ?? who,
       change: e.action === "undone" ? undefined : change,
       reason: e.action === "undone" ? undefined : e.meta?.note,
     };

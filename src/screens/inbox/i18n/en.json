@@ -1,0 +1,84 @@
+{
+  "lead": "Everything that comes in: delivery notes, invoices, plans, letters from the site supervision, photos from the site. The AI suggests the type, the site and who handles it; the office confirms or corrects.",
+  "guard": "The AI sorts and summarises; a person decides where each item goes. German letters stay in German, with a summary in Serbian.",
+  "steps": {
+    "queue": "Incoming",
+    "log": "Routed and log"
+  },
+  "kpi": {
+    "unrouted": "Not routed yet",
+    "low": "Low confidence (under 70%)",
+    "routed": "Routed today"
+  },
+  "channel": {
+    "email": "E-mail",
+    "post": "Post, scanned",
+    "photo": "Photo from the site"
+  },
+  "type": {
+    "delivery": "Delivery note",
+    "invoice": "Invoice",
+    "plan": "Plan revision",
+    "letter": "Letter",
+    "paper": "Worker paper",
+    "defects": "Defect list",
+    "timesheet": "Timesheet",
+    "other": "Other"
+  },
+  "folder": {
+    "delivery": "Delivery notes",
+    "invoice": "Incoming invoices",
+    "plan": "Plans",
+    "letter": "Correspondence",
+    "other": "General archive"
+  },
+  "noSite": "No site",
+  "noHandler": "No handler",
+  "thumb": "Placeholder for {{file}}, no real file",
+  "letter": {
+    "original": "Original letter (German)",
+    "summary": "Summary in Serbian (AI)"
+  },
+  "suggest": {
+    "title": "AI suggests",
+    "type": "Type",
+    "site": "Site",
+    "handler": "Handler",
+    "why": "Why: {{reason}}"
+  },
+  "queue": {
+    "title": "Incoming items",
+    "lead": "Every suggestion shows its reason and confidence. Below 70% the office opens the document before confirming. Nothing is routed without a person."
+  },
+  "btn": {
+    "confirm": "Confirm",
+    "correct": "Correct",
+    "confirmed": "Routed as suggested",
+    "corrected": "Routed with a correction"
+  },
+  "fix": {
+    "save": "Save and route",
+    "cancel": "Cancel"
+  },
+  "routed": {
+    "to": "Routed to:"
+  },
+  "dest": {
+    "open": "{{module}} →",
+    "archive": "Archive · {{folder}} · {{site}}"
+  },
+  "done": {
+    "title": "Where the items went",
+    "lead": "Items for a module open there; the rest goes to the archive folder of its type and site.",
+    "waiting": "Waiting"
+  },
+  "log": {
+    "title": "Decision log",
+    "lead": "Every confirmation, correction and undo, with the time and who decided. Newest first.",
+    "empty": "No decisions yet.",
+    "office": "Office",
+    "confirmed": "Confirmed",
+    "rejected": "Corrected",
+    "undone": "Undone"
+  }
+}

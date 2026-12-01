@@ -12,6 +12,8 @@ import { DecisionButtons } from "@/module-template/DecisionButtons";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisions, type Decision, type Decisions, type DecisionsState, type LogEntry, type Persist } from "@/module-template/useDecisions";
 import { api } from "@/lib/api";
+import { useRole } from "@/lib/useRole";
+import { RoleNote, useGate } from "@/module-template/RoleNote";
 import { langOf, localeOf } from "@/i18n";
 import type { HomeDto, HoursDto, Text } from "@/lib/contracts";
 import type { HoursData, HoursNote, RegieWork } from "./data";
@@ -178,6 +180,7 @@ function RuleNotes({ data, decisions, decide }: { data: HoursData; decisions: De
                     onAccept={() => decide(n.id, "confirmed", meta)}
                     onReject={() => decide(n.id, "rejected", meta)}
                     onUndo={() => decide(n.id, "undone", meta)}
+                    action="approve-hours"
                   />
                 </div>
               </div>
@@ -192,6 +195,7 @@ function RuleNotes({ data, decisions, decide }: { data: HoursData; decisions: De
 function Regie({ data, home, d, decide }: { data: HoursData; home: Home; d: Derived; decide: Decide }) {
   const { t } = useTranslation("hours");
   const { tx, eur, num } = useFmt();
+  const gate = useGate("approve-hours");
   const rows = d.regie.map(({ r, st, sent, recorded }) => {
     const meta: Meta = { kind: "signature", ref: r.id };
     const tag =
@@ -206,9 +210,9 @@ function Regie({ data, home, d, decide }: { data: HoursData; home: Home; d: Deri
         <span key="a">{eur(regieAmount(r, data.rate))}<small className="muted hr-calc">{num(r.hours)} h × {data.rate} €</small></span>,
         <span key="st" className="hr-flags">{tag}{sent && st === "waiting" && <small className="muted">{t("regie.sent")}</small>}</span>,
         st === "waiting" ? (
-          <Button key="b" data-testid={`sig-${r.id}`} onClick={() => decide(sigId(r.id), "confirmed", meta)}>{t("regie.record")}</Button>
+          <Button key="b" data-testid={`sig-${r.id}`} disabled={!gate.ok} onClick={() => decide(sigId(r.id), "confirmed", meta)}>{t("regie.record")}</Button>
         ) : recorded ? (
-          <Button key="b" variant="link" onClick={() => decide(sigId(r.id), "undone", meta)}>{t("common:template.undo")}</Button>
+          <Button key="b" variant="link" disabled={!gate.ok} onClick={() => decide(sigId(r.id), "undone", meta)}>{t("common:template.undo")}</Button>
         ) : null,
       ],
     };
@@ -217,6 +221,7 @@ function Regie({ data, home, d, decide }: { data: HoursData; home: Home; d: Deri
     <div className="card" data-testid="regie">
       <h3>{t("regie.title")}</h3>
       <p className="muted small">{t("regie.lead", { days: data.redAfterDays })}</p>
+      <RoleNote action="approve-hours" />
       <StackTable
         className="hr-regie"
         columns={[
@@ -237,6 +242,7 @@ function DraftBody({ note, draft, edited, open, decide }: { note: HoursNote; dra
   const { tx } = useFmt();
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState(edited ?? draft);
+  const gate = useGate("send-regie");
   return (
     <>
       <p>{t("ai.why", { reason: tx(note.reason) })}</p>
@@ -253,7 +259,7 @@ function DraftBody({ note, draft, edited, open, decide }: { note: HoursNote; dra
         <>
           <pre className="hr-doc" lang="de" data-testid={`draft-${note.ref}`}>{edited ?? draft}</pre>
           {edited && <p className="tag info">{t("ai.edited")}</p>}
-          {open && <Button data-testid={`edit-${note.id}`} onClick={() => setEditing(true)}>{t("ai.edit")}</Button>}
+          {open && <Button data-testid={`edit-${note.id}`} disabled={!gate.ok} onClick={() => setEditing(true)}>{t("ai.edit")}</Button>}
         </>
       )}
     </>
@@ -293,6 +299,7 @@ function Suggestions({ data, d, decisions, decide }: { data: HoursData; d: Deriv
         onConfirm={(id) => decide(id, "confirmed", { kind: "note", ref: notes.find((n) => n.id === id)?.ref ?? id })}
         onReject={(id, reason) => decide(id, "rejected", { kind: "note", ref: notes.find((n) => n.id === id)?.ref ?? id }, reason)}
         onUndo={(id) => decide(id, "undone", { kind: "note", ref: notes.find((n) => n.id === id)?.ref ?? id })}
+        action={(id) => (notes.find((n) => n.id === id)?.kind === "draft" ? "send-regie" : undefined)}
       />
     </div>
   );
@@ -305,6 +312,7 @@ function Hours({ dto, home }: { dto: HoursDto; home: Home }) {
   const { decisions, log, decide: put } = useDecisions<Meta>({ saved: dto.state, save: api.hours.save } as unknown as Persist<DecisionsState<Decision, LogEntry<Meta>>>);
   const decide: Decide = (id, action, meta, reason) => put(id, action, meta, reason);
   const d = derive(data, decisions, log);
+  const { who } = useRole();
 
   const rows: AuditRow[] = log.map((e, i) => {
     const note = data.notes.find((n) => n.id === e.id);
@@ -319,7 +327,7 @@ function Hours({ dto, home }: { dto: HoursDto; home: Home }) {
       action: e.action,
       actionLabel: label,
       title: note ? tx(note.title) : e.meta?.ref ?? e.id,
-      by: t("log.office"),
+      by: who(e.by) ?? t("log.office"),
       reason: e.action === "rejected" && e.reason !== undefined ? t(`ai.rejectWhy.${e.reason}`) : undefined,
     };
   });

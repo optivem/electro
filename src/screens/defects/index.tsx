@@ -12,6 +12,8 @@ import { ConfidenceChip } from "@/module-template/confidence";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisions, type Decision, type Decisions, type DecisionsState, type LogEntry, type Persist } from "@/module-template/useDecisions";
 import { api } from "@/lib/api";
+import { useRole } from "@/lib/useRole";
+import { RoleNote, useGate } from "@/module-template/RoleNote";
 import { langOf, localeOf } from "@/i18n";
 import type { DefectsDto, HomeDto, Text } from "@/lib/contracts";
 import type { ClosureDraft, Defect, DefectsData } from "./data";
@@ -150,10 +152,12 @@ function Close({ data, home, d, decisions, decide, who, setWho }: { data: Defect
   const { tx, lang } = useTx();
   const name = useOwnerName(home);
   const items = data.defects.filter((x) => who === "all" || x.owner === who);
+  const gate = useGate("close-defect");
   return (
     <div className="card" data-testid="close">
       <h3>{t("close.title")}</h3>
       <p className="muted small">{t("close.lead")}</p>
+      <RoleNote action="close-defect" />
       <Filter data={data} home={home} d={d} who={who} setWho={setWho} />
       <div className="df-cards">
         {items.map((x) => {
@@ -176,12 +180,12 @@ function Close({ data, home, d, decisions, decide, who, setWho }: { data: Defect
                 </div>
                 <div className="df-btns">
                   {closed ? (
-                    closedHere && <Button variant="link" onClick={() => decide(closeId(x.id), "undone", meta("close"))}>{t("close.reopen")}</Button>
+                    closedHere && <Button variant="link" disabled={!gate.ok} onClick={() => decide(closeId(x.id), "undone", meta("close"))}>{t("close.reopen")}</Button>
                   ) : (
                     <>
                       {!p && <Button data-testid={`photo-${x.id}`} onClick={() => decide(photoId(x.id), "confirmed", meta("photo"))}>{t("close.pick")}</Button>}
                       {picked && <Button variant="link" onClick={() => decide(photoId(x.id), "undone", meta("photo"))}>{t("close.removePhoto")}</Button>}
-                      <Button variant="ok" data-testid={`close-${x.id}`} disabled={!canClose(p ? 1 : 0)} onClick={() => decide(closeId(x.id), "confirmed", meta("close"))}>{t("close.close")}</Button>
+                      <Button variant="ok" data-testid={`close-${x.id}`} disabled={!gate.ok || !canClose(p ? 1 : 0)} onClick={() => decide(closeId(x.id), "confirmed", meta("close"))}>{t("close.close")}</Button>
                     </>
                   )}
                 </div>
@@ -271,6 +275,7 @@ function DefectsPage({ dto, home }: { dto: DefectsDto; home: Home }) {
   const d = derive(data, home, decisions, log);
   const [who, setWho] = useState<Who>("all");
   const name = useOwnerName(home);
+  const { who: byRole } = useRole();
 
   const rows: AuditRow[] = log.map((e, i) => {
     const defect = data.defects.find((x) => x.id === e.meta?.ref);
@@ -290,7 +295,7 @@ function DefectsPage({ dto, home }: { dto: DefectsDto; home: Home }) {
       actionLabel: label,
       title: defect ? defect.id : list ? t("ai.titleOf", { list }) : e.meta?.ref ?? e.id,
       subject: defect ? (kind === "photo" ? tx(defect.pick) : lang === "en" ? defect.en : defect.sr) : undefined,
-      by: defect ? name(defect.owner) : t("office"),
+      by: byRole(e.by) ?? (defect ? name(defect.owner) : t("office")),
       reason: e.action === "rejected" && e.reason !== undefined ? t(`ai.rejectWhy.${e.reason}`) : undefined,
     };
   });

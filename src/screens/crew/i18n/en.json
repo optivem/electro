@@ -1,0 +1,85 @@
+{
+  "lead": "Who works on which site this week and next: posting dates, travel days, housing, van and papers. The AI flags conflicts and suggests a swap; the office or the project lead decides.",
+  "guard": "The AI finds conflicts and suggests swaps; a person decides. Accepting only records the decision: the AI never moves anyone and never decides who travels.",
+  "steps": {
+    "plan": "Crew plan",
+    "conflicts": "Conflicts and log"
+  },
+  "kpi": {
+    "posted": "Workers posted",
+    "open": "Conflicts open",
+    "risk": "Papers at risk"
+  },
+  "week": {
+    "label": "Week",
+    "this": "This week",
+    "next": "Next week",
+    "range": "week {{n}} · {{from}}–{{to}}"
+  },
+  "site": {
+    "foreman": "Foreman: {{name}}",
+    "noForeman": "No foreman this week",
+    "empty": "Nobody is planned on this site this week.",
+    "double": "On two sites",
+    "open": "open",
+    "decided": "decided"
+  },
+  "role": {
+    "foreman": "Foreman",
+    "electrician": "Electrician"
+  },
+  "member": {
+    "posting": "Posting",
+    "travel": "Travel",
+    "travelDays": "there {{out}} · back {{back}}",
+    "housing": "Housing",
+    "van": "Van",
+    "papers": "Papers"
+  },
+  "papers": {
+    "ok": "Papers OK",
+    "none": "No record in Worker papers",
+    "missing": "{{paper}}: missing",
+    "expired": "{{paper}}: expired",
+    "pending": "{{paper}}: in progress",
+    "lapses": "{{paper}}: expires {{date}}, during the posting",
+    "soon": "{{paper}}: expires {{date}}"
+  },
+  "kind": {
+    "double": "Worker on two sites",
+    "papers": "Papers expire during the posting",
+    "foreman": "Site without a foreman"
+  },
+  "conflicts": {
+    "title": "Conflicts the AI found",
+    "lead": "Each conflict shows why the AI flagged it, a suggested swap and how sure the AI is. Accept, edit the swap or reject; every decision is logged with who made it.",
+    "why": "Why: {{reason}}",
+    "swap": "Suggested swap",
+    "editedNote": "Edited by a person before accepting.",
+    "low": "Low confidence: check the plan before accepting.",
+    "editLabel": "The swap as you want it",
+    "save": "Accept with changes",
+    "cancel": "Cancel",
+    "conf": "Confidence of the swap",
+    "accept": "Accept swap",
+    "reject": "Reject",
+    "edit": "Edit",
+    "accepted": "Swap accepted",
+    "edited": "Accepted with changes",
+    "rejected": "Rejected"
+  },
+  "who": {
+    "label": "Deciding as",
+    "office": "Office",
+    "lead": "Project lead"
+  },
+  "log": {
+    "title": "Decision log",
+    "lead": "Every accepted, edited and rejected swap, with the time and who decided. Newest first. The plan itself changes only when the office moves people.",
+    "empty": "No decisions yet.",
+    "accepted": "Swap accepted",
+    "edited": "Accepted with changes",
+    "rejected": "Rejected",
+    "undone": "Undone"
+  }
+}

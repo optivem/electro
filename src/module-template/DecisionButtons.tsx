@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { RoleNote, useGate } from "./RoleNote";
 
 export interface DecisionLabels { accept: string; reject: string; undo: string; accepted: string; rejected: string }
 
@@ -16,14 +17,17 @@ interface Props {
   other?: ReactNode;
   /** Shown under the open buttons (e.g. why a button is blocked). */
   note?: ReactNode;
+  /** Permission-matrix action this decision needs (e.g. "send-report"). When the current role may not, every button is disabled and the reason shown. */
+  action?: string;
   /** data-attributes for focus handling after a decision. */
   acceptAttrs?: Record<string, string>;
   undoAttrs?: Record<string, string>;
 }
 
 /** Accept / reject / decide differently / undo. Buttons are 44px tall (see .btn in src/styles/base.css). */
-export function DecisionButtons({ decision, labels, onAccept, onReject, onUndo, blocked = {}, other, note, acceptAttrs, undoAttrs }: Props) {
-  const b = (k: "accept" | "reject" | "undo") => (blocked[k] ? { "aria-disabled": true as const, className: "blocked" } : {});
+export function DecisionButtons({ decision, labels, onAccept, onReject, onUndo, blocked = {}, other, note, action, acceptAttrs, undoAttrs }: Props) {
+  const gate = useGate(action);
+  const b = (k: "accept" | "reject" | "undo") => (!gate.ok ? { disabled: true } : blocked[k] ? { "aria-disabled": true as const, className: "blocked" } : {});
   return (
     <div className="ai-btns">
       {decision ? (
@@ -31,6 +35,7 @@ export function DecisionButtons({ decision, labels, onAccept, onReject, onUndo, 
           <span className={`tag ${decision === "accepted" ? "approved" : "rejected"}`}>{decision === "accepted" ? labels.accepted : labels.rejected}</span>
           {other}
           <Button variant="link" {...b("undo")} {...undoAttrs} onClick={onUndo}>{labels.undo}</Button>
+          <RoleNote action={action} />
         </>
       ) : (
         <>
@@ -38,6 +43,7 @@ export function DecisionButtons({ decision, labels, onAccept, onReject, onUndo, 
           {other}
           <Button variant="no" {...b("reject")} onClick={onReject}>{labels.reject}</Button>
           {note}
+          <RoleNote action={action} />
         </>
       )}
     </div>

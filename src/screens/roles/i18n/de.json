@@ -1,5 +1,6 @@
 {
   "lead": "Wer was darf. Der KI-Assistent erstellt Entwürfe, markiert und schlägt vor, aber er schickt nichts an den Kunden, unterschreibt keine Protokolle und entscheidet nicht, wer reist.",
+  "you": "Sie",
   "guard": "Der KI-Assistent schlägt vor; senden, unterschreiben und freigeben tut immer ein Mensch.",
   "matrix": {
     "title": "Rollen und Rechte",

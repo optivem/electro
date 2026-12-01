@@ -1,0 +1,80 @@
+{
+  "lead": "Extra work outside the contract (Nachtrag). The site describes it in Serbian with a photo; the AI drafts the German justification and a cost estimate from the price table. The project lead edits and approves, the office sends it and records the customer's answer. Separate from the time-and-materials hours on the hours screen.",
+  "guard": "The AI drafts the German text and the estimate; the project lead decides what goes out. The AI sends and signs nothing: the office sends from its own mail and marks it as sent here.",
+  "steps": {
+    "list": "Change orders",
+    "approve": "Check and approve",
+    "office": "Send and answer"
+  },
+  "who": {
+    "lead": "Project lead",
+    "office": "Office"
+  },
+  "status": {
+    "draft": "draft",
+    "approved": "approved, not sent",
+    "sent": "sent",
+    "accepted": "accepted",
+    "rejected": "rejected"
+  },
+  "kpi": {
+    "draft": "Drafts ({{count}})",
+    "sent": "Sent, no answer yet ({{count}})",
+    "accepted": "Accepted ({{count}})",
+    "rejected": "Rejected ({{count}})"
+  },
+  "list": {
+    "title": "All change orders",
+    "lead": "Net amounts from the AI's estimate. The site's original text is under \"More details\".",
+    "order": "Change order",
+    "sum": "Amount",
+    "status": "Status",
+    "date": "Reported",
+    "site": "From the site (Serbian)"
+  },
+  "ai": {
+    "title": "AI drafts for the project lead",
+    "lead": "Each draft has the site's description, the German justification for the customer and a cost estimate from the price table. Each part shows its confidence and reason.",
+    "fromSite": "From the site (Serbian)",
+    "photo": "Photo: {{caption}}",
+    "justification": "Justification for the customer (German)",
+    "estimate": "Cost estimate from the price table",
+    "total": "Total",
+    "net": "net",
+    "why": "Why: {{reason}}",
+    "edit": "Edit text",
+    "editLabel": "Justification (German)",
+    "saveEdit": "Save and approve",
+    "edited": "The project lead changed the text",
+    "pending": "Waiting for the project lead. Nothing has gone to the customer.",
+    "approvedNote": "Approved. The office sends it and marks it as sent.",
+    "sentAlready": "Approved and marked as sent by the office.",
+    "rejectedNote": "Rejected. Nothing has gone to the customer.",
+    "low": "Low confidence: read the whole text and check the estimate before approving.",
+    "empty": "No draft is waiting for the project lead.",
+    "rejectWhy": {
+      "0": "Already in the contract",
+      "1": "Quantities or prices wrong",
+      "2": "Justification wrong or too weak"
+    }
+  },
+  "office": {
+    "title": "Send and record the answer",
+    "lead": "Approved change orders go out from the office's own mail. When the customer answers, the office records accepted or rejected.",
+    "waitingLead": "Waiting for the project lead: {{count}}",
+    "markSent": "Mark as sent",
+    "undoSent": "Not sent after all",
+    "accepted": "Customer accepted",
+    "rejected": "Customer rejected"
+  },
+  "log": {
+    "title": "Decision log",
+    "lead": "Every approval, every sending and every answer, with the time and who decided. Newest first.",
+    "empty": "No decisions yet.",
+    "edited": "Changed and approved",
+    "draft": { "confirmed": "Draft approved", "rejected": "Draft rejected" },
+    "sent": "Marked as sent to the customer",
+    "answer": { "confirmed": "Customer accepted", "rejected": "Customer rejected" },
+    "undone": "Undone"
+  }
+}

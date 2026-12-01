@@ -1,0 +1,82 @@
+{
+  "lead": "Die wöchentliche Sicherheitsunterweisung auf der Baustelle. Der Polier wählt die Themen, die KI entwirft die Unterweisung auf Serbisch aus der deutschen Baustellenordnung, der Polier ändert und übernimmt sie, und jeder Arbeiter bestätigt auf dem Handy des Poliers.",
+  "guard": "Die KI entwirft die Unterweisung; der Polier entscheidet, was gesagt wird, und jeder Arbeiter bestätigt selbst. Jeder Schritt wird mit Uhrzeit protokolliert.",
+  "banner": "Die Baustellenordnung und die Texte der Unterweisung sind erfundene, vereinfachte Beispiele. Keine Rechts- oder Sicherheitsberatung; es gilt die Ordnung der echten Baustelle.",
+  "week": "Unterweisung für die Woche {{week}}",
+  "site": {
+    "label": "Baustelle",
+    "crew": "Kolonne: {{names}} · Polier {{foreman}}",
+    "confirmed": "{{n}} von {{total}} bestätigt"
+  },
+  "status": {
+    "none": "Noch keine Themen",
+    "draft": "KI-Entwurf wartet",
+    "accepted": "Übernommen",
+    "rejected": "Entwurf abgelehnt"
+  },
+  "kpi": {
+    "confirmed": "Arbeiter bestätigt",
+    "missing": "Bestätigungen fehlen",
+    "status": "Unterweisung"
+  },
+  "steps": {
+    "topics": "Themen",
+    "draft": "Entwurf",
+    "crew": "Kolonne bestätigt"
+  },
+  "topics": {
+    "title": "Themen der Unterweisung dieser Woche",
+    "lead": "Wählen, was die Kolonne diese Woche braucht. Die KI nimmt die passenden Regeln aus „{{rules}}“ (erfunden).",
+    "rule": "Baustellenregel {{ref}}",
+    "locked": "Über die Unterweisung ist entschieden. Im nächsten Schritt rückgängig machen, um die Themen zu ändern.",
+    "count": "{{n}} Themen gewählt"
+  },
+  "draft": {
+    "title": "Unterweisung für die Kolonne",
+    "lead": "Die KI hat die Unterweisung aus den gewählten Themen entworfen. Der Polier liest sie, ändert sie bei Bedarf und übernimmt sie oder lehnt sie ab.",
+    "kind": "KI-Entwurf · auf Serbisch für die Kolonne",
+    "why": "Warum: {{reason}}",
+    "whyText": "{{n}} Themen, jedes mit seiner Baustellenregel ({{refs}}) aus „{{rules}}“, auf Serbisch zusammengefasst. Die Sicherheit ist die der unsichersten Zusammenfassung.",
+    "lang": "Die Unterweisung steht in jeder Sprache des Bildschirms auf Serbisch, weil die Kolonne sie auf Serbisch hört.",
+    "editLabel": "Text der Unterweisung (Serbisch)",
+    "saveEdit": "Mit Änderungen übernehmen",
+    "edit": "Bearbeiten",
+    "edited": "Vom Polier geändert",
+    "rulesDe": "Deutsche Baustellenordnung (Originaltext)",
+    "accept": "Übernehmen",
+    "reject": "Ablehnen",
+    "accepted": "Unterweisung übernommen",
+    "acceptedEdited": "Mit Änderungen übernommen",
+    "rejected": "Entwurf abgelehnt",
+    "empty": "Noch keine Themen gewählt",
+    "emptyText": "Mindestens ein Thema wählen; dann entwirft die KI die Unterweisung.",
+    "goTopics": "Themen wählen"
+  },
+  "crew": {
+    "title": "Bestätigungen der Kolonne",
+    "lead": "Nach der Unterweisung tippt jeder Arbeiter einmal auf dem Handy des Poliers: gehört und verstanden. Die Uhrzeit wird protokolliert.",
+    "needBriefing": "Zuerst die Unterweisung übernehmen; dann bestätigt hier jeder Arbeiter.",
+    "foreman": "Polier",
+    "confirm": "Gehört und verstanden",
+    "confirmFor": "{{name}}: gehört und verstanden",
+    "confirmedAt": "Bestätigt {{time}}",
+    "missing": "Nicht bestätigt",
+    "missingList": "Es fehlen noch: {{names}}",
+    "allDone": "Die ganze Kolonne hat bestätigt",
+    "allDoneText": "Die Bestätigungen gelten in der Papiertabelle als Sicherheitsunterweisung dieser Woche."
+  },
+  "log": {
+    "title": "Protokoll",
+    "lead": "Jede Entscheidung zur Unterweisung und jede Bestätigung, mit Uhrzeit und wer. Neueste zuerst.",
+    "empty": "Noch nichts entschieden.",
+    "briefing": "Unterweisung",
+    "draftOk": "Unterweisung übernommen",
+    "draftEdited": "Mit Änderungen übernommen",
+    "draftNo": "Entwurf abgelehnt",
+    "confirmed": "Bestätigt",
+    "undone": "Rückgängig",
+    "cancelled": "Bestätigung aufgehoben",
+    "foreman": "Polier {{name}}",
+    "onPhone": "auf dem Handy von {{name}}"
+  }
+}

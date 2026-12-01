@@ -1,0 +1,84 @@
+{
+  "lead": "Alles, was hereinkommt: Lieferscheine, Rechnungen, Pläne, Schreiben der Bauleitung, Fotos von der Baustelle. Die KI schlägt Art, Baustelle und Bearbeiter vor; das Büro bestätigt oder korrigiert.",
+  "guard": "Die KI sortiert und fasst zusammen; ein Mensch entscheidet, wohin jedes Dokument geht. Deutsche Schreiben bleiben auf Deutsch, mit einer Zusammenfassung auf Serbisch.",
+  "steps": {
+    "queue": "Eingang",
+    "log": "Zugeordnet und Protokoll"
+  },
+  "kpi": {
+    "unrouted": "Noch nicht zugeordnet",
+    "low": "Geringe Sicherheit (unter 70 %)",
+    "routed": "Heute zugeordnet"
+  },
+  "channel": {
+    "email": "E-Mail",
+    "post": "Post, gescannt",
+    "photo": "Foto von der Baustelle"
+  },
+  "type": {
+    "delivery": "Lieferschein",
+    "invoice": "Rechnung",
+    "plan": "Planrevision",
+    "letter": "Schreiben",
+    "paper": "Arbeiterunterlage",
+    "defects": "Mängelliste",
+    "timesheet": "Stundenzettel",
+    "other": "Sonstiges"
+  },
+  "folder": {
+    "delivery": "Lieferscheine",
+    "invoice": "Eingangsrechnungen",
+    "plan": "Pläne",
+    "letter": "Schriftverkehr",
+    "other": "Allgemeines Archiv"
+  },
+  "noSite": "Keine Baustelle",
+  "noHandler": "Kein Bearbeiter",
+  "thumb": "Platzhalter für {{file}}, keine echte Datei",
+  "letter": {
+    "original": "Originalschreiben (Deutsch)",
+    "summary": "Zusammenfassung auf Serbisch (KI)"
+  },
+  "suggest": {
+    "title": "Vorschlag der KI",
+    "type": "Art",
+    "site": "Baustelle",
+    "handler": "Bearbeiter",
+    "why": "Begründung: {{reason}}"
+  },
+  "queue": {
+    "title": "Eingegangene Dokumente",
+    "lead": "Jeder Vorschlag zeigt Begründung und Sicherheit. Unter 70 % öffnet das Büro das Dokument vor dem Bestätigen. Nichts wird ohne einen Menschen zugeordnet."
+  },
+  "btn": {
+    "confirm": "Bestätigen",
+    "correct": "Korrigieren",
+    "confirmed": "Wie vorgeschlagen zugeordnet",
+    "corrected": "Mit Korrektur zugeordnet"
+  },
+  "fix": {
+    "save": "Speichern und zuordnen",
+    "cancel": "Abbrechen"
+  },
+  "routed": {
+    "to": "Zugeordnet:"
+  },
+  "dest": {
+    "open": "{{module}} →",
+    "archive": "Archiv · {{folder}} · {{site}}"
+  },
+  "done": {
+    "title": "Wohin die Dokumente gingen",
+    "lead": "Dokumente für ein Modul öffnen sich dort; der Rest geht in den Archivordner seiner Art und Baustelle.",
+    "waiting": "Offen"
+  },
+  "log": {
+    "title": "Entscheidungsprotokoll",
+    "lead": "Jede Bestätigung, Korrektur und Rücknahme mit Uhrzeit und wer entschieden hat. Neueste zuerst.",
+    "empty": "Noch keine Entscheidungen.",
+    "office": "Büro",
+    "confirmed": "Bestätigt",
+    "rejected": "Korrigiert",
+    "undone": "Zurückgenommen"
+  }
+}

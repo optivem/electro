@@ -1,0 +1,82 @@
+{
+  "lead": "The weekly safety briefing on the site. The foreman picks the topics, the AI drafts the briefing in Serbian from the German site rules, the foreman edits and accepts it, and every worker confirms on the foreman's phone.",
+  "guard": "The AI drafts the briefing; the foreman decides what is said, and every worker confirms himself. Every step is logged with the time.",
+  "banner": "The site rules and the briefing texts are invented and simplified examples. They are not legal or safety advice; the rules of the real site apply.",
+  "week": "Briefing for the week {{week}}",
+  "site": {
+    "label": "Site",
+    "crew": "Crew: {{names}} · foreman {{foreman}}",
+    "confirmed": "{{n}} of {{total}} confirmed"
+  },
+  "status": {
+    "none": "No topics yet",
+    "draft": "AI draft waiting",
+    "accepted": "Accepted",
+    "rejected": "Draft rejected"
+  },
+  "kpi": {
+    "confirmed": "Workers confirmed",
+    "missing": "Confirmations missing",
+    "status": "Briefing"
+  },
+  "steps": {
+    "topics": "Topics",
+    "draft": "Briefing draft",
+    "crew": "Crew confirms"
+  },
+  "topics": {
+    "title": "Topics of this week's briefing",
+    "lead": "Pick what the crew needs this week. The AI takes the matching rules from \"{{rules}}\" (invented).",
+    "rule": "Site rule {{ref}}",
+    "locked": "The briefing has been decided. Undo it in the next step to change the topics.",
+    "count": "{{n}} topics selected"
+  },
+  "draft": {
+    "title": "Briefing for the crew",
+    "lead": "The AI drafted the briefing from the chosen topics. The foreman reads it, changes it if needed and accepts it, or rejects it.",
+    "kind": "AI draft · in Serbian for the crew",
+    "why": "Why: {{reason}}",
+    "whyText": "{{n}} topics, each with its site rule ({{refs}}) from \"{{rules}}\" summarised in Serbian. The confidence is that of the least certain summary.",
+    "lang": "The briefing is in Serbian in every language of the screen, because the crew hears it in Serbian.",
+    "editLabel": "Briefing text (Serbian)",
+    "saveEdit": "Accept with changes",
+    "edit": "Edit",
+    "edited": "Changed by the foreman",
+    "rulesDe": "German site rules (original text)",
+    "accept": "Accept",
+    "reject": "Reject",
+    "accepted": "Briefing accepted",
+    "acceptedEdited": "Accepted with changes",
+    "rejected": "Draft rejected",
+    "empty": "No topics picked yet",
+    "emptyText": "Pick at least one topic; the AI then drafts the briefing.",
+    "goTopics": "Pick topics"
+  },
+  "crew": {
+    "title": "Confirmations of the crew",
+    "lead": "After the briefing each worker taps once on the foreman's phone: heard and understood. The time is logged.",
+    "needBriefing": "Accept the briefing first; then each worker confirms here.",
+    "foreman": "Foreman",
+    "confirm": "Heard and understood",
+    "confirmFor": "{{name}}: heard and understood",
+    "confirmedAt": "Confirmed {{time}}",
+    "missing": "Not confirmed",
+    "missingList": "Still missing: {{names}}",
+    "allDone": "The whole crew has confirmed",
+    "allDoneText": "The confirmations count as this week's safety briefing in the papers table."
+  },
+  "log": {
+    "title": "Log",
+    "lead": "Every decision on the briefing and every confirmation, with the time and who. Newest first.",
+    "empty": "Nothing decided yet.",
+    "briefing": "Briefing",
+    "draftOk": "Briefing accepted",
+    "draftEdited": "Accepted with changes",
+    "draftNo": "Draft rejected",
+    "confirmed": "Confirmed",
+    "undone": "Undone",
+    "cancelled": "Confirmation cancelled",
+    "foreman": "foreman {{name}}",
+    "onPhone": "on the phone of {{name}}"
+  }
+}

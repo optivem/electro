@@ -12,7 +12,13 @@
     "hours": "Hours and billing",
     "papers": "Worker papers",
     "automation-map": "Automation map",
-    "roles": "Roles"
+    "roles": "Roles",
+    "crew": "Crew plan",
+    "changes": "Change orders",
+    "material": "Material",
+    "inbox": "Inbox",
+    "handover": "Handover",
+    "safety": "Safety briefing"
   },
   "shell": {
     "home": "Home",
@@ -99,6 +105,14 @@
       "user": "user input",
       "rule": "rule"
     }
+  },
+  "role": {
+    "label": "Role",
+    "pick": "Using the app as",
+    "option": "{{person}} · {{role}}",
+    "who": "{{person}} ({{role}})",
+    "current": "You: {{person}}, {{role}}",
+    "blocked": "Not allowed for {{role}}: {{action}}. Allowed: {{allowed}}."
   },
   "attention": {
     "title": "Waiting for a decision",

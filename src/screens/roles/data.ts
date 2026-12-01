@@ -1,8 +1,10 @@
 // Reference data of this screen, served by the mock API as GET /api/roles. Invented.
 // Who may do what: electrician, foreman, office, project lead and the AI assistant.
 import type { Text } from "@/lib/contracts";
+import { ROLES, type RoleId } from "@/lib/roles";
 
-export type RoleKey = "electrician" | "foreman" | "office" | "projectLead" | "ai";
+/** The people's roles come from `ROLES` (src/lib/roles.ts); the AI assistant is the extra last row. */
+export type RoleKey = RoleId | "ai";
 
 /** What kind of right an action needs; the AI assistant never gets `send`, `sign` or `approve`. */
 export type ActionKind = "send" | "sign" | "approve" | "close" | "decide";
@@ -18,7 +20,7 @@ export interface RoleAction {
 }
 
 export interface RolesData {
-  roles: { key: RoleKey; label: Text; /** What the role does in the app, one line. */ does: Text }[];
+  roles: { key: RoleKey; label: Text; /** The invented person in this role (none for the AI). */ person?: Text; /** What the role does in the app, one line. */ does: Text }[];
   actions: RoleAction[];
   /** What the AI assistant does instead: drafts, flags, suggests. */
   aiDoes: Text[];
@@ -31,10 +33,7 @@ const DRAFT_ONLY: Permission = { level: "no", note: { en: "draft only", de: "nur
 
 export const DATA: RolesData = {
   roles: [
-    { key: "electrician", label: { en: "Electrician", de: "Elektriker", sr: "Електричар" }, does: { en: "Works, measures, photographs defects.", de: "Arbeitet, misst, fotografiert Mängel.", sr: "Ради, мери, слика недостатке." } },
-    { key: "foreman", label: { en: "Foreman", de: "Vorarbeiter", sr: "Пословођа" }, does: { en: "Leads the crew, confirms the daily report.", de: "Führt die Kolonne, bestätigt das Bautagebuch.", sr: "Води екипу, потврђује дневни извештај." } },
-    { key: "office", label: { en: "Office", de: "Büro", sr: "Канцеларија" }, does: { en: "Hours, billing, worker papers, travel.", de: "Stunden, Abrechnung, Arbeiterunterlagen, Reisen.", sr: "Сати, наплата, папири радника, путовања." } },
-    { key: "projectLead", label: { en: "Project manager", de: "Projektleiter", sr: "Шеф пројекта" }, does: { en: "Answers to the customer for the site.", de: "Verantwortet die Baustelle gegenüber dem Kunden.", sr: "Одговара за градилиште према купцу." } },
+    ...ROLES.map((r) => ({ key: r.id, label: r.label, person: r.person, does: r.does })),
     { key: "ai", label: { en: "AI assistant", de: "KI-Assistent", sr: "AI асистент" }, does: { en: "Drafts, flags and suggests.", de: "Erstellt Entwürfe, markiert und schlägt vor.", sr: "Прави нацрте, означава и предлаже." } },
   ],
   actions: [

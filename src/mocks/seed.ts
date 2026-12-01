@@ -9,11 +9,17 @@ import * as hours from "@/screens/hours/data";
 import * as papers from "@/screens/papers/data";
 import * as automationMap from "@/screens/automation-map/data";
 import * as roles from "@/screens/roles/data";
+import * as crew from "@/screens/crew/data";
+import * as changes from "@/screens/changes/data";
+import * as material from "@/screens/material/data";
+import * as inbox from "@/screens/inbox/data";
+import * as handover from "@/screens/handover/data";
+import * as safety from "@/screens/safety/data";
 
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** Slices that hold a viewer's saved state; `null` = nothing saved yet, the screen starts from its seed. */
-export const STATE_SLUGS = ["report", "tests", "defects", "hours", "papers"] as const;
+export const STATE_SLUGS = ["report", "tests", "defects", "hours", "papers", "crew", "changes", "material", "inbox", "handover", "safety"] as const;
 export type StateSlug = (typeof STATE_SLUGS)[number];
 
 export type Db = { [K in StateSlug]: Record<string, unknown> | null };
@@ -35,4 +41,10 @@ export const DATA = {
   papers: () => papers.DATA,
   "automation-map": () => automationMap.DATA,
   roles: () => roles.DATA,
+  crew: () => crew.DATA,
+  changes: () => changes.DATA,
+  material: () => material.DATA,
+  inbox: () => inbox.DATA,
+  handover: () => handover.DATA,
+  safety: () => safety.DATA,
 };

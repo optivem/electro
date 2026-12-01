@@ -12,7 +12,13 @@
     "hours": "Stunden und Abrechnung",
     "papers": "Arbeiterunterlagen",
     "automation-map": "Automatisierungskarte",
-    "roles": "Rollen"
+    "roles": "Rollen",
+    "crew": "Einsatzplanung",
+    "changes": "Nachträge",
+    "material": "Material",
+    "inbox": "Posteingang",
+    "handover": "Abnahme",
+    "safety": "Sicherheitsunterweisung"
   },
   "shell": {
     "home": "Start",
@@ -99,6 +105,14 @@
       "user": "Benutzereingabe",
       "rule": "Regel"
     }
+  },
+  "role": {
+    "label": "Rolle",
+    "pick": "Die App nutzt gerade",
+    "option": "{{person}} · {{role}}",
+    "who": "{{person}} ({{role}})",
+    "current": "Sie: {{person}}, {{role}}",
+    "blocked": "Nicht erlaubt für {{role}}: {{action}}. Erlaubt: {{allowed}}."
   },
   "attention": {
     "title": "Wartet auf Entscheidung",

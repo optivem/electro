@@ -40,7 +40,7 @@ test('/papers: the matrix is a table on desktop and one card per worker on phone
 test('/papers: choosing an action and correcting a scan date update the KPIs and the audit log', async ({ page }) => {
   const errors = collectErrors(page);
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto('/papers?lang=sr&theme=light#step-3');
+  await page.goto('/papers?lang=sr&theme=light&role=office#step-3');
   await expect(kpi(page, 'Чека одлуку')).toHaveText('11');
 
   const visa = page.getByTestId('warning-W-nenad-visa');

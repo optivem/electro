@@ -1,0 +1,85 @@
+{
+  "lead": "Wer diese und nächste Woche auf welcher Baustelle arbeitet: Einsatzdaten, Reisetage, Unterkunft, Transporter und Unterlagen. Die KI meldet Konflikte und schlägt einen Tausch vor; das Büro oder die Projektleitung entscheidet.",
+  "guard": "Die KI findet Konflikte und schlägt Tausche vor; ein Mensch entscheidet. Annehmen hält nur die Entscheidung fest: Die KI versetzt niemanden und entscheidet nie, wer reist.",
+  "steps": {
+    "plan": "Einsatzplan",
+    "conflicts": "Konflikte und Protokoll"
+  },
+  "kpi": {
+    "posted": "Eingesetzte Arbeiter",
+    "open": "Offene Konflikte",
+    "risk": "Unterlagen gefährdet"
+  },
+  "week": {
+    "label": "Woche",
+    "this": "Diese Woche",
+    "next": "Nächste Woche",
+    "range": "KW {{n}} · {{from}}–{{to}}"
+  },
+  "site": {
+    "foreman": "Vorarbeiter: {{name}}",
+    "noForeman": "Kein Vorarbeiter diese Woche",
+    "empty": "Diese Woche ist niemand auf dieser Baustelle geplant.",
+    "double": "Auf zwei Baustellen",
+    "open": "offen",
+    "decided": "entschieden"
+  },
+  "role": {
+    "foreman": "Vorarbeiter",
+    "electrician": "Elektriker"
+  },
+  "member": {
+    "posting": "Einsatz",
+    "travel": "Reise",
+    "travelDays": "hin {{out}} · zurück {{back}}",
+    "housing": "Unterkunft",
+    "van": "Transporter",
+    "papers": "Unterlagen"
+  },
+  "papers": {
+    "ok": "Unterlagen in Ordnung",
+    "none": "Kein Eintrag in Arbeiterunterlagen",
+    "missing": "{{paper}}: fehlt",
+    "expired": "{{paper}}: abgelaufen",
+    "pending": "{{paper}}: in Bearbeitung",
+    "lapses": "{{paper}}: läuft am {{date}} ab, während des Einsatzes",
+    "soon": "{{paper}}: läuft am {{date}} ab"
+  },
+  "kind": {
+    "double": "Arbeiter auf zwei Baustellen",
+    "papers": "Unterlagen laufen im Einsatz ab",
+    "foreman": "Baustelle ohne Vorarbeiter"
+  },
+  "conflicts": {
+    "title": "Von der KI gefundene Konflikte",
+    "lead": "Jeder Konflikt zeigt, warum die KI ihn meldet, einen Tauschvorschlag und wie sicher die KI ist. Annehmen, Tausch bearbeiten oder ablehnen; jede Entscheidung wird mit der entscheidenden Rolle protokolliert.",
+    "why": "Warum: {{reason}}",
+    "swap": "Vorgeschlagener Tausch",
+    "editedNote": "Vor dem Annehmen von einem Menschen bearbeitet.",
+    "low": "Geringe Sicherheit: Plan vor dem Annehmen prüfen.",
+    "editLabel": "Der Tausch, wie Sie ihn wollen",
+    "save": "Mit Änderungen annehmen",
+    "cancel": "Abbrechen",
+    "conf": "Sicherheit des Tauschs",
+    "accept": "Tausch annehmen",
+    "reject": "Ablehnen",
+    "edit": "Bearbeiten",
+    "accepted": "Tausch angenommen",
+    "edited": "Mit Änderungen angenommen",
+    "rejected": "Abgelehnt"
+  },
+  "who": {
+    "label": "Entscheidet als",
+    "office": "Büro",
+    "lead": "Projektleitung"
+  },
+  "log": {
+    "title": "Entscheidungsprotokoll",
+    "lead": "Jeder angenommene, bearbeitete und abgelehnte Tausch, mit Uhrzeit und wer entschieden hat. Neueste zuerst. Der Plan selbst ändert sich erst, wenn das Büro Leute versetzt.",
+    "empty": "Noch keine Entscheidungen.",
+    "accepted": "Tausch angenommen",
+    "edited": "Mit Änderungen angenommen",
+    "rejected": "Abgelehnt",
+    "undone": "Rückgängig gemacht"
+  }
+}

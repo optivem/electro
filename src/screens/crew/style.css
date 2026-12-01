@@ -1,0 +1,51 @@
+/* Styles of the crew screen only; shared parts are in src/styles/. */
+.cr-tag i { font-style: normal; }
+/* The glyph replaces the shared colour dot, so the status never rests on colour alone. */
+.cr-tag::before { display: none; }
+.cr-tag { gap: 3px; }
+
+.cr-weeks button { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; text-align: left; }
+.cr-weeks small { font-weight: 400; color: var(--t-muted); }
+
+/* One card per site: one column on phones, side by side when there is room. */
+.cr-sites { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; }
+.cr-site { margin: 0; min-width: 0; border-left: 4px solid var(--t-success); }
+.cr-site.cr-has-conflict { border-left-color: var(--t-warn); }
+.cr-site-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 8px; }
+.cr-site-head h3 { margin: 0; }
+.cr-site-head p { margin: 0; overflow-wrap: anywhere; }
+
+.cr-crew { list-style: none; margin: 0; padding: 0; }
+.cr-member { border-top: 1px solid var(--t-border); padding: 8px 0; }
+.cr-member-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 4px; }
+.cr-member dl { margin: 0; }
+.cr-row { display: grid; grid-template-columns: minmax(0, 6.5em) minmax(0, 1fr); gap: 2px 10px; padding: 3px 0; font-size: 14px; }
+.cr-row dt { color: var(--t-muted); overflow-wrap: anywhere; }
+.cr-row dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+.cr-flags { list-style: none; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--t-border); display: flex; flex-wrap: wrap; gap: 6px; }
+.cr-flags a { text-decoration: none; min-height: 40px; padding: 4px 10px; }
+.cr-flags a:hover { text-decoration: underline; }
+
+/* Who decides: the role goes into the audit log. */
+.cr-who { align-items: center; }
+.cr-who-label { font-size: 14px; color: var(--t-muted); margin-right: 4px; }
+
+.cr-swap { background: var(--t-info-bg); border-radius: var(--t-radius-card); padding: 8px 12px; margin-top: 8px; }
+.cr-swap b { display: block; color: var(--t-info); font-size: 13px; }
+.cr-swap p { margin: 4px 0 0; color: var(--t-ink); overflow-wrap: anywhere; }
+.cr-swap small { display: block; margin-top: 4px; }
+
+.cr-edit { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.cr-edit label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--t-ink); }
+.cr-edit textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); font: inherit; resize: vertical; }
+.cr-edit-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Conflicts: the side column goes under the text on phones. */
+.cr-split .ai-side { width: 240px; }
+@media (max-width: 640px) {
+  .cr-split { flex-direction: column; }
+  .cr-split .ai-side { width: 100%; text-align: left; align-items: stretch; }
+  .cr-split .ai-btns { justify-content: flex-start; }
+  .cr-split .ai-btns .btn:not(.link) { flex: 1 1 100%; }
+}

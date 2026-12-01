@@ -52,6 +52,9 @@ h2.as-h3 { font-size: 15px; margin: 0 0 12px; }
 .btn.mini { min-height: 40px; padding: 0 12px; font-size: 14px; }
 .btn.link { border: 0; background: none; color: var(--t-primary); text-decoration: underline; font-weight: 400; font-size: 14px; padding: 0 8px; }
 .btn[aria-disabled="true"], .btn.blocked { opacity: .55; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+/* Why the current role may not press a button (see RoleNote). */
+.role-why, .ai p.role-why { margin: 4px 0 0; flex-basis: 100%; font-size: 13px; color: var(--t-warn); overflow-wrap: anywhere; }
 
 /* Tabs with count badges */
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }

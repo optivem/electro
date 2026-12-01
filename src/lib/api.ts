@@ -1,7 +1,7 @@
 // Typed client for the demo API. Screens call /api/<slug>; in the demo the requests are answered in the browser by
 // Mock Service Worker (src/mocks/), later by a real backend behind the same paths.
 import type {
-  AutomationMapDto, DecisionRequest, DefectsDto, HomeDto, HoursDto, PapersDto, ReportDto, RolesDto, TestsDto,
+  AutomationMapDto, ChangesDto, CrewDto, DecisionRequest, DefectsDto, HomeDto, HandoverDto, HoursDto, InboxDto, MaterialDto, PapersDto, ReportDto, RolesDto, SafetyDto, TestsDto,
 } from "./contracts";
 
 export class ApiError extends Error {
@@ -40,6 +40,12 @@ export const api = {
   defects: stateful<DefectsDto>("defects"),
   hours: stateful<HoursDto>("hours"),
   papers: stateful<PapersDto>("papers"),
+  crew: stateful<CrewDto>("crew"),
+  changes: stateful<ChangesDto>("changes"),
+  material: stateful<MaterialDto>("material"),
+  inbox: stateful<InboxDto>("inbox"),
+  handover: stateful<HandoverDto>("handover"),
+  safety: stateful<SafetyDto>("safety"),
   automationMap: readOnly<AutomationMapDto>("automation-map"),
   roles: readOnly<RolesDto>("roles"),
   demo: {

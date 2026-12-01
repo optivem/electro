@@ -17,6 +17,9 @@ export const ATTENTION = [
   { key: "tests", slug: "tests", step: 3, load: api.tests.get },
   { key: "defects", slug: "defects", step: 3, load: api.defects.get },
   { key: "papers", slug: "papers", step: 2, load: api.papers.get },
+  { key: "crew", slug: "crew", step: 2, load: api.crew.get },
+  { key: "changes", slug: "changes", step: 2, load: api.changes.get },
+  { key: "material", slug: "material", step: 1, load: api.material.get },
 ] as const;
 export type AttentionKey = (typeof ATTENTION)[number]["key"];
 export type AttentionCounts = Record<AttentionKey, number>;

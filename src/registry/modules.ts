@@ -10,9 +10,15 @@ export const MODULES: readonly ModuleEntry[] = [
   { slug: "report", area: "field", help: false },
   { slug: "tests", area: "field", help: false },
   { slug: "defects", area: "field", help: false },
+  { slug: "handover", area: "field", help: false },
+  { slug: "safety", area: "field", help: false },
+  { slug: "material", area: "field", help: false },
   { slug: "hours", area: "office", help: false },
   { slug: "papers", area: "office", help: false },
+  { slug: "changes", area: "office", help: false },
+  { slug: "inbox", area: "office", help: false },
   { slug: "automation-map", area: "planning", help: false },
+  { slug: "crew", area: "planning", help: false },
   { slug: "roles", area: "planning", help: false },
 ];
 

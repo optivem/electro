@@ -13,10 +13,10 @@ How the app is put together and which shared parts a screen uses. The constraint
 | `module-template/` | Shared building blocks of a module screen (table below). |
 | `components/ui/` | shadcn-style primitives: `button.tsx` (cva variants), `dialog.tsx` (Radix). |
 | `components/` | `ApiScreen` (load, error, remount after reset), `PlannedScreen` (a screen not built yet). |
-| `shell/` | `Shell` (top bar + Radix drawer on phones, sidebar from 900px), `Nav`, `Toggles` (СР / DE, light / dark). |
+| `shell/` | `Shell` (top bar + Radix drawer on phones, sidebar from 900px; wraps everything in `RoleProvider`), `Nav`, `Toggles` (EN / DE / SR, light / dark), `RolePicker` (compact initials badge in the top bar, full select in the sidebar). |
 | `locales/common/{en,de,sr}.json` | Shared strings: company, areas, module titles, shell, template, validation, help. |
 | `i18n/index.ts` | i18next setup; discovers `locales/*/` and `screens/*/i18n/` namespaces. |
-| `lib/` | `api.ts` + `useApi.ts` (demo API), `contracts.ts` (wire types), `wire.ts` (decision sync), `prefs.ts` (language and theme; `?lang=` or its alias `?language=`, English by default), `format.ts` (€, counts, units), `csv.ts`, `utils.ts` (`cn`), `usePageTitle.ts`. |
+| `lib/` | `api.ts` + `useApi.ts` (demo API), `contracts.ts` (wire types), `wire.ts` (decision sync), `prefs.ts` (language and theme; `?lang=` or its alias `?language=`, English by default), `roles.ts` (`ROLES`: id, invented person, label, one line; `?role=`, foreman by default), `useRole.tsx` (`RoleProvider`, `useRole`, `useRoleId`), `format.ts` (€, counts, units), `csv.ts`, `utils.ts` (`cn`), `usePageTitle.ts`. |
 | `mocks/` | Mock Service Worker: `browser.ts`, `handlers.ts`, `seed.ts`, `storage.ts`, `decisions.ts`. |
 | `styles/` | `theme.css` (`--t-*` tokens, light and dark), `base.css`, `shell.css`, `template.css`, `index.css` (Tailwind theme + utilities, no preflight). |
 
@@ -31,10 +31,11 @@ How the app is put together and which shared parts a screen uses. The constraint
 | `ResponsibleAiNote` | The "AI suggests, a person decides" note at the top of a screen. |
 | `KpiTiles` | Figures with units (€, h, Ω, ms, days) and an optional comparison. |
 | `StackTable` | A table that becomes one card per row below 480px; roles `party`, `amount`, `status`, `date`, `act`; columns without a role go into "More details". |
-| `SuggestionQueue`, `QueueTabs` | AI suggestions with reason and confidence; confirm, reject with a reason, undo; bulk confirm only for high confidence and never for flagged items. |
+| `SuggestionQueue`, `QueueTabs` | AI suggestions with reason and confidence; confirm, reject with a reason, undo; bulk confirm only for high confidence and never for flagged items. Optional `action` (one id, or per item) gates the rows by role. |
 | `ConfidenceChip`, `ConfidenceMeter`, `confidenceBand` | One confidence scale: 90% and over high, 70–89% medium, under 70% low; colour + glyph + word. |
-| `DecisionButtons` | Accept / reject / decide differently / undo for one item. |
-| `useDecisions`, `useDecisionStore`, `useQueueDecisions` | Decisions keyed by id plus the audit log, saved through `POST /api/<slug>/decisions`. |
+| `DecisionButtons` | Accept / reject / decide differently / undo for one item. Optional `action` (a permission-matrix id): disabled with the reason when the role may not. |
+| `useGate`, `RoleNote` | Role gate for any other button: `useGate("close-defect")` gives `{ ok, why }`; `<RoleNote action="close-defect" />` shows the one-line reason. |
+| `useDecisions`, `useDecisionStore`, `useQueueDecisions` | Decisions keyed by id plus the audit log, saved through `POST /api/<slug>/decisions`. `useDecisions` stores the picked role as `by` on every entry; show it with `useRole().who(e.by)`. |
 | `AuditLog` | Every decision with time, subject, who, reason and before → after. Newest first. |
 | `InsightLines` | AI-drafted sentences about the figures, with the basis; a person confirms or edits. |
 | `ValidationIssue`, `Diff` | A failed check: field, value seen, expected, why, source (voice note, photo, scan, meter, ...) and the fix. |
@@ -63,6 +64,15 @@ export default function ReportScreen() {
 
 5. Strings: `common:` keys for confirm, reject, undo, cancel, back, next and the footer; the rest in the module's JSON in all three languages. `npm run build` runs `scripts/check-i18n.mjs` and fails on a missing file or a key that is not in all three languages, Latin words in the Serbian, an unknown literal `t("key")`, or a registry entry without a screen (and the other way round).
 6. Smoke test: add the route and its EN/DE/SR title to `tests/smoke.spec.ts`.
+
+## Roles
+
+Who is using the demo is picked in the shell (top bar on phones, sidebar on desktop), stored in localStorage and settable with `?role=electrician|foreman|office|projectLead`; the foreman by default. `ROLES` in `src/lib/roles.ts` is the one list (id, invented person, label, one line of what the role does); `/roles` shows it with the AI assistant as an extra row.
+
+- `useRole()` returns `{ role, person, label, setRole, can(actionId), why(actionId), who(roleId) }`. `can` reads the `/roles` matrix (`who[role].level`, `limited` counts as allowed; an id not in the matrix is never gated).
+- Matrix ids in use: `send-report` (report), `send-regie` and `approve-hours` (hours), `sign-test` (tests), `close-defect` (defects), `who-travels` (papers).
+- A gated button is disabled and `RoleNote` says why in one line. The AI stays suggest-only for every role.
+- Adding a role: one entry in `ROLES` plus its value in `who` of every action in `src/screens/roles/data.ts`.
 
 ## API client, mocks and persistence
 

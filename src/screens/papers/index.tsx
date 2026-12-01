@@ -11,6 +11,8 @@ import { DecisionButtons } from "@/module-template/DecisionButtons";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisions, type Decision, type Decisions, type DecisionsState, type LogEntry, type Persist } from "@/module-template/useDecisions";
 import { api } from "@/lib/api";
+import { useRole } from "@/lib/useRole";
+import { RoleNote, useGate } from "@/module-template/RoleNote";
 import { langOf, localeOf } from "@/i18n";
 import type { HomeDto, PapersDto, Text } from "@/lib/contracts";
 import type { PaperAction, PaperKey, PaperValue, PapersData, PaperWarning, WorkerPapers } from "./data";
@@ -191,10 +193,12 @@ function Scans({ data, home, items, decisions, corrections, decide }: { data: Pa
 function Warnings({ data, home, decisions, decide }: { data: PapersData; home: Home; decisions: Decisions; decide: Decide }) {
   const { t } = useTranslation("papers");
   const tx = useText();
+  const gate = useGate("who-travels");
   return (
     <div className="card">
       <h3>{t("warn.title")}</h3>
       <p className="muted small">{t("warn.lead")}</p>
+      <RoleNote action="who-travels" />
       <div className="ai-list" data-testid="warnings">
         {data.warnings.map((w: PaperWarning) => {
           const dec = decisions[w.id];
@@ -213,11 +217,11 @@ function Warnings({ data, home, decisions, decide }: { data: PapersData; home: H
                     {choice ? (
                       <>
                         <span className="tag approved">{t(`done.${choice}`)}</span>
-                        <Button variant="link" onClick={() => decide(w.id, "undone", { kind: "warning", choice })}>{t("common:template.undo")}</Button>
+                        <Button variant="link" disabled={!gate.ok} onClick={() => decide(w.id, "undone", { kind: "warning", choice })}>{t("common:template.undo")}</Button>
                       </>
                     ) : (
                       w.actions.map((a, i) => (
-                        <Button key={a} variant={i === 0 ? "ok" : "default"} onClick={() => decide(w.id, "confirmed", { kind: "warning", choice: a }, i)}>
+                        <Button key={a} variant={i === 0 ? "ok" : "default"} disabled={!gate.ok} onClick={() => decide(w.id, "confirmed", { kind: "warning", choice: a }, i)}>
                           <span>{t(`action.${a}`)}{i === 0 && <small className="pp-suggested"> · {t("warn.suggested")}</small>}</span>
                         </Button>
                       ))
@@ -238,6 +242,7 @@ function Papers({ dto, home }: { dto: PapersDto; home: Home }) {
   const tx = useText();
   const data = dto.data;
   const { decisions, log, decide } = useDecisions<Meta>({ saved: dto.state, save: api.papers.save } as unknown as Persist<DecisionsState<Decision, LogEntry<Meta>>>);
+  const { who: byRole } = useRole();
 
   const scans = scanItems(data.workers);
   // The current correction of a scan is its newest "rejected" entry while the decision stands.
@@ -290,7 +295,7 @@ function Papers({ dto, home }: { dto: PapersDto; home: Home }) {
       title: who ? personName(home, who, tx) : e.id,
       subject: paper ? paperLabel(paper) : undefined,
       change: e.meta.kind === "scan" && e.meta.corrected && scan ? `${formatUntil(scan.until)} → ${isoToDots(e.meta.corrected)}` : undefined,
-      by: t("log.office"),
+      by: byRole(e.by) ?? t("log.office"),
     };
   });
 

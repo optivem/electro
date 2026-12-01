@@ -26,3 +26,6 @@
   .ro-matrix tbody tr:last-child td { border-bottom: 0; }
 }
 @media (max-width: 640px) { .ro-lists { grid-template-columns: minmax(0, 1fr); } }
+/* The role picked in the shell. */
+.ro-matrix tr.ro-me > td { background: var(--t-warn-bg); }
+@media (max-width: 899px) { .ro-matrix tr.ro-me { background: var(--t-warn-bg); border-radius: var(--t-radius-card); padding: 4px 8px 8px; } .ro-matrix tr.ro-me > td { background: transparent; } }

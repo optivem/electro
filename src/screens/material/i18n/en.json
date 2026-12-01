@@ -1,0 +1,74 @@
+{
+  "lead": "When a crew runs short, it says so in the daily report. The AI turns each shortage into an order line (article, quantity, site) with its reason and confidence. The foreman confirms, changes or rejects it; the office orders and enters the expected delivery.",
+  "guard": "The AI only proposes order lines. The foreman decides what is needed, and the office orders from its own supplier account and marks it here. The AI orders nothing.",
+  "steps": {
+    "lines": "Shortages to confirm",
+    "office": "Office orders",
+    "sites": "Deliveries per site"
+  },
+  "unit": {
+    "pcs": "pcs",
+    "m": "m"
+  },
+  "kpi": {
+    "confirm": "shortages to confirm",
+    "office": "waiting for the office",
+    "open": "open orders",
+    "due": "due this week"
+  },
+  "line": {
+    "title": "AI order lines from the daily reports",
+    "lead": "Each line quotes the daily report word for word (in Serbian, as spoken) and shows the AI's order line with its reason and confidence. The site's foreman confirms, changes the quantity or rejects it.",
+    "kind": "{{site}} · said by {{who}}",
+    "from": "From the daily report, {{date}}",
+    "why": "Why: {{reason}}",
+    "editQty": "Change quantity",
+    "qtyLabel": "Quantity ({{unit}})",
+    "qtyBad": "Enter a whole number from 1 to 9999.",
+    "saveQty": "Save and confirm",
+    "pending": "Nothing ordered yet · waiting for {{who}}",
+    "toOffice": "Confirmed. In the office queue, not ordered yet.",
+    "ordered": "Ordered by the office; delivery expected {{date}}.",
+    "rejected": "Rejected. Nothing is ordered.",
+    "low": "Low confidence: read the quote again before confirming.",
+    "empty": "No shortage waits for the foreman.",
+    "rejectWhy": {
+      "0": "Not needed any more",
+      "1": "Wrong article or quantity",
+      "2": "Bought on site"
+    }
+  },
+  "office": {
+    "name": "Office",
+    "title": "Office queue: confirmed lines to order",
+    "lead": "The office orders each confirmed line from the supplier and enters the expected delivery date. The date offered is the supplier's usual one; the office can pick another.",
+    "confirmedBy": "Confirmed by {{who}}",
+    "usual": "usual delivery {{date}}",
+    "eta": "Expected delivery",
+    "etaBad": "Pick a date from today on.",
+    "mark": "Mark as ordered",
+    "orderedOn": "Ordered · delivery {{date}}",
+    "empty": "No confirmed line yet. The foreman confirms the lines in the first step.",
+    "allDone": "Every confirmed line is ordered."
+  },
+  "sites": {
+    "title": "Open orders and expected delivery per site",
+    "lead": "Orders placed earlier and today, per site, by expected delivery. Confirmed lines the office has not ordered yet are shown too.",
+    "none": "Nothing on order.",
+    "eta": "delivery {{date}}",
+    "thisWeek": "this week",
+    "late": "late",
+    "notOrdered": "not ordered yet"
+  },
+  "log": {
+    "title": "Decision log",
+    "lead": "Every confirmation, change, rejection and order, with the time and who decided. Newest first.",
+    "empty": "No decisions yet.",
+    "line": { "confirmed": "Order line confirmed", "rejected": "Order line rejected" },
+    "edited": "Quantity changed and confirmed",
+    "ordered": "Marked as ordered",
+    "qty": "{{from}} → {{to}} {{unit}}",
+    "eta": "delivery {{date}}",
+    "undone": "Undone"
+  }
+}

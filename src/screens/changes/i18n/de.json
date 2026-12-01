@@ -1,0 +1,80 @@
+{
+  "lead": "Zusatzleistungen außerhalb des Vertrags (Nachträge). Die Baustelle beschreibt sie auf Serbisch mit Foto; die KI entwirft die deutsche Begründung und eine Kostenschätzung aus der Preisliste. Die Projektleitung bearbeitet und gibt frei, das Büro versendet und erfasst die Antwort des Kunden. Getrennt von den Regiestunden in der Stundenerfassung.",
+  "guard": "Die KI entwirft den deutschen Text und die Schätzung; die Projektleitung entscheidet, was hinausgeht. Die KI sendet und unterschreibt nichts: Das Büro sendet aus der eigenen Mail und markiert hier als gesendet.",
+  "steps": {
+    "list": "Nachträge",
+    "approve": "Prüfen und freigeben",
+    "office": "Senden und Antwort"
+  },
+  "who": {
+    "lead": "Projektleitung",
+    "office": "Büro"
+  },
+  "status": {
+    "draft": "Entwurf",
+    "approved": "freigegeben, nicht gesendet",
+    "sent": "gesendet",
+    "accepted": "beauftragt",
+    "rejected": "abgelehnt"
+  },
+  "kpi": {
+    "draft": "Entwürfe ({{count}})",
+    "sent": "Gesendet, ohne Antwort ({{count}})",
+    "accepted": "Beauftragt ({{count}})",
+    "rejected": "Abgelehnt ({{count}})"
+  },
+  "list": {
+    "title": "Alle Nachträge",
+    "lead": "Nettobeträge aus der Schätzung der KI. Der Originaltext der Baustelle steht unter „Mehr Details“.",
+    "order": "Nachtrag",
+    "sum": "Betrag",
+    "status": "Status",
+    "date": "Gemeldet",
+    "site": "Von der Baustelle (Serbisch)"
+  },
+  "ai": {
+    "title": "KI-Entwürfe für die Projektleitung",
+    "lead": "Jeder Entwurf enthält die Beschreibung der Baustelle, die deutsche Begründung für den Kunden und eine Kostenschätzung aus der Preisliste. Jeder Teil zeigt seine Sicherheit und Begründung.",
+    "fromSite": "Von der Baustelle (Serbisch)",
+    "photo": "Foto: {{caption}}",
+    "justification": "Begründung für den Kunden (Deutsch)",
+    "estimate": "Kostenschätzung aus der Preisliste",
+    "total": "Summe",
+    "net": "netto",
+    "why": "Warum: {{reason}}",
+    "edit": "Text bearbeiten",
+    "editLabel": "Begründung (Deutsch)",
+    "saveEdit": "Speichern und freigeben",
+    "edited": "Die Projektleitung hat den Text geändert",
+    "pending": "Wartet auf die Projektleitung. Nichts ist an den Kunden gegangen.",
+    "approvedNote": "Freigegeben. Das Büro sendet ihn und markiert ihn als gesendet.",
+    "sentAlready": "Freigegeben und vom Büro als gesendet markiert.",
+    "rejectedNote": "Abgelehnt. Nichts ist an den Kunden gegangen.",
+    "low": "Geringe Sicherheit: vor der Freigabe den ganzen Text lesen und die Schätzung prüfen.",
+    "empty": "Kein Entwurf wartet auf die Projektleitung.",
+    "rejectWhy": {
+      "0": "Schon im Vertrag enthalten",
+      "1": "Mengen oder Preise falsch",
+      "2": "Begründung falsch oder zu schwach"
+    }
+  },
+  "office": {
+    "title": "Senden und Antwort erfassen",
+    "lead": "Freigegebene Nachträge gehen aus der eigenen Mail des Büros hinaus. Wenn der Kunde antwortet, erfasst das Büro beauftragt oder abgelehnt.",
+    "waitingLead": "Wartet auf die Projektleitung: {{count}}",
+    "markSent": "Als gesendet markieren",
+    "undoSent": "Doch nicht gesendet",
+    "accepted": "Kunde hat beauftragt",
+    "rejected": "Kunde hat abgelehnt"
+  },
+  "log": {
+    "title": "Entscheidungsprotokoll",
+    "lead": "Jede Freigabe, jeder Versand und jede Antwort, mit Zeit und wer entschieden hat. Neueste zuerst.",
+    "empty": "Noch keine Entscheidungen.",
+    "edited": "Geändert und freigegeben",
+    "draft": { "confirmed": "Entwurf freigegeben", "rejected": "Entwurf abgelehnt" },
+    "sent": "Als an den Kunden gesendet markiert",
+    "answer": { "confirmed": "Kunde hat beauftragt", "rejected": "Kunde hat abgelehnt" },
+    "undone": "Rückgängig gemacht"
+  }
+}

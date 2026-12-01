@@ -1,0 +1,43 @@
+/* Styles of the material screen only; shared parts are in src/styles/. */
+
+.mt-qty { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* The quote from the daily report */
+.mt-quote { margin: 6px 0; padding: 8px 12px; border-left: 3px solid var(--t-border); background: var(--t-bg); border-radius: 0 var(--t-radius-card) var(--t-radius-card) 0; }
+.mt-quote blockquote { margin: 0; overflow-wrap: anywhere; }
+.mt-quote figcaption { margin-top: 2px; }
+
+/* Quantity and date forms */
+.mt-form { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 8px 0; }
+.mt-form label { font-size: 14px; font-weight: 600; }
+.mt-form input { min-height: var(--t-tap); width: 100%; max-width: 220px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); font: inherit; }
+.mt-form input[aria-invalid="true"] { border-color: var(--t-danger); }
+.mt-form input:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+.mt-err { color: var(--t-danger); }
+.mt-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+/* Office queue */
+.mt-cards { display: flex; flex-direction: column; gap: 10px; }
+.mt-office { display: flex; gap: 12px; padding: 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-card); min-width: 0; }
+.mt-office.done { background: var(--t-neutral-bg); }
+.mt-office-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.mt-office-text p { margin: 0; }
+.mt-main { font-weight: 600; }
+.mt-office-side { width: 240px; flex-shrink: 0; display: flex; flex-direction: column; justify-content: center; }
+.mt-office-side .mt-form { margin: 0; }
+.mt-office-side .mt-form input { max-width: none; }
+.mt-office-side .mt-form .btn { width: 100%; }
+@media (max-width: 640px) {
+  .mt-office { flex-direction: column; }
+  .mt-office-side { width: 100%; }
+}
+
+/* Per-site list */
+.mt-sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 10px; }
+.mt-site { padding: 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-card); min-width: 0; }
+.mt-site h4 { margin: 0 0 6px; overflow-wrap: anywhere; }
+.mt-site ul { list-style: none; margin: 0; padding: 0; }
+.mt-site li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; padding: 8px 0; border-top: 1px solid var(--t-border); }
+.mt-site li:first-child { border-top: 0; }
+.mt-art { min-width: 0; overflow-wrap: anywhere; }
+.mt-when { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--t-muted); font-size: 14px; }

@@ -4,6 +4,7 @@ import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { PageHead } from "@/module-template/PageHead";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { api } from "@/lib/api";
+import { useRole } from "@/lib/useRole";
 import { langOf } from "@/i18n";
 import type { RolesDto, Text } from "@/lib/contracts";
 import type { Permission, RolesData } from "./data";
@@ -30,6 +31,7 @@ function Matrix({ data }: { data: RolesData }) {
   const tx = useText();
   const broken = aiViolations(data.actions);
   const never = AI_FORBIDDEN.map((k) => t(`kind.${k}`)).join(", ");
+  const { role } = useRole();
   return (
     <section className="card">
       <h2 className="as-h3">{t("matrix.title")}</h2>
@@ -43,9 +45,10 @@ function Matrix({ data }: { data: RolesData }) {
         </thead>
         <tbody>
           {data.roles.map((r) => (
-            <tr key={r.key} className={r.key === "ai" ? "ro-ai" : undefined} data-role={r.key}>
+            <tr key={r.key} className={r.key === "ai" ? "ro-ai" : r.key === role ? "ro-me" : undefined} data-role={r.key} data-current={r.key === role || undefined}>
               <td className="ro-role">
                 <strong>{tx(r.label)}</strong>
+                {r.person && <span className="small">{tx(r.person)}{r.key === role && <> <span className="tag warn">{t("you")}</span></>}</span>}
                 <p className="muted small">{tx(r.does)}</p>
                 {r.key === "ai" && (
                   <>
