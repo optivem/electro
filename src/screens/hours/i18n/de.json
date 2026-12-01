@@ -1,10 +1,113 @@
 {
-  "lead": "Stunden, Regiearbeiten und Geld, das auf die Unterschrift des Kunden wartet.",
-  "guard": "Die KI bereitet den Entwurf vor; das Büro prüft und verschickt. Wartezeit ist nur mit schriftlicher Anzeige abrechenbar.",
+  "lead": "KW {{n}}. Regeln prüfen die deutsche Arbeitszeit (höchstens 10 h am Tag, 11 h Ruhezeit). Regiearbeiten, Arbeit außerhalb des Vertrags nach Stunden, sind nur mit Unterschrift der deutschen Bauleitung abrechenbar; das Modul zeigt, was auf die Unterschrift wartet und wie viel Geld das ist.",
+  "guard": "Die KI bereitet den Entwurf vor; das Büro prüft und verschickt. Die KI sendet nichts an die Bauleitung und unterschreibt nichts. Wartezeit ist nur mit schriftlicher Anzeige abrechenbar.",
   "plan": {
     "week": "Wochenstunden je Arbeiter nach dem deutschen Arbeitszeitrecht",
     "regie": "Regiearbeiten: Stunden, € und wie lange sie auf die Unterschrift des Kunden warten",
     "draft": "KI-Entwurf des Regieberichts aus den Bautagebüchern",
     "kpis": "Kennzahlen: € wartet auf Unterschrift, bereit zur Rechnung, Tage über 10 Stunden"
+  },
+  "steps": {
+    "week": "Stunden je Arbeiter",
+    "regie": "Regiearbeiten",
+    "ai": "KI-Vorschläge und Protokoll"
+  },
+  "kpi": {
+    "waiting": "wartet auf Unterschrift ({{hours}} h × {{rate}} €)",
+    "ready_one": "Regie unterschrieben, bereit zur Rechnung ({{count}})",
+    "ready_other": "Regien unterschrieben, bereit zur Rechnung ({{count}})",
+    "over": "Tage über 10 h ohne Entscheidung (von {{total}})",
+    "saved": "diese Woche gespart"
+  },
+  "week": {
+    "title": "Stunden je Arbeiter · KW {{n}} ({{from}}–{{to}})",
+    "lead": "Stunden aus den Tagesberichten. Regeln markieren Tage über 10 h, Ruhezeit unter 11 h und Sonntagsarbeit.",
+    "worker": "Arbeiter",
+    "days": "Tage",
+    "total": "Summe",
+    "rules": "Regeln",
+    "ok": "in Ordnung",
+    "off": "nicht auf der Baustelle",
+    "tip": "Beginn {{start}}, {{hours}} h",
+    "rulesText": "Die Regeln sind für die Demo vereinfacht und keine Rechtsberatung: höchstens {{max}} h Arbeit am Tag, mindestens {{rest}} h Ruhezeit zwischen zwei Tagen, keine Sonntagsarbeit; Pause 30 min über 6 h und 45 min über 9 h."
+  },
+  "flag": {
+    "over": "über 10 h",
+    "rest": "Ruhezeit vor Beginn nur {{rest}} h",
+    "sunday": "Sonntagsarbeit"
+  },
+  "flagShort": {
+    "over": "über 10 h",
+    "rest": "Ruhezeit < 11 h",
+    "sunday": "Sonntag"
+  },
+  "kind": {
+    "draft": "KI-Entwurf",
+    "ai": "KI-Hinweis",
+    "rule": "Regel"
+  },
+  "rules": {
+    "title": "Regeln zur Prüfung",
+    "lead": "Eine Regel ist eine Prüfung, keine KI. Das Büro entscheidet: Stunden mit Vermerk annehmen oder dem Vorarbeiter zur Korrektur zurückgeben.",
+    "noAi": "Regelprüfung",
+    "accept": "Mit Vermerk annehmen",
+    "reject": "Stunden korrigieren",
+    "accepted": "Mit Vermerk angenommen",
+    "rejected": "Zur Korrektur zurück"
+  },
+  "regie": {
+    "title": "Regiearbeiten (außerhalb des Vertrags)",
+    "lead": "Regie ist nur mit Unterschrift der deutschen Bauleitung abrechenbar. Nach {{days}} Tagen ohne Unterschrift wird die Zeile rot. Kommt das unterschriebene Blatt zurück, trägt das Büro es ein.",
+    "what": "Regie",
+    "site": "Baustelle",
+    "amount": "Betrag",
+    "signature": "Unterschrift Bauleitung",
+    "action": "Aktion",
+    "signed": "unterschrieben",
+    "signedNow": "unterschrieben · vom Büro eingetragen",
+    "held": "in Prüfung bei der Projektleitung",
+    "waiting_one": "wartet seit {{count}} Tag",
+    "waiting_other": "wartet seit {{count}} Tagen",
+    "sent": "Büro hat den Entwurf an die Bauleitung gesendet",
+    "record": "Unterschrift erhalten"
+  },
+  "ai": {
+    "title": "KI-Vorschläge",
+    "lead": "Jeder Vorschlag hat einen Grund und eine Sicherheit. Das Büro bestätigt, ändert oder lehnt ab; die Entscheidung kommt ins Protokoll.",
+    "why": "Warum: {{reason}}",
+    "edit": "Entwurf bearbeiten",
+    "editLabel": "Entwurf (Deutsch)",
+    "saveEdit": "Speichern und bestätigen",
+    "edited": "Vom Büro geändert",
+    "low": "Sicherheit unter 80 %: vor der Bestätigung mit der Projektleitung prüfen.",
+    "empty": "Keine KI-Vorschläge.",
+    "rejectWhy": {
+      "0": "Angaben stimmen nicht",
+      "1": "Schon anders erledigt",
+      "2": "Das Büro macht es anders"
+    }
+  },
+  "impact": {
+    "draft": {
+      "open": "Bestätigen: Das Büro sendet den Entwurf zur Unterschrift an die Bauleitung. Die KI sendet und unterschreibt nichts.",
+      "confirmed": "Das Büro hat den Entwurf an die Bauleitung gesendet; {{eur}} warten weiter auf die Unterschrift.",
+      "rejected": "Entwurf verworfen; das Büro schreibt den Bericht selbst. {{eur}} warten weiter auf die Unterschrift."
+    },
+    "ai": {
+      "open": "Bestätigen: {{hours}} h ({{eur}}) gehen aus „wartet auf Unterschrift“, bis die Projektleitung die schriftliche Anzeige prüft.",
+      "confirmed": "In Prüfung bei der Projektleitung: {{eur}} nicht in „wartet auf Unterschrift“.",
+      "rejected": "Die Stunden bleiben in „wartet auf Unterschrift“ ({{eur}})."
+    }
+  },
+  "log": {
+    "title": "Entscheidungsprotokoll",
+    "lead": "Jede Bestätigung, Änderung, Ablehnung und eingetragene Unterschrift, mit Uhrzeit und wer entschieden hat. Neueste zuerst.",
+    "empty": "Noch keine Entscheidungen.",
+    "office": "Büro",
+    "ai": { "confirmed": "Bestätigt", "rejected": "Abgelehnt" },
+    "rule": { "confirmed": "Mit Vermerk angenommen", "rejected": "Zur Korrektur zurück" },
+    "edited": "Geändert und bestätigt",
+    "signature": "Unterschrift der Bauleitung eingetragen",
+    "undone": "Rückgängig"
   }
 }

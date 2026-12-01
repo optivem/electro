@@ -1,2 +1,41 @@
 /* Styles of the hours screen only; shared parts are in src/styles/. */
-[data-plan="hours"] { max-width: 760px; }
+
+/* Week strip: one small cell per day, the same on phones and desktop */
+.hr-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(36px, 1fr)); gap: 4px; min-width: 0; }
+.hr-strip li { display: flex; flex-direction: column; align-items: center; padding: 3px 2px; border-radius: 6px; background: var(--t-neutral-bg); color: var(--t-ink); font-variant-numeric: tabular-nums; line-height: 1.2; min-width: 0; }
+.hr-strip .hr-d { font-size: 11px; color: var(--t-muted); }
+.hr-strip b { font-size: 14px; }
+.hr-strip li.bad { background: var(--t-danger-bg); color: var(--t-danger); }
+.hr-strip li.warn { background: var(--t-warn-bg); color: var(--t-warn); }
+.hr-strip li.off { color: var(--t-muted); background: transparent; border: 1px dashed var(--t-border); }
+.hr-week td.st-date { min-width: 220px; }
+.hr-flags { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.hr-rules { margin-top: 12px; }
+
+/* Regie */
+.hr-what { display: block; font-weight: 400; color: var(--t-muted); font-size: 14px; overflow-wrap: anywhere; }
+.hr-calc { display: block; font-size: 12px; font-weight: 400; }
+.hr-regie td.st-act .btn { white-space: nowrap; }
+
+/* German regie report draft */
+.hr-doc { margin: 8px 0; padding: 12px; background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); font-family: var(--t-mono); font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hr-edit { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.hr-edit textarea { width: 100%; box-sizing: border-box; font-family: var(--t-mono); font-size: 13px; line-height: 1.5; padding: 10px; color: var(--t-ink); background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); resize: vertical; }
+.hr-edit .ai-btns { justify-content: flex-start; }
+
+/* Rule notes: the side column goes under the text on phones */
+.hr-note .ai-side { width: 230px; }
+@media (max-width: 640px) {
+  .hr-note { flex-direction: column; }
+  .hr-note .ai-side { width: 100%; text-align: left; align-items: stretch; }
+  .hr-note .ai-side .tag { align-self: flex-start; }
+  .hr-note .ai-btns { justify-content: flex-start; }
+}
+
+/* Phones: the week strip gets a full row under the worker's name */
+@media (max-width: 480px) {
+  table.stack-table.hr-week tr { grid-template-areas: "party amount" "date date" "status status"; row-gap: 6px; }
+  .hr-week td.st-date { min-width: 0; text-align: left; color: inherit; }
+  table.stack-table.hr-regie tr { grid-template-areas: "party amount" "date date" "status status" "act act"; row-gap: 4px; }
+  .hr-regie td.st-date { text-align: left; }
+}

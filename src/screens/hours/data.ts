@@ -10,6 +10,8 @@ export interface WorkerWeek {
   site: SiteId;
   /** Hours per day, in the order of `week.days`; 0 = not on site. */
   hours: number[];
+  /** Start of work per day, as hours after midnight (6.5 = 06:30). */
+  start: number[];
 }
 
 export interface RegieWork {
@@ -30,6 +32,8 @@ export interface HoursNote {
   kind: "draft" | "ai" | "rule";
   /** What the note is about: a regie report id or a worker. */
   ref: string;
+  /** For a rule note: the day it is about (index into `week.days`). */
+  day?: number;
   conf: number | null;
   title: Text;
   reason: Text;
@@ -39,7 +43,8 @@ export interface HoursData {
   /** What the screen will show, in order (words under plan.<key> in this screen's i18n). */
   plan: PlanKey[];
   week: { number: number; days: string[] };
-  rules: { maxHoursDay: number; minRestHours: number; sundayWork: boolean };
+  /** Simplified German working-time rules: breaks are 30 min over 6 h and 45 min over 9 h of work. */
+  rules: { maxHoursDay: number; minRestHours: number; sundayWork: boolean; breaks: { over: number; hours: number }[] };
   /** € per hour of regie work (invented). */
   rate: number;
   workers: WorkerWeek[];
@@ -59,7 +64,7 @@ const NOTES: HoursNote[] = [
     kind: "draft",
     ref: "R-31",
     conf: 89,
-    title: { sr: "AI нацрт regie извештаја R-31", de: "KI-Entwurf Regiebericht R-31" },
+    title: { sr: "AI нацрт режијског извештаја R-31", de: "KI-Entwurf Regiebericht R-31" },
     reason: { sr: "Из дневних извештаја од 24. и 25.11. Без потписа 4 дана: што дуже чека, то га је теже наплатити.", de: "Aus den Bautagebüchern vom 24. und 25.11. Seit 4 Tagen ohne Unterschrift: je länger er wartet, desto schwerer ist er abzurechnen." },
   },
   {
@@ -74,25 +79,35 @@ const NOTES: HoursNote[] = [
     id: "H-marko-wed",
     kind: "rule",
     ref: "marko",
+    day: 2,
     conf: null,
     title: { sr: "Правило · Марко П. · среда 11,5 h", de: "Regel · Marko P. · Mittwoch 11,5 h" },
     reason: { sr: "Преко 10 h. Дневни извештај P1 за среду бележи „пуштање у рад, чекали испитивача“. Предлог: прихватити уз напомену, проверити одмор од 11 h до четвртка.", de: "Über 10 h. Das Bautagebuch P1 vom Mittwoch vermerkt „Inbetriebnahme, Warten auf den Prüfer“. Vorschlag: mit Vermerk annehmen, die Ruhezeit von 11 h bis Donnerstag prüfen." },
+  },
+  {
+    id: "H-dejan-tue",
+    kind: "rule",
+    ref: "dejan",
+    day: 1,
+    conf: null,
+    title: { sr: "Правило · Дејан С. · уторак 12 h", de: "Regel · Dejan S. · Dienstag 12 h" },
+    reason: { sr: "Преко 10 h, а до почетка у среду (05:30) само 10 h 45 min одмора. Дневни извештај P3 бележи „повезивање ГРО пре испитивања“. Предлог: прихватити уз напомену и у среду почети касније.", de: "Über 10 h, und bis zum Beginn am Mittwoch (05:30) nur 10 h 45 min Ruhezeit. Das Bautagebuch P3 vermerkt „Anschluss der Hauptverteilung vor der Prüfung“. Vorschlag: mit Vermerk annehmen und am Mittwoch später beginnen." },
   },
 ];
 
 export const DATA: HoursData = {
   plan: ["week", "regie", "draft", "kpis"],
   week: { number: 48, days: ["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27"] },
-  rules: { maxHoursDay: 10, minRestHours: 11, sundayWork: false },
+  rules: { maxHoursDay: 10, minRestHours: 11, sundayWork: false, breaks: [{ over: 6, hours: 0.5 }, { over: 9, hours: 0.75 }] },
   rate: 58,
   workers: [
-    { worker: "marko", site: "P1", hours: [10, 10, 11.5, 10, 9] },
-    { worker: "stefan", site: "P1", hours: [10, 10, 10, 10, 8] },
-    { worker: "nenad", site: "P2", hours: [9, 9, 9, 9, 9] },
-    { worker: "ivan", site: "P2", hours: [9, 9, 9, 9, 9] },
-    { worker: "dejan", site: "P3", hours: [10, 12, 10, 10, 10] },
-    { worker: "milos", site: "P3", hours: [0, 0, 8, 8, 8] },
-    { worker: "petar", site: "P4", hours: [8, 8, 8, 8, 6] },
+    { worker: "marko", site: "P1", hours: [10, 10, 11.5, 10, 9], start: [7, 7, 6.5, 7, 7] },
+    { worker: "stefan", site: "P1", hours: [10, 10, 10, 10, 8], start: [7, 7, 7, 7, 7] },
+    { worker: "nenad", site: "P2", hours: [9, 9, 9, 9, 9], start: [7, 7, 7, 7, 7] },
+    { worker: "ivan", site: "P2", hours: [9, 9, 9, 9, 9], start: [7, 7, 7, 7, 7] },
+    { worker: "dejan", site: "P3", hours: [10, 12, 10, 10, 10], start: [7, 6, 5.5, 7, 7] },
+    { worker: "milos", site: "P3", hours: [0, 0, 8, 8, 8], start: [7, 7, 7, 7, 7] },
+    { worker: "petar", site: "P4", hours: [8, 8, 8, 8, 6], start: [7, 7, 7, 7, 7] },
   ],
   regie: [
     {
