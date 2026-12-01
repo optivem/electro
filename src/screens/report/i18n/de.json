@@ -41,7 +41,7 @@
   },
   "diary": {
     "title": "Bautagebuch (Deutsch, für die Bauleitung)",
-    "lead": "Der Entwurf ist immer auf Deutsch, in beiden Sprachen der App. Die KI sendet ihn nicht selbst.",
+    "lead": "Der Entwurf ist immer auf Deutsch, in jeder Sprache der App. Die KI sendet ihn nicht selbst.",
     "pending": "Wartet auf die Bestätigung des Vorarbeiters. Nichts wurde an den Kunden gesendet.",
     "sent": "Der Vorarbeiter hat bestätigt; das Bautagebuch ging an die deutsche Bauleitung.",
     "corrected": "Zur Korrektur an den Vorarbeiter zurückgegeben. Nichts wurde an den Kunden gesendet."

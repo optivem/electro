@@ -1,11 +1,11 @@
-export type Lang = 'sr' | 'de';
+export type Lang = 'en' | 'de' | 'sr';
 export type Theme = 'light' | 'dark';
 
 const LANG_KEY = 'electro.lang';
 const THEME_KEY = 'electro.theme';
 
 function isLang(v: unknown): v is Lang {
-  return v === 'sr' || v === 'de';
+  return v === 'en' || v === 'de' || v === 'sr';
 }
 
 function isTheme(v: unknown): v is Theme {
@@ -28,10 +28,10 @@ function write(key: string, value: string): void {
   }
 }
 
-/** Query params (?lang=de&theme=dark) win over localStorage and are saved, so tests and links can set them. */
+/** Query params (?lang=de&theme=dark; ?language= is an alias of ?lang=) win over localStorage and are saved, so tests and links can set them. */
 export function initialPrefs(): { lang: Lang; theme: Theme } {
   const params = new URLSearchParams(window.location.search);
-  const qLang = params.get('lang');
+  const qLang = params.get('lang') ?? params.get('language');
   const qTheme = params.get('theme');
   if (isLang(qLang)) write(LANG_KEY, qLang);
   if (isTheme(qTheme)) write(THEME_KEY, qTheme);
@@ -39,7 +39,7 @@ export function initialPrefs(): { lang: Lang; theme: Theme } {
   const storedLang = read(LANG_KEY);
   const storedTheme = read(THEME_KEY);
   return {
-    lang: isLang(storedLang) ? storedLang : 'sr',
+    lang: isLang(storedLang) ? storedLang : 'en', // English when nothing is saved
     theme: isTheme(storedTheme) ? storedTheme : 'light', // light by default whatever the OS setting; dark is opt-in via the toggle
   };
 }
@@ -57,5 +57,5 @@ export function applyTheme(theme: Theme): void {
 }
 
 export function applyLang(lang: Lang): void {
-  document.documentElement.lang = lang === 'sr' ? 'sr-Cyrl' : 'de';
+  document.documentElement.lang = lang === 'sr' ? 'sr-Cyrl' : lang;
 }

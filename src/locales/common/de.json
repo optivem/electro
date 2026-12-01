@@ -1,5 +1,6 @@
 {
   "company": "Волтана д.о.о.",
+  "companyShort": "Волтана",
   "tagline": "Elektroinstallation auf Baustellen in Deutschland",
   "footer": "Demo-Anwendung. Alle Daten sind erfunden. Die KI schlägt vor, ein Mensch entscheidet.",
   "areas": { "field": "Baustelle", "office": "Büro", "planning": "Planung" },
@@ -57,7 +58,7 @@
     "tabDone": "Entschieden",
     "tabAll": "Alle",
     "confidence": "Konfidenz",
-    "band": { "high": "Hohe", "med": "Mittlere", "low": "Niedrige" }
+    "band": { "high": "Hohe Konfidenz", "med": "Mittlere Konfidenz", "low": "Niedrige Konfidenz" }
   },
   "insight": {
     "title": "Was die Zahlen sagen",

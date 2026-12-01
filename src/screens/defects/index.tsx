@@ -166,8 +166,8 @@ function Close({ data, home, d, decisions, decide, who, setWho }: { data: Defect
             <article key={x.id} className={`df-card ${closed ? "done" : ""}`} data-testid={`defect-${x.id}`}>
               <div className="df-card-text">
                 <div className="ai-kind">{x.id} · {name(x.owner)}</div>
-                <p className="df-main">{lang === "sr" ? x.sr : x.de}</p>
-                <p className="muted small" lang={lang === "sr" ? "de" : "sr"}>{lang === "sr" ? x.de : x.sr}</p>
+                <p className="df-main">{x[lang]}</p>
+                <p className="muted small" lang={lang === "de" ? "sr" : "de"}>{lang === "de" ? x.sr : x.de}</p>
                 <StatusTag d={d} defect={x} />
               </div>
               <div className="df-card-side">
@@ -264,7 +264,7 @@ function Drafts({ d, decisions, decide }: { d: Derived; decisions: Decisions; de
 
 function DefectsPage({ dto, home }: { dto: DefectsDto; home: Home }) {
   const { t } = useTranslation("defects");
-  const { tx, locale } = useTx();
+  const { tx, locale, lang } = useTx();
   const data = dto.data;
   const { decisions, log, decide: put } = useDecisions<Meta>({ saved: dto.state, save: api.defects.save } as unknown as Persist<DecisionsState<Decision, LogEntry<Meta>>>);
   const decide: Decide = (id, action, meta, reason) => put(id, action, meta, reason);
@@ -289,7 +289,7 @@ function DefectsPage({ dto, home }: { dto: DefectsDto; home: Home }) {
       action: e.action,
       actionLabel: label,
       title: defect ? defect.id : list ? t("ai.titleOf", { list }) : e.meta?.ref ?? e.id,
-      subject: defect ? (kind === "photo" ? tx(defect.pick) : defect.sr) : undefined,
+      subject: defect ? (kind === "photo" ? tx(defect.pick) : lang === "en" ? defect.en : defect.sr) : undefined,
       by: defect ? name(defect.owner) : t("office"),
       reason: e.action === "rejected" && e.reason !== undefined ? t(`ai.rejectWhy.${e.reason}`) : undefined,
     };

@@ -2,7 +2,7 @@
 
 Phone-first demo app for an invented electrical contractor, "Волтана д.о.о.": Serbian electricians on German construction sites, back office in Serbia. The site talks Serbian, the customer reads German; the AI drafts, people decide.
 
-Vite + React + TypeScript, React Router, i18next (Serbian Cyrillic default, German), Tailwind 4 + Radix + shadcn-style `src/components/ui/`, Mock Service Worker for the demo API. Architecture and shared parts: [`docs/components.md`](docs/components.md). Constraints for every screen: [`docs/demo-constraints.md`](docs/demo-constraints.md).
+Vite + React + TypeScript, React Router, i18next (English default, German, Serbian Cyrillic), Tailwind 4 + Radix + shadcn-style `src/components/ui/`, Mock Service Worker for the demo API. Architecture and shared parts: [`docs/components.md`](docs/components.md). Constraints for every screen: [`docs/demo-constraints.md`](docs/demo-constraints.md).
 
 This repo follows the demo-app standard in [optivem/demo](https://github.com/optivem/demo#the-demo-app-standard).
 
@@ -24,14 +24,14 @@ This repo follows the demo-app standard in [optivem/demo](https://github.com/opt
 - **Registry:** `src/registry/modules.ts` lists every module with its area (`field` Терен, `office` Канцеларија, `planning` Планирање) and drives the sidebar, the drawer and the home tiles.
 - **Data:** a screen never imports its `data.ts`; it reads `GET /api/<slug>` through `api` (`src/lib/api.ts`) and `ApiScreen` / `useApi`. Decisions go to `POST /api/<slug>/decisions`. MSW answers in the browser (`src/mocks/`) and keeps state in localStorage.
 - **Shared parts:** use `src/module-template/` (PageHead, ModulePage, KpiTiles, StackTable, SuggestionQueue, confidence, DecisionButtons, useDecisions, AuditLog, ValidationIssue, ...) before writing a new component.
-- **Strings:** shared ones in `src/locales/common/{sr,de}.json`, the rest in the screen's JSON. Both languages, always. Serbian in Cyrillic.
+- **Strings:** shared ones in `src/locales/common/{en,de,sr}.json`, the rest in the screen's JSON. All three languages, always. Serbian in Cyrillic. German documents shown as German drafts (site diary, Prüfprotokoll, messages to the customer) stay German in every UI language.
 
 ## Conventions
 
 - Phone first: design at 360px, then widen. Tap targets at least 44px. No horizontal scroll at 360px.
 - Phones: top bar with a menu drawer. Desktop (>= 900px): left sidebar with the areas from the registry.
 - Colours: graphite and deep blue, one safety-yellow accent. Use only the `--t-*` tokens in `src/styles/theme.css`; every screen must work in light and dark.
-- Language and theme are stored in localStorage and can be set with `?lang=sr|de&theme=light|dark`.
+- Language and theme are stored in localStorage and can be set with `?lang=en|de|sr&theme=light|dark` (`?language=` is an alias of `?lang=`). With nothing saved the app opens in English. The switcher shows EN · DE · SR.
 - New module: follow "Adding a module" in `docs/components.md` (registry, screen folder, API entry, seed, smoke test).
 
 ## Gate before every push

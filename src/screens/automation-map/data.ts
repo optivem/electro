@@ -24,13 +24,13 @@ export interface AutomationMapData {
 export const DATA: AutomationMapData = {
   thresholds: { impact: 7, effort: 3 },
   processes: [
-    { id: "report", name: { sr: "Дневни извештаји на немачком", de: "Bautagebücher auf Deutsch" }, hoursPerMonth: 45, impact: 9, effort: 2, demo: { kind: "module", slug: "report" } },
-    { id: "hours", name: { sr: "Сати и regie наплата", de: "Stunden und Regieabrechnung" }, hoursPerMonth: 35, impact: 9, effort: 3, demo: { kind: "module", slug: "hours" } },
-    { id: "papers", name: { sr: "Папири радника", de: "Arbeiterunterlagen" }, hoursPerMonth: 25, impact: 8, effort: 2, demo: { kind: "module", slug: "papers" } },
-    { id: "tests", name: { sr: "Мерења и записници", de: "Messungen und Prüfprotokolle" }, hoursPerMonth: 30, impact: 7, effort: 3, demo: { kind: "module", slug: "tests" } },
-    { id: "defects", name: { sr: "Недостаци и затварање", de: "Mängel und Mängelbeseitigung" }, hoursPerMonth: 20, impact: 6, effort: 2, demo: { kind: "module", slug: "defects" } },
-    { id: "material", name: { sr: "Материјал са терена", de: "Materialbestellung von der Baustelle" }, hoursPerMonth: 20, impact: 5, effort: 3, demo: { kind: "idea" } },
-    { id: "hiring", name: { sr: "Запошљавање електричара", de: "Einstellung von Elektrikern" }, hoursPerMonth: 15, impact: 5, effort: 4, demo: { kind: "idea" } },
-    { id: "offers", name: { sr: "Понуде за ормане", de: "Angebote für Verteiler" }, hoursPerMonth: 30, impact: 7, effort: 7, demo: { kind: "idea" } },
+    { id: "report", name: { en: "Daily reports in German", de: "Bautagebücher auf Deutsch", sr: "Дневни извештаји на немачком" }, hoursPerMonth: 45, impact: 9, effort: 2, demo: { kind: "module", slug: "report" } },
+    { id: "hours", name: { en: "Hours and extra-work billing", de: "Stunden und Regieabrechnung", sr: "Сати и regie наплата" }, hoursPerMonth: 35, impact: 9, effort: 3, demo: { kind: "module", slug: "hours" } },
+    { id: "papers", name: { en: "Worker papers", de: "Arbeiterunterlagen", sr: "Папири радника" }, hoursPerMonth: 25, impact: 8, effort: 2, demo: { kind: "module", slug: "papers" } },
+    { id: "tests", name: { en: "Measurements and test reports", de: "Messungen und Prüfprotokolle", sr: "Мерења и записници" }, hoursPerMonth: 30, impact: 7, effort: 3, demo: { kind: "module", slug: "tests" } },
+    { id: "defects", name: { en: "Defects and closing them", de: "Mängel und Mängelbeseitigung", sr: "Недостаци и затварање" }, hoursPerMonth: 20, impact: 6, effort: 2, demo: { kind: "module", slug: "defects" } },
+    { id: "material", name: { en: "Material orders from the site", de: "Materialbestellung von der Baustelle", sr: "Материјал са терена" }, hoursPerMonth: 20, impact: 5, effort: 3, demo: { kind: "idea" } },
+    { id: "hiring", name: { en: "Hiring electricians", de: "Einstellung von Elektrikern", sr: "Запошљавање електричара" }, hoursPerMonth: 15, impact: 5, effort: 4, demo: { kind: "idea" } },
+    { id: "offers", name: { en: "Quotes for distribution boards", de: "Angebote für Verteiler", sr: "Понуде за ормане" }, hoursPerMonth: 30, impact: 7, effort: 7, demo: { kind: "idea" } },
   ],
 };

@@ -14,6 +14,8 @@ export interface Defect {
   de: string;
   /** The AI's Serbian translation, with its confidence and the reason for it. */
   sr: string;
+  /** An English gloss of the original, for the English screens (the crew works from the Serbian translation). */
+  en: string;
   conf: number;
   reason: Text;
   /** Who closes it: a foreman or the office. */
@@ -53,48 +55,48 @@ export const DATA: DefectsData = {
   defects: [
     {
       id: "M-7.1", list: "7", site: "P2", owner: "nenad", status: "closed",
-      de: "Beschriftung der Abgänge im Feld 3 fehlt.", sr: "Недостају ознаке извода у пољу 3.", conf: 96,
-      reason: { sr: "„Abgänge“ = изводи, из речника фирме.", de: "„Abgänge“ = изводи, aus dem Firmenglossar." },
-      photo: { caption: { sr: "Ознаке, поље 3", de: "Beschriftung, Feld 3" }, url: null },
-      pick: { sr: "Ознаке, поље 3", de: "Beschriftung, Feld 3" },
+      de: "Beschriftung der Abgänge im Feld 3 fehlt.", sr: "Недостају ознаке извода у пољу 3.", en: "Missing labels on the outgoing circuits in panel 3.", conf: 96,
+      reason: { en: "“Abgänge” = изводи (outgoing circuits), from the company glossary.", de: "„Abgänge“ = изводи, aus dem Firmenglossar.", sr: "„Abgänge“ = изводи, из речника фирме." },
+      photo: { caption: { en: "Labels, panel 3", de: "Beschriftung, Feld 3", sr: "Ознаке, поље 3" }, url: null },
+      pick: { en: "Labels, panel 3", de: "Beschriftung, Feld 3", sr: "Ознаке, поље 3" },
       fixDe: "Beschriftung der Abgänge im Feld 3 ergänzt (Foto anbei).", openDe: "Beschriftung im Feld 3 folgt.",
     },
     {
       id: "M-7.2", list: "7", site: "P2", owner: "ivan", status: "closed",
-      de: "Türdichtung Feld 5 beschädigt.", sr: "Оштећена заптивка врата у пољу 5.", conf: 94,
-      reason: { sr: "Кратка реченица, познати појмови.", de: "Kurzer Satz, bekannte Begriffe." },
-      photo: { caption: { sr: "Нова заптивка", de: "Neue Türdichtung" }, url: null },
-      pick: { sr: "Нова заптивка", de: "Neue Türdichtung" },
+      de: "Türdichtung Feld 5 beschädigt.", sr: "Оштећена заптивка врата у пољу 5.", en: "Door seal in panel 5 damaged.", conf: 94,
+      reason: { en: "Short sentence, known terms.", de: "Kurzer Satz, bekannte Begriffe.", sr: "Кратка реченица, познати појмови." },
+      photo: { caption: { en: "New door seal", de: "Neue Türdichtung", sr: "Нова заптивка" }, url: null },
+      pick: { en: "New door seal", de: "Neue Türdichtung", sr: "Нова заптивка" },
       fixDe: "Türdichtung Feld 5 erneuert (Foto anbei).", openDe: "Türdichtung Feld 5 wird erneuert.",
     },
     {
       id: "M-7.3", list: "7", site: "P2", owner: "office", status: "open",
-      de: "Prüfprotokoll nach DIN VDE 0100-600 nicht übergeben.", sr: "Није предат записник о испитивању (DIN VDE 0100-600).", conf: 91,
-      reason: { sr: "Prüfprotokoll = записник о испитивању; ознака норме остаје како јесте.", de: "Prüfprotokoll = записник о испитивању; die Normangabe bleibt unverändert." },
+      de: "Prüfprotokoll nach DIN VDE 0100-600 nicht übergeben.", sr: "Није предат записник о испитивању (DIN VDE 0100-600).", en: "Test report to DIN VDE 0100-600 not handed over.", conf: 91,
+      reason: { en: "Prüfprotokoll = записник о испитивању (test report); the standard's number stays unchanged.", de: "Prüfprotokoll = записник о испитивању; die Normangabe bleibt unverändert.", sr: "Prüfprotokoll = записник о испитивању; ознака норме остаје како јесте." },
       photo: null,
-      pick: { sr: "Скениран записник", de: "Prüfprotokoll, Scan" },
+      pick: { en: "Test report, scan", de: "Prüfprotokoll, Scan", sr: "Скениран записник" },
       fixDe: "Prüfprotokoll nach DIN VDE 0100-600 übergeben (Kopie anbei).", openDe: "Prüfprotokoll folgt bis 12.12.2026.",
     },
     {
       id: "M-4.1", list: "4", site: "P1", owner: "marko", status: "open",
-      de: "Kabeltrasse 4. OG nicht vollständig abgedeckt.", sr: "Кабловска траса на 4. спрату није до краја покривена.", conf: 92,
-      reason: { sr: "„4. OG“ = 4. спрат (немачко бројање спратова).", de: "„4. OG“ = 4. спрат (deutsche Stockwerkzählung)." },
+      de: "Kabeltrasse 4. OG nicht vollständig abgedeckt.", sr: "Кабловска траса на 4. спрату није до краја покривена.", en: "Cable tray on the 4th floor not fully covered.", conf: 92,
+      reason: { en: "“4. OG” = 4. спрат (4th floor, German floor numbering).", de: "„4. OG“ = 4. спрат (deutsche Stockwerkzählung).", sr: "„4. OG“ = 4. спрат (немачко бројање спратова)." },
       photo: null,
-      pick: { sr: "Поклопци трасе, 4. спрат", de: "Trassendeckel, 4. OG" },
+      pick: { en: "Tray covers, 4th floor", de: "Trassendeckel, 4. OG", sr: "Поклопци трасе, 4. спрат" },
       fixDe: "Kabeltrasse im 4. OG vollständig abgedeckt (Foto anbei).", openDe: "Abdeckung der Kabeltrasse im 4. OG folgt.",
     },
     {
       id: "M-4.2", list: "4", site: "P1", owner: "stefan", status: "open",
-      de: "Brandschottung der Kabeldurchführung UV 2.3 nicht gekennzeichnet.", sr: "Противпожарни продор кабла код разводног ормана UV 2.3 није обележен.", conf: 74,
-      reason: { sr: "„Brandschottung“ има више превода; проверити оригинал.", de: "„Brandschottung“ hat mehrere Übersetzungen; Original prüfen." },
+      de: "Brandschottung der Kabeldurchführung UV 2.3 nicht gekennzeichnet.", sr: "Противпожарни продор кабла код разводног ормана UV 2.3 није обележен.", en: "Fire stop of the cable penetration at UV 2.3 not labelled.", conf: 74,
+      reason: { en: "“Brandschottung” has several translations; check the original.", de: "„Brandschottung“ hat mehrere Übersetzungen; Original prüfen.", sr: "„Brandschottung“ има више превода; проверити оригинал." },
       photo: null,
-      pick: { sr: "Налепница на продору", de: "Schottkennzeichnung" },
+      pick: { en: "Fire-stop label", de: "Schottkennzeichnung", sr: "Налепница на продору" },
       fixDe: "Kennzeichnung der Brandschottung an UV 2.3 angebracht (Foto anbei).", openDe: "Kennzeichnung der Brandschottung an UV 2.3 folgt.",
     },
   ],
   closures: [
-    { id: "ML-7", list: "7", site: "P2", conf: 93, reason: { sr: "Две ставке затворене са фотографијом; за трећу је рок из канцеларије.", de: "Zwei Punkte mit Foto erledigt; für den dritten gilt die Frist aus dem Büro." } },
-    { id: "ML-4", list: "4", site: "P1", conf: 88, reason: { sr: "Текст из фотографија и превода; ставке без слике остају као отворене.", de: "Text aus Fotos und Übersetzung; Punkte ohne Foto bleiben offen." } },
+    { id: "ML-7", list: "7", site: "P2", conf: 93, reason: { en: "Two items done with a photo; the third has the office's deadline.", de: "Zwei Punkte mit Foto erledigt; für den dritten gilt die Frist aus dem Büro.", sr: "Две ставке затворене са фотографијом; за трећу је рок из канцеларије." } },
+    { id: "ML-4", list: "4", site: "P1", conf: 88, reason: { en: "Text from photos and the translation; items without a photo stay open.", de: "Text aus Fotos und Übersetzung; Punkte ohne Foto bleiben offen.", sr: "Текст из фотографија и превода; ставке без слике остају као отворене." } },
   ],
   savedHoursWeek: 3,
   queue: [{ id: "ML-7" }],

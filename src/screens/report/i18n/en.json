@@ -1,0 +1,69 @@
+{
+  "lead": "The foreman does not write a report: he talks for 30 seconds in Serbian and sends three photos. The AI drafts the German site diary (Bautagebuch), notes material and obstructions and suggests tasks. The foreman confirms, then the report goes to the German site supervisor.",
+  "guard": "The AI suggests, the foreman confirms. Nothing goes to the customer before confirmation, and a person accepts the tasks.",
+  "plan": {
+    "voice": "Voice note in Serbian and three photos",
+    "extract": "Extracted details: crew, hours, work, material, obstruction, each with a confidence",
+    "diary": "Draft of the German site diary",
+    "tasks": "Suggested tasks: order material, written notice of obstruction"
+  },
+  "steps": {
+    "voice": "Message from the site",
+    "extract": "Extracted details",
+    "diary": "Site diary",
+    "tasks": "Tasks and log"
+  },
+  "picker": "Report",
+  "phone": {
+    "label": "What the foreman does (phone)",
+    "voice": "Voice note · {{len}} · {{who}}",
+    "photos": "Photos",
+    "photo": "Photo: {{caption}}",
+    "confirm": "Confirm and send",
+    "correct": "Correct",
+    "confirmed": "Confirmed, sent to the site supervisor",
+    "corrected": "Sent back for correction",
+    "hint": "With “Confirm and send” the foreman confirms the draft; only then does the report go to the German site supervisor."
+  },
+  "extract": {
+    "title": "What the AI understood from the message",
+    "lead": "Every detail has a confidence. Below 90% the foreman checks it with extra care before confirming.",
+    "check": "check"
+  },
+  "fields": {
+    "crew": "Crew",
+    "hours": "Working hours",
+    "done": "Work done",
+    "used": "Material used",
+    "missing": "Material missing",
+    "blocker": "Obstruction",
+    "weather": "Weather"
+  },
+  "diary": {
+    "title": "Site diary (German, for the site supervisor)",
+    "lead": "The draft is always in German, in every language of the app. The AI does not send it.",
+    "pending": "Waiting for the foreman's confirmation. Nothing has been sent to the customer.",
+    "sent": "The foreman confirmed; the site diary went to the German site supervisor.",
+    "corrected": "Sent back to the foreman for correction. Nothing has been sent to the customer."
+  },
+  "tasks": {
+    "title": "AI-suggested tasks",
+    "lead": "A person accepts or rejects every task; the decision goes into the log.",
+    "why": "Why: {{reason}}",
+    "noBlocker": "No obstruction reported, so no written notice to the client.",
+    "accept": "Create task",
+    "reject": "Not needed",
+    "accepted": "Task created",
+    "rejected": "Not needed",
+    "to": { "purchasing": "Purchasing", "projectLead": "Project management" }
+  },
+  "log": {
+    "title": "Decision log",
+    "lead": "Every confirmation, correction and task decision, with the time and who decided. Newest first.",
+    "empty": "No decisions yet.",
+    "office": "Office",
+    "report": { "confirmed": "Confirmed and sent", "rejected": "Sent back for correction" },
+    "task": { "confirmed": "Task created", "rejected": "Task not needed" },
+    "undone": "Undone"
+  }
+}

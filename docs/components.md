@@ -14,9 +14,9 @@ How the app is put together and which shared parts a screen uses. The constraint
 | `components/ui/` | shadcn-style primitives: `button.tsx` (cva variants), `dialog.tsx` (Radix). |
 | `components/` | `ApiScreen` (load, error, remount after reset), `PlannedScreen` (a screen not built yet). |
 | `shell/` | `Shell` (top bar + Radix drawer on phones, sidebar from 900px), `Nav`, `Toggles` (СР / DE, light / dark). |
-| `locales/common/{sr,de}.json` | Shared strings: company, areas, module titles, shell, template, validation, help. |
+| `locales/common/{en,de,sr}.json` | Shared strings: company, areas, module titles, shell, template, validation, help. |
 | `i18n/index.ts` | i18next setup; discovers `locales/*/` and `screens/*/i18n/` namespaces. |
-| `lib/` | `api.ts` + `useApi.ts` (demo API), `contracts.ts` (wire types), `wire.ts` (decision sync), `prefs.ts` (language and theme), `format.ts` (€, counts, units), `csv.ts`, `utils.ts` (`cn`), `usePageTitle.ts`. |
+| `lib/` | `api.ts` + `useApi.ts` (demo API), `contracts.ts` (wire types), `wire.ts` (decision sync), `prefs.ts` (language and theme; `?lang=` or its alias `?language=`, English by default), `format.ts` (€, counts, units), `csv.ts`, `utils.ts` (`cn`), `usePageTitle.ts`. |
 | `mocks/` | Mock Service Worker: `browser.ts`, `handlers.ts`, `seed.ts`, `storage.ts`, `decisions.ts`. |
 | `styles/` | `theme.css` (`--t-*` tokens, light and dark), `base.css`, `shell.css`, `template.css`, `index.css` (Tailwind theme + utilities, no preflight). |
 
@@ -45,8 +45,8 @@ How the app is put together and which shared parts a screen uses. The constraint
 
 ### Adding a module
 
-1. Registry: add `{ slug, area, help }` to `MODULES` in `src/registry/modules.ts` and the title under `modules.<slug>` in `src/locales/common/{sr,de}.json`. The slug is the URL.
-2. Folder `src/screens/<slug>/` (found automatically as a route): `index.tsx`, `data.ts` (typed, invented reference data exported as `DATA`), `logic.ts` (pure rules), `style.css`, `i18n/sr.json` and `i18n/de.json` (the namespace is the folder name).
+1. Registry: add `{ slug, area, help }` to `MODULES` in `src/registry/modules.ts` and the title under `modules.<slug>` in `src/locales/common/{en,de,sr}.json`. The slug is the URL.
+2. Folder `src/screens/<slug>/` (found automatically as a route): `index.tsx`, `data.ts` (typed, invented reference data exported as `DATA`), `logic.ts` (pure rules), `style.css`, `i18n/en.json`, `i18n/de.json` and `i18n/sr.json` (the namespace is the folder name). Every `Text` in `data.ts` is `{ en, de, sr }`.
 3. API: add `<slug>: stateful<MyDto>("<slug>")` (or `readOnly`) to `api` in `src/lib/api.ts`, the DTO to `src/lib/contracts.ts`, and the slice to `DATA` in `src/mocks/seed.ts` (plus `STATE_SLUGS` when the screen saves decisions). Only `seed.ts` imports `data.ts`; the screen reads `GET /api/<slug>`.
 4. `index.tsx`:
 
@@ -61,8 +61,8 @@ export default function ReportScreen() {
 }
 ```
 
-5. Strings: `common:` keys for confirm, reject, undo, cancel, back, next and the footer; the rest in the module's JSON in both languages. `npm run build` runs `scripts/check-i18n.mjs` and fails on a missing or one-sided key, Latin words in the Serbian, an unknown literal `t("key")`, or a registry entry without a screen (and the other way round).
-6. Smoke test: add the route and its SR/DE title to `tests/smoke.spec.ts`.
+5. Strings: `common:` keys for confirm, reject, undo, cancel, back, next and the footer; the rest in the module's JSON in all three languages. `npm run build` runs `scripts/check-i18n.mjs` and fails on a missing file or a key that is not in all three languages, Latin words in the Serbian, an unknown literal `t("key")`, or a registry entry without a screen (and the other way round).
+6. Smoke test: add the route and its EN/DE/SR title to `tests/smoke.spec.ts`.
 
 ## API client, mocks and persistence
 

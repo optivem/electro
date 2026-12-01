@@ -11,7 +11,8 @@ function Brand() {
   return (
     <Link to="/" className="brand">
       <span className="brand-mark" aria-hidden="true" />
-      <span className="brand-name">{t("company")}</span>
+      <span className="brand-name brand-full">{t("company")}</span>
+      <span className="brand-name brand-short" aria-hidden="true">{t("companyShort")}</span>
     </Link>
   );
 }

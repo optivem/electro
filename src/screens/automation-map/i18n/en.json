@@ -1,0 +1,50 @@
+{
+  "lead": "Where to start: the invented company's processes, scored by hours per month, impact and effort. The scores are the team's estimates; the ranking helps the decision, it does not make it.",
+  "guard": "The scores are an estimate for the discussion, not a promise of savings.",
+  "kpi": {
+    "processes": "Processes scored",
+    "hours": "Hours per month today (estimate)",
+    "first": "Quick wins",
+    "demo": "Already in this demo"
+  },
+  "score": {
+    "title": "Processes and scores",
+    "lead": "Impact and effort from 1 to 10, the team's estimate. Priority = impact − effort.",
+    "process": "Process",
+    "hours": "h/month",
+    "impact": "Impact",
+    "effort": "Effort",
+    "priority": "Priority",
+    "demo": "Demo",
+    "inDemo": "In the demo",
+    "idea": "Idea"
+  },
+  "quad": {
+    "title": "Impact and effort",
+    "lead": "Top left is what pays off first: high impact, little effort. The numbers are the places in the ranking.",
+    "chart": "Processes by impact (vertical) and effort (horizontal)",
+    "x": "Effort →",
+    "y": "Impact →",
+    "legendModule": "filled circle: already in the demo",
+    "legendIdea": "empty circle: idea",
+    "none": "No processes.",
+    "short": {
+      "first": "First",
+      "plan": "Plan",
+      "along": "On the side",
+      "later": "Not now"
+    },
+    "name": {
+      "first": "High impact, little effort: first",
+      "plan": "High impact, much effort: plan",
+      "along": "Smaller impact, little effort: on the side",
+      "later": "Smaller impact, much effort: not now"
+    }
+  },
+  "ranked": {
+    "title": "Where to start",
+    "lead": "Sorted by priority; at equal priority, the process with more hours per month comes first.",
+    "why": "Impact {{impact}} − effort {{effort}} = priority {{priority}} · {{hours}} h per month",
+    "open": "Open module"
+  }
+}

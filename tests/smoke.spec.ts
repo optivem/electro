@@ -2,20 +2,20 @@ import { expect, test, type Page } from '@playwright/test';
 
 // One entry per screen: "/" plus every slug in src/registry/modules.ts (the slug is the URL).
 
-const routes: { path: string; sr: string; de: string }[] = [
-  { path: '/', sr: 'Почетна', de: 'Start' },
-  { path: '/report', sr: 'Дневни извештај', de: 'Bautagebuch' },
-  { path: '/hours', sr: 'Сати и наплата', de: 'Stunden und Abrechnung' },
-  { path: '/tests', sr: 'Мерења и записник', de: 'Messungen und Prüfprotokoll' },
-  { path: '/defects', sr: 'Недостаци', de: 'Mängel' },
-  { path: '/papers', sr: 'Папири радника', de: 'Arbeiterunterlagen' },
-  { path: '/automation-map', sr: 'Мапа аутоматизације', de: 'Automatisierungskarte' },
-  { path: '/roles', sr: 'Улоге', de: 'Rollen' },
+const routes: { path: string; en: string; de: string; sr: string }[] = [
+  { path: '/', en: 'Home', sr: 'Почетна', de: 'Start' },
+  { path: '/report', en: 'Daily report', sr: 'Дневни извештај', de: 'Bautagebuch' },
+  { path: '/hours', en: 'Hours and billing', sr: 'Сати и наплата', de: 'Stunden und Abrechnung' },
+  { path: '/tests', en: 'Measurements and test report', sr: 'Мерења и записник', de: 'Messungen und Prüfprotokoll' },
+  { path: '/defects', en: 'Defects', sr: 'Недостаци', de: 'Mängel' },
+  { path: '/papers', en: 'Worker papers', sr: 'Папири радника', de: 'Arbeiterunterlagen' },
+  { path: '/automation-map', en: 'Automation map', sr: 'Мапа аутоматизације', de: 'Automatisierungskarte' },
+  { path: '/roles', en: 'Roles', sr: 'Улоге', de: 'Rollen' },
 ];
 
 const widths = [360, 1280] as const;
 const themes = ['light', 'dark'] as const;
-const langs = ['sr', 'de'] as const;
+const langs = ['en', 'de', 'sr'] as const;
 
 function collectErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -91,6 +91,26 @@ test('language and theme toggles persist across reloads', async ({ page }) => {
   await page.goto('/hours');
   await expect(page.locator('h1')).toHaveText('Stunden und Abrechnung');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('English by default; the switcher shows EN, DE, SR in that order', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/hours');
+  await expect(page.locator('h1')).toHaveText('Hours and billing');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('.sidebar .segmented button')).toHaveText(['EN', 'DE', 'SR']);
+  await page.locator('.sidebar').getByTestId('lang-sr').click();
+  await expect(page.locator('h1')).toHaveText('Сати и наплата');
+});
+
+test('?language= is an alias of ?lang=', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/defects?language=de&theme=light');
+  await expect(page.locator('h1')).toHaveText('Mängel');
+  await page.goto('/defects?language=sr');
+  await expect(page.locator('h1')).toHaveText('Недостаци');
+  await page.goto('/defects?language=en');
+  await expect(page.locator('h1')).toHaveText('Defects');
 });
 
 test('interactive elements are at least 44px tall on phones', async ({ page }) => {

@@ -10,7 +10,7 @@ const GLYPH = { high: "▲", med: "◆", low: "▼" } as const;
 export function ConfidenceChip({ value }: { value: number }) {
   const { t } = useTranslation();
   const b = confidenceBand(value);
-  return <span className={`band band-${b}`}><i aria-hidden="true">{GLYPH[b]}</i>{t(`template.band.${b}`)} {t("template.confidence")}</span>;
+  return <span className={`band band-${b}`}><i aria-hidden="true">{GLYPH[b]}</i>{t(`template.band.${b}`)}</span>;
 }
 
 /** Bar plus "NN% confidence" under the chip, on the same scale as the chip. */

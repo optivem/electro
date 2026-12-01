@@ -38,20 +38,20 @@ export interface HomeData {
 }
 
 export const SITES: Site[] = [
-  { id: "P1", city: { sr: "Лајпциг", de: "Leipzig" }, work: { sr: "Пословна зграда: ГРО и развод по спратовима", de: "Bürogebäude: Hauptverteilung und Etagenverteiler" }, docName: "Bürohaus Leipzig", crew: 4, foreman: "marko" },
-  { id: "P2", city: { sr: "Касел", de: "Kassel" }, work: { sr: "Болница, крило Б: разводни ормани и каблови", de: "Krankenhausneubau, Bauteil B: Verteiler und Kabel" }, docName: "Krankenhausneubau Kassel, Bauteil B", crew: 4, foreman: "nenad" },
-  { id: "P3", city: { sr: "Нирнберг", de: "Nürnberg" }, work: { sr: "Логистички центар: ГРО 6300 A, пуштање у рад", de: "Logistikzentrum: Hauptverteilung 6300 A, Inbetriebnahme" }, docName: "Logistikzentrum Nürnberg", crew: 3, foreman: "dejan" },
-  { id: "P4", city: { sr: "Дрезден", de: "Dresden" }, work: { sr: "Стамбени блок: 48 станова, мерења и записници", de: "Wohnanlage: 48 Wohnungen, Messungen und Prüfprotokolle" }, docName: "Wohnanlage Dresden", crew: 2, foreman: "petar" },
+  { id: "P1", city: { en: "Leipzig", de: "Leipzig", sr: "Лајпциг" }, work: { en: "Office building: main distribution board and floor boards", de: "Bürogebäude: Hauptverteilung und Etagenverteiler", sr: "Пословна зграда: ГРО и развод по спратовима" }, docName: "Bürohaus Leipzig", crew: 4, foreman: "marko" },
+  { id: "P2", city: { en: "Kassel", de: "Kassel", sr: "Касел" }, work: { en: "New hospital building, wing B: distribution boards and cables", de: "Krankenhausneubau, Bauteil B: Verteiler und Kabel", sr: "Болница, крило Б: разводни ормани и каблови" }, docName: "Krankenhausneubau Kassel, Bauteil B", crew: 4, foreman: "nenad" },
+  { id: "P3", city: { en: "Nuremberg", de: "Nürnberg", sr: "Нирнберг" }, work: { en: "Logistics centre: main distribution board 6300 A, commissioning", de: "Logistikzentrum: Hauptverteilung 6300 A, Inbetriebnahme", sr: "Логистички центар: ГРО 6300 A, пуштање у рад" }, docName: "Logistikzentrum Nürnberg", crew: 3, foreman: "dejan" },
+  { id: "P4", city: { en: "Dresden", de: "Dresden", sr: "Дрезден" }, work: { en: "Housing block: 48 flats, measurements and test reports", de: "Wohnanlage: 48 Wohnungen, Messungen und Prüfprotokolle", sr: "Стамбени блок: 48 станова, мерења и записници" }, docName: "Wohnanlage Dresden", crew: 2, foreman: "petar" },
 ];
 
 export const PEOPLE: Person[] = [
-  { id: "marko", name: { sr: "Марко П.", de: "Marko P." }, site: "P1", role: "foreman" },
-  { id: "stefan", name: { sr: "Стефан И.", de: "Stefan I." }, site: "P1", role: "electrician" },
-  { id: "nenad", name: { sr: "Ненад Ђ.", de: "Nenad Đ." }, site: "P2", role: "foreman" },
-  { id: "ivan", name: { sr: "Иван Р.", de: "Ivan R." }, site: "P2", role: "electrician" },
-  { id: "dejan", name: { sr: "Дејан С.", de: "Dejan S." }, site: "P3", role: "foreman" },
-  { id: "milos", name: { sr: "Милош К.", de: "Miloš K." }, site: "P3", role: "electrician" },
-  { id: "petar", name: { sr: "Петар В.", de: "Petar V." }, site: "P4", role: "foreman" },
+  { id: "marko", name: { en: "Marko P.", de: "Marko P.", sr: "Марко П." }, site: "P1", role: "foreman" },
+  { id: "stefan", name: { en: "Stefan I.", de: "Stefan I.", sr: "Стефан И." }, site: "P1", role: "electrician" },
+  { id: "nenad", name: { en: "Nenad Đ.", de: "Nenad Đ.", sr: "Ненад Ђ." }, site: "P2", role: "foreman" },
+  { id: "ivan", name: { en: "Ivan R.", de: "Ivan R.", sr: "Иван Р." }, site: "P2", role: "electrician" },
+  { id: "dejan", name: { en: "Dejan S.", de: "Dejan S.", sr: "Дејан С." }, site: "P3", role: "foreman" },
+  { id: "milos", name: { en: "Miloš K.", de: "Miloš K.", sr: "Милош К." }, site: "P3", role: "electrician" },
+  { id: "petar", name: { en: "Petar V.", de: "Petar V.", sr: "Петар В." }, site: "P4", role: "foreman" },
 ];
 
 export const DATA: HomeData = {

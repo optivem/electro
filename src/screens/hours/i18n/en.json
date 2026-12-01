@@ -1,0 +1,113 @@
+{
+  "lead": "Week {{n}}. Rules check German working time (at most 10 h a day, 11 h rest). Extra work outside the contract, billed by the hour (Regiearbeiten), can only be billed with the German site supervisor's signature; the module shows what is waiting for a signature and how much money that is.",
+  "guard": "The AI prepares the draft; the office checks and sends it. The AI sends nothing to the site supervisor and signs nothing. Waiting time can only be billed with a written notice.",
+  "plan": {
+    "week": "Weekly hours per worker under German working-time law",
+    "regie": "Extra work: hours, € and how long it has waited for the customer's signature",
+    "draft": "AI draft of the extra-work report (Regiebericht) from the site diaries",
+    "kpis": "Key figures: € waiting for a signature, ready to invoice, days over 10 hours"
+  },
+  "steps": {
+    "week": "Hours per worker",
+    "regie": "Extra work",
+    "ai": "AI suggestions and log"
+  },
+  "kpi": {
+    "waiting": "waiting for a signature ({{hours}} h × {{rate}} €)",
+    "ready_one": "extra-work report signed, ready to invoice ({{count}})",
+    "ready_other": "extra-work reports signed, ready to invoice ({{count}})",
+    "over": "days over 10 h without a decision (of {{total}})",
+    "saved": "saved this week"
+  },
+  "week": {
+    "title": "Hours per worker · week {{n}} ({{from}}–{{to}})",
+    "lead": "Hours from the daily reports. Rules flag days over 10 h, rest under 11 h and Sunday work.",
+    "worker": "Worker",
+    "days": "Days",
+    "total": "Total",
+    "rules": "Rules",
+    "ok": "OK",
+    "off": "not on site",
+    "tip": "Start {{start}}, {{hours}} h",
+    "rulesText": "The rules are simplified for the demo and are not legal advice: at most {{max}} h of work a day, at least {{rest}} h of rest between two days, no Sunday work; a 30 min break over 6 h and 45 min over 9 h."
+  },
+  "flag": {
+    "over": "over 10 h",
+    "rest": "only {{rest}} h rest before the start",
+    "sunday": "Sunday work"
+  },
+  "flagShort": {
+    "over": "over 10 h",
+    "rest": "rest < 11 h",
+    "sunday": "Sunday"
+  },
+  "kind": {
+    "draft": "AI draft",
+    "ai": "AI note",
+    "rule": "Rule"
+  },
+  "rules": {
+    "title": "Rules to check",
+    "lead": "A rule is a check, not AI. The office decides: accept the hours with a note or send them back to the foreman for correction.",
+    "noAi": "Rule check",
+    "accept": "Accept with a note",
+    "reject": "Correct the hours",
+    "accepted": "Accepted with a note",
+    "rejected": "Back for correction"
+  },
+  "regie": {
+    "title": "Extra work (outside the contract)",
+    "lead": "Extra work can only be billed with the German site supervisor's signature. After {{days}} days without a signature the row turns red. When the signed sheet comes back, the office records it.",
+    "what": "Extra work",
+    "site": "Site",
+    "amount": "Amount",
+    "signature": "Supervisor's signature",
+    "action": "Action",
+    "signed": "signed",
+    "signedNow": "signed · recorded by the office",
+    "held": "under review by project management",
+    "waiting_one": "waiting for {{count}} day",
+    "waiting_other": "waiting for {{count}} days",
+    "sent": "The office sent the draft to the site supervisor",
+    "record": "Signature received"
+  },
+  "ai": {
+    "title": "AI suggestions",
+    "lead": "Every suggestion has a reason and a confidence. The office confirms, edits or rejects; the decision goes into the log.",
+    "why": "Why: {{reason}}",
+    "edit": "Edit draft",
+    "editLabel": "Draft (German)",
+    "saveEdit": "Save and confirm",
+    "edited": "Changed by the office",
+    "low": "Confidence below 80%: check with project management before confirming.",
+    "empty": "No AI suggestions.",
+    "rejectWhy": {
+      "0": "The details are wrong",
+      "1": "Already handled another way",
+      "2": "The office does it differently"
+    }
+  },
+  "impact": {
+    "draft": {
+      "open": "Confirm: the office sends the draft to the site supervisor for signature. The AI sends and signs nothing.",
+      "confirmed": "The office sent the draft to the site supervisor; {{eur}} is still waiting for the signature.",
+      "rejected": "Draft discarded; the office writes the report itself. {{eur}} is still waiting for the signature."
+    },
+    "ai": {
+      "open": "Confirm: {{hours}} h ({{eur}}) leave “waiting for a signature” until project management checks the written notice.",
+      "confirmed": "Under review by project management: {{eur}} not in “waiting for a signature”.",
+      "rejected": "The hours stay in “waiting for a signature” ({{eur}})."
+    }
+  },
+  "log": {
+    "title": "Decision log",
+    "lead": "Every confirmation, edit, rejection and recorded signature, with the time and who decided. Newest first.",
+    "empty": "No decisions yet.",
+    "office": "Office",
+    "ai": { "confirmed": "Confirmed", "rejected": "Rejected" },
+    "rule": { "confirmed": "Accepted with a note", "rejected": "Back for correction" },
+    "edited": "Changed and confirmed",
+    "signature": "Site supervisor's signature recorded",
+    "undone": "Undone"
+  }
+}

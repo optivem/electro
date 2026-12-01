@@ -1,0 +1,85 @@
+{
+  "lead": "The German site supervisor sends a defect list (Mängelliste). The AI translates it and splits it by foreman. The electrician closes a defect with a photo from the phone, and the AI writes the confirmation in German. The office decides what goes to the site supervisor.",
+  "guard": "The AI translates and drafts the text; the office decides what goes to the site supervisor. The AI sends and signs nothing: the office sends from its own mail and marks it as sent here.",
+  "plan": {
+    "list": "German defect list, translated into Serbian",
+    "split": "Split by foreman and site",
+    "photo": "Closing with a photo of the finished work",
+    "closure": "AI draft of the German message to the site supervisor; the office sends it"
+  },
+  "steps": {
+    "list": "List and translation",
+    "close": "Close with a photo",
+    "send": "Confirmation to the site supervisor"
+  },
+  "office": "Office",
+  "kpi": {
+    "open": "open defects",
+    "closed": "closed with a photo",
+    "waiting": "confirmations waiting to be sent",
+    "saved": "saved this week"
+  },
+  "filter": {
+    "label": "Split by foreman",
+    "all": "All"
+  },
+  "status": {
+    "open": "open",
+    "closed": "done",
+    "photo": "Photo: {{caption}}"
+  },
+  "list": {
+    "title": "Defect list: original and translation",
+    "lead": "The site supervisor's German text stays unchanged. Every AI translation into Serbian shows its confidence and reason; below 80% a person checks it.",
+    "no": "No.",
+    "who": "Who",
+    "de": "Original (German)",
+    "sr": "AI translation (Serbian)",
+    "status": "Status",
+    "check": "Check the original"
+  },
+  "close": {
+    "title": "Close a defect with a photo",
+    "lead": "The foreman takes a photo of the finished work with the phone. No defect can be closed without a photo. In the demo the photo is picked, not uploaded.",
+    "pick": "Pick a photo (demo)",
+    "removePhoto": "Remove photo",
+    "close": "Close defect",
+    "reopen": "Reopen",
+    "noPhoto": "no photo",
+    "needPhoto": "Photo first, then close."
+  },
+  "ai": {
+    "title": "AI draft of the confirmation to the site supervisor",
+    "lead": "For every list with at least one finished defect, the AI writes a German message to the site supervisor. The office edits it, approves it and marks it as sent.",
+    "kind": "Confirmation to the site supervisor (German)",
+    "titleOf": "Defect list {{list}}",
+    "why": "Why: {{reason}}",
+    "edit": "Edit",
+    "editLabel": "Message text (German)",
+    "saveEdit": "Save and approve",
+    "edited": "The office changed the text",
+    "pending": "Waiting for the office. Nothing has gone to the site supervisor.",
+    "approved": "Approved. The office sends it from its own mail and marks it here.",
+    "markSent": "Mark as sent",
+    "sent": "Sent to the site supervisor",
+    "rejected": "Rejected. Nothing has gone to the site supervisor.",
+    "low": "Low confidence: read the whole text before approving.",
+    "empty": "No draft is waiting for the office.",
+    "rejectWhy": {
+      "0": "Wrong translation or wrong term",
+      "1": "Item not done yet",
+      "2": "Goes out later with the report"
+    }
+  },
+  "log": {
+    "title": "Decision log",
+    "lead": "Every photo, every closure and every decision on the message, with the time and who decided. Newest first.",
+    "empty": "No decisions yet.",
+    "photo": "Photo attached",
+    "close": "Defect closed",
+    "sent": "Marked as sent to the site supervisor",
+    "edited": "Changed and approved",
+    "draft": { "confirmed": "Draft approved", "rejected": "Draft rejected" },
+    "undone": "Undone"
+  }
+}

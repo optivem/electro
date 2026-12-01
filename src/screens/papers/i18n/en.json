@@ -1,0 +1,91 @@
+{
+  "lead": "Who may work in Germany and until when. The AI reads scanned documents and fills in the dates with a confidence; rules warn 30 days before expiry. The office decides who travels.",
+  "guard": "The AI reads dates and warns; a person decides who travels. The list is an example, not legal advice.",
+  "banner": "The exact list of papers for workers from Serbia in Germany must be checked with the company; the columns are an example. Not legal advice.",
+  "plan": {
+    "matrix": "Table of workers × papers: passport, visa, insurance certificate, registration, safety training, medical certificate",
+    "expiry": "Warning 30 days before expiry, red when missing or expired",
+    "scan": "The AI reads dates from scans, with a confidence",
+    "actions": "Actions: start a renewal, plan a replacement, pull from the site"
+  },
+  "steps": {
+    "matrix": "Papers table",
+    "scan": "Dates from scans",
+    "warnings": "Warnings and log"
+  },
+  "kpi": {
+    "workers": "Workers in Germany",
+    "soon": "Expires within {{days}} days or in progress",
+    "expired": "Missing or expired",
+    "open": "Waiting for a decision",
+    "openSplit": "{{w}} warnings · {{s}} dates"
+  },
+  "status": {
+    "ok": "OK",
+    "soon": "Expires soon",
+    "expired": "Missing or expired"
+  },
+  "value": {
+    "done": "yes",
+    "pending": "in progress",
+    "missing": "missing",
+    "expired": "expired {{date}}"
+  },
+  "matrix": {
+    "title": "Workers and papers",
+    "lead": "As of {{date}}. Yellow: expires within {{days}} days or is in progress. Red: missing or expired.",
+    "legend": "Legend",
+    "worker": "Worker",
+    "aiRead": "AI from scan · {{conf}}%",
+    "corrected": "corrected by the office",
+    "note": "If the document shows only the month or the year, the deadline counts from the first day, so the warning comes in time."
+  },
+  "scan": {
+    "title": "Dates the AI read from scans",
+    "lead": "Every date has a confidence. Below 90% the office looks at the scan before confirming; a corrected date applies in the table at once.",
+    "read": "read: {{date}}",
+    "whyHigh": "The date is clearly readable in the scan (confidence {{conf}}%).",
+    "whyLow": "The scan is blurry or part of the date is under a stamp (confidence {{conf}}%). Check the scan.",
+    "accept": "Accept date",
+    "correct": "Correct",
+    "accepted": "Date confirmed",
+    "corrected": "Corrected: {{date}}",
+    "newDate": "Correct date from the document",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "warn": {
+    "title": "Warnings",
+    "lead": "The rule warns, the AI suggests an action, the office chooses. The AI never decides who travels.",
+    "rule": "Rule",
+    "why": "Why: {{reason}}",
+    "suggested": "Suggested",
+    "dateConf": "Date from scan",
+    "noScan": "Rule from the table, no scan"
+  },
+  "action": {
+    "renew": "Start renewal",
+    "replace": "Plan a replacement",
+    "obtain": "Get it urgently",
+    "pull": "Pull from the site",
+    "schedule": "Plan a refresher",
+    "later": "Later"
+  },
+  "done": {
+    "renew": "Renewal started",
+    "replace": "Replacement being planned",
+    "obtain": "Certificate being obtained",
+    "pull": "Pulled from the site",
+    "schedule": "Refresher planned",
+    "later": "Postponed"
+  },
+  "log": {
+    "title": "Decision log",
+    "lead": "Every confirmation, date correction and chosen action, with the time and who decided. Newest first.",
+    "empty": "No decisions yet.",
+    "office": "Office",
+    "scanOk": "Date confirmed",
+    "scanFix": "Date corrected",
+    "undone": "Undone"
+  }
+}

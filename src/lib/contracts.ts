@@ -10,8 +10,8 @@ import type { AutomationMapData } from "@/screens/automation-map/data";
 import type { RolesData } from "@/screens/roles/data";
 import type { Decision, DecisionsState, LogEntry } from "@/module-template/useDecisions";
 
-/** A text the screen shows in the viewer's language: Serbian (Cyrillic) and German. German documents and Serbian voice notes stay single strings. */
-export interface Text { sr: string; de: string }
+/** A text the screen shows in the viewer's language: English, German and Serbian (Cyrillic). German documents and Serbian voice notes stay single strings. */
+export interface Text { en: string; de: string; sr: string }
 
 /** POST /api/<slug>/decisions: one decision (or undo) and, in `meta`, the changed decisions, the new audit entries and other changed keys. */
 export interface DecisionRequest {

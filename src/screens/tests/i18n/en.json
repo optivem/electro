@@ -1,0 +1,113 @@
+{
+  "lead": "The electrician enters the readings per circuit or takes a photo of the meter. Rules check the limits, the AI finds entry mistakes, and the correct readings become the draft of the German test report (Prüfprotokoll). A qualified electrician signs the report, not the AI.",
+  "guard": "The AI flags suspicious values and says why and how sure it is; the electrician decides what to measure again. A qualified electrician signs the report, never the AI.",
+  "banner": "Limits simplified for the demo (insulation ≥ {{ins}} MΩ, loop impedance ≤ {{zs}}, RCD ≤ {{rcd}} ms). Do not use for real tests; this is not engineering advice.",
+  "meta": "{{site}} · {{where}} · measured by {{who}} · {{meter}}",
+  "plan": {
+    "readings": "Readings per circuit: insulation (MΩ), loop impedance (Ω), RCD trip time (ms)",
+    "limits": "Check against simplified limits, with a note that this is not engineering advice",
+    "suspicion": "AI suspicion for impossible or copied values (0 ms, the same value everywhere)",
+    "report": "Draft of the German test report; a qualified electrician signs it, never the AI"
+  },
+  "steps": {
+    "readings": "Readings",
+    "review": "To review",
+    "report": "Test report"
+  },
+  "kpi": {
+    "circuits": "Circuits measured",
+    "ok": "Circuits OK",
+    "open": "Open findings",
+    "resolved": "Resolved findings"
+  },
+  "table": {
+    "title": "Readings per circuit",
+    "lead": "Red: the value does not meet the limit. Yellow: the AI suspects an entry mistake.",
+    "circuit": "Circuit",
+    "what": "Description",
+    "protection": "Protection",
+    "check": "Check"
+  },
+  "check": {
+    "ok": "OK",
+    "fail": "failed",
+    "ai": "AI suspicion",
+    "resolved": "resolved"
+  },
+  "field": {
+    "insulationMOhm": "Insulation resistance",
+    "loopOhm": "Loop impedance Zs",
+    "rcdMs": "RCD trip time"
+  },
+  "short": {
+    "insulationMOhm": "Insulation",
+    "loopOhm": "Zs",
+    "rcdMs": "RCD"
+  },
+  "circuit": "Circuit {{n}} · {{what}}",
+  "expected": {
+    "insulationMOhm": "≥ {{v}} MΩ",
+    "loopOhm": "≤ {{v}} Ω ({{formula}} for {{prot}})",
+    "rcdMs": "above 0 and ≤ {{v}} ms"
+  },
+  "why": {
+    "insulationMOhm": "Insulation resistance that is too low means leakage current; the circuit must not be put into operation like this.",
+    "loopOhm": "Loop impedance too high: the protective device may not trip fast enough in a fault.",
+    "rcdMs": "The RCD trips more slowly than allowed."
+  },
+  "fix": {
+    "insulationMOhm": "Look for moisture or a damaged cable, then measure again.",
+    "loopOhm": "Check the terminals and the cable cross-section, then measure again.",
+    "rcdMs": "Check the RCD and measure again."
+  },
+  "ai": {
+    "kind": "AI suspicion · {{field}}",
+    "seen": "Entered: {{v}}",
+    "copied": "The same value ({{v}}) in every circuit; probably copied, not measured.",
+    "why": "Why: {{reason}}"
+  },
+  "resolve": {
+    "remeasure": "Measure again",
+    "correct": "Correct the entry",
+    "accept": "Accept with a reason",
+    "newValue": "New value: {{field}} ({{unit}})",
+    "note": "Reason (required)",
+    "save": "Save decision",
+    "cancel": "Cancel",
+    "undo": "Undo",
+    "change": "{{field}}: {{old}} → {{now}} {{unit}}",
+    "by": "decided by {{who}}",
+    "done": {
+      "remeasure": "Measured again",
+      "correct": "Entry corrected",
+      "accept": "Accepted with a reason"
+    },
+    "err": {
+      "empty": "Without a new value the finding stays open.",
+      "number": "The input is not a number; use digits and a decimal point or comma.",
+      "limit": "The new value still does not meet the limit.",
+      "fixValue": "Enter the value from the meter; if it still fails, accept it with a reason or repair the installation.",
+      "noteField": "Reason",
+      "noteExpected": "a short reason (at least 5 characters)",
+      "noteReason": "Every accepted deviation needs a reason in the report.",
+      "noteFix": "Write why the value is acceptable."
+    }
+  },
+  "review": {
+    "title": "To review",
+    "lead": "A person resolves every finding: measure again, correct the entry or accept it with a reason. Every decision goes into the decision log.",
+    "none": "No findings."
+  },
+  "report": {
+    "title": "Draft of the test report (German)",
+    "lead": "The test report (Prüfprotokoll) is always in German, in every language of the app. The AI does not sign or send it.",
+    "pending": "Not released: {{n}} open findings. The report is released only when a person has resolved every finding.",
+    "ready": "Ready to be signed by a qualified electrician. A person signs it, never the AI."
+  },
+  "log": {
+    "title": "Decision log",
+    "lead": "Every decision on a finding, with the time and who decided. Newest first.",
+    "empty": "No decisions yet.",
+    "undone": "Undone"
+  }
+}

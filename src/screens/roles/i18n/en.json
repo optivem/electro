@@ -1,0 +1,35 @@
+{
+  "lead": "Who may do what. The AI assistant drafts, flags and suggests, but it sends nothing to the customer, signs no reports and does not decide who travels.",
+  "guard": "The AI assistant suggests; sending, signing and approving is always done by a person.",
+  "matrix": {
+    "title": "Roles and rights",
+    "lead": "One role per row, the actions in the columns. The data is invented.",
+    "role": "Role"
+  },
+  "level": {
+    "yes": "yes",
+    "no": "no",
+    "limited": "limited"
+  },
+  "kind": {
+    "send": "send",
+    "sign": "sign",
+    "approve": "approve"
+  },
+  "ai": {
+    "never": "No right to: {{list}}.",
+    "checked": "Checked: no action gives the AI the right to send, sign or approve.",
+    "broken": "Rule broken: the AI has a right it must not have."
+  },
+  "lists": {
+    "title": "AI assistant",
+    "does": "What it does",
+    "never": "What it never does",
+    "neverItems": {
+      "send": "Sends nothing to the customer or the site supervisor.",
+      "sign": "Signs no reports.",
+      "approve": "Approves no hours and no billing.",
+      "travel": "Does not decide who travels."
+    }
+  }
+}

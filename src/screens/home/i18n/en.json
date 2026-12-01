@@ -1,0 +1,34 @@
+{
+  "lead": "The electricians work in Germany, the office is in Serbia. At the end of the day the foreman records a voice note in Serbian and sends photos; the AI turns them into the German paperwork, and the office and the foreman decide. All data is invented.",
+  "guard": "The AI never sends anything to the customer, never signs and never decides who travels.",
+  "kpi": {
+    "sites": "Sites in progress",
+    "workers": "Workers in Germany",
+    "reportsOpen": "Site diaries not sent yet",
+    "saved": "Saved in November (estimate)"
+  },
+  "sites": {
+    "title": "On the sites today",
+    "lead": "Sites, foremen, crews and today's site diary.",
+    "site": "Site",
+    "work": "Work",
+    "foreman": "Foreman",
+    "crew": "Crew",
+    "report": "Site diary"
+  },
+  "status": {
+    "sent": "sent to the site supervisor",
+    "draft": "AI draft waiting for the foreman",
+    "missing": "not sent yet"
+  },
+  "open": "Open",
+  "cards": {
+    "report": "Serbian voice note and photos → German site diary (Bautagebuch), material, obstructions and tasks.",
+    "tests": "Readings per circuit → limit check → draft of the German test report (Prüfprotokoll).",
+    "defects": "Defects with a photo, who fixes them and by when; the German defect list (Mängelliste).",
+    "hours": "Hours per worker under German rules, extra work (Regiearbeiten) signed by the customer, and money still open.",
+    "papers": "Workers' visas, insurance and training: what expires and what is missing before travel.",
+    "automation-map": "Where automation starts: processes by hours, impact and effort.",
+    "roles": "Who may do what: electrician, foreman, office, project manager and AI assistant."
+  }
+}

@@ -100,7 +100,7 @@
   },
   "report": {
     "title": "Entwurf des Prüfprotokolls (Deutsch)",
-    "lead": "Das Prüfprotokoll ist immer auf Deutsch, in beiden Sprachen der App. Die KI unterschreibt und versendet es nicht.",
+    "lead": "Das Prüfprotokoll ist immer auf Deutsch, in jeder Sprache der App. Die KI unterschreibt und versendet es nicht.",
     "pending": "Nicht freigegeben: {{n}} offene Befunde. Das Protokoll wird erst frei, wenn ein Mensch jeden Befund erledigt hat.",
     "ready": "Bereit zur Unterschrift durch eine Elektrofachkraft. Es unterschreibt ein Mensch, nie die KI."
   },

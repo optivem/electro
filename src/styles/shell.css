@@ -5,6 +5,9 @@
 
 .brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; color: inherit; text-decoration: none; }
 .brand:hover { color: inherit; }
+/* Narrow phones: the top bar holds three language buttons, so the brand drops the legal form instead of being cut off. */
+.brand-short { display: none; }
+@media (max-width: 419px) { .topbar .brand-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .topbar .brand-short { display: inline; } }
 .brand-mark { flex: none; width: 14px; height: 22px; background: var(--t-accent); clip-path: polygon(60% 0, 0 58%, 45% 58%, 30% 100%, 100% 38%, 55% 38%); }
 .brand-name { font-weight: 700; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 

@@ -45,32 +45,32 @@ export interface TestsData {
   queue: { id: string }[];
 }
 
-const r = (circuit: string, sr: string, de: string, protection: string, ratedA: number, ins: number | "over", loopOhm: number, rcdMs: number): Reading => ({
-  circuit, what: { sr, de }, protection, ratedA, insulationMOhm: ins === "over" ? 999 : ins, overRange: ins === "over", loopOhm, rcdMs,
+const r = (circuit: string, en: string, de: string, sr: string, protection: string, ratedA: number, ins: number | "over", loopOhm: number, rcdMs: number): Reading => ({
+  circuit, what: { en, de, sr }, protection, ratedA, insulationMOhm: ins === "over" ? 999 : ins, overRange: ins === "over", loopOhm, rcdMs,
 });
 
 export const DATA: TestsData = {
   plan: ["readings", "limits", "suspicion", "report"],
   site: "P4",
-  where: { sr: "Стан 12, разводна табла UV-12", de: "Wohnung 12, Unterverteiler UV-12" },
+  where: { en: "Flat 12, sub-distribution board UV-12", de: "Wohnung 12, Unterverteiler UV-12", sr: "Стан 12, разводна табла UV-12" },
   measuredBy: "petar",
-  meter: { sr: "Мерни уређај бр. 3 (калибрисан 03/2026)", de: "Messgerät Nr. 3 (kalibriert 03/2026)" },
+  meter: { en: "Meter no. 3 (calibrated 03/2026)", de: "Messgerät Nr. 3 (kalibriert 03/2026)", sr: "Мерни уређај бр. 3 (калибрисан 03/2026)" },
   readings: [
-    r("1", "Светло, соба", "Licht, Zimmer", "B10", 10, "over", 0.62, 18),
-    r("2", "Утичнице, соба", "Steckdosen, Zimmer", "B16", 16, "over", 0.71, 18),
-    r("3", "Утичнице, кухиња", "Steckdosen, Küche", "B16", 16, "over", 0.74, 21),
-    r("4", "Шпорет", "Herd", "B16 3P", 16, 450, 0.69, 19),
-    r("5", "Купатило", "Bad", "B16", 16, 0.8, 0.77, 24),
-    r("6", "Веш машина", "Waschmaschine", "B16", 16, "over", 3.4, 20),
-    r("7", "Бојлер", "Warmwasserspeicher", "B16", 16, "over", 0.88, 0),
-    r("8", "Спољна утичница", "Außensteckdose", "B16", 16, "over", 0.97, 22),
+    r("1", "Lights, room", "Licht, Zimmer", "Светло, соба", "B10", 10, "over", 0.62, 18),
+    r("2", "Sockets, room", "Steckdosen, Zimmer", "Утичнице, соба", "B16", 16, "over", 0.71, 18),
+    r("3", "Sockets, kitchen", "Steckdosen, Küche", "Утичнице, кухиња", "B16", 16, "over", 0.74, 21),
+    r("4", "Cooker", "Herd", "Шпорет", "B16 3P", 16, 450, 0.69, 19),
+    r("5", "Bathroom", "Bad", "Купатило", "B16", 16, 0.8, 0.77, 24),
+    r("6", "Washing machine", "Waschmaschine", "Веш машина", "B16", 16, "over", 3.4, 20),
+    r("7", "Water heater", "Warmwasserspeicher", "Бојлер", "B16", 16, "over", 0.88, 0),
+    r("8", "Outdoor socket", "Außensteckdose", "Спољна утичница", "B16", 16, "over", 0.97, 22),
   ],
   suspicions: [
     {
       circuit: "7",
       field: "rcdMs",
       conf: 91,
-      reason: { sr: "0 ms није могуће; вероватно није измерено или је погрешно уписано.", de: "0 ms ist nicht möglich; vermutlich nicht gemessen oder falsch eingetragen." },
+      reason: { en: "0 ms is not possible; probably not measured or entered wrongly.", de: "0 ms ist nicht möglich; vermutlich nicht gemessen oder falsch eingetragen.", sr: "0 ms није могуће; вероватно није измерено или је погрешно уписано." },
     },
   ],
   reportHeadDe: [

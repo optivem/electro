@@ -1,5 +1,5 @@
 // Fails the build when translations or the module lists are inconsistent:
-//  1. every namespace has sr.json and de.json with the same keys and no empty text;
+//  1. every namespace has en.json, de.json and sr.json with the same keys and no empty text;
 //     the Serbian is Cyrillic (Latin only for the acronyms and German document names in KEEP) and differs from the German;
 //  2. every literal t("key") in src/ exists in its namespace (Serbian);
 //  3. every module in the registry is a React screen in src/screens/ and vice versa.
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const src = path.join(root, "src");
 const errors = [];
-const LANGS = ["sr", "de"]; // keep in sync with src/i18n/index.ts; Serbian is the reference
+const LANGS = ["en", "de", "sr"]; // keep in sync with src/i18n/index.ts; Serbian is the reference
 const PLURAL = /_(zero|one|two|few|many|other)$/;
 
 const flatten = (v, prefix = "", out = {}) => {
@@ -39,17 +39,21 @@ for (const [ns, dir] of Object.entries(namespaces)) {
     flat[ns][lang] = flatten(JSON.parse(fs.readFileSync(file, "utf8")));
     for (const [k, v] of Object.entries(flat[ns][lang])) if (typeof v !== "string" || v.trim() === "") errors.push(`${ns}/${lang}.json: empty or non-text value for "${k}"`);
   }
-  const { sr, de } = flat[ns];
-  if (!sr || !de) continue;
-  const a = new Set(Object.keys(sr).map(base)), b = new Set(Object.keys(de).map(base));
-  for (const k of a) if (!b.has(k)) errors.push(`${ns}: "${k}" is in sr.json but missing in de.json`);
-  for (const k of b) if (!a.has(k)) errors.push(`${ns}: "${k}" is in de.json but missing in sr.json`);
+  const { sr } = flat[ns];
+  if (!sr) continue;
+  const a = new Set(Object.keys(sr).map(base));
+  for (const lang of LANGS.filter((l) => l !== "sr")) {
+    if (!flat[ns][lang]) continue;
+    const b = new Set(Object.keys(flat[ns][lang]).map(base));
+    for (const k of a) if (!b.has(k)) errors.push(`${ns}: "${k}" is in sr.json but missing in ${lang}.json`);
+    for (const k of b) if (!a.has(k)) errors.push(`${ns}: "${k}" is in ${lang}.json but missing in sr.json`);
+  }
 }
 
 // 1b. Serbian quality: Cyrillic text; Latin words only from KEEP (acronyms, units, German document names), all-caps acronyms or single letters (units such as V, A, M in MΩ).
 const KEEP = new Set(["API", "AI", "CSV", "PDF", "RCD", "FI", "Zs", "ms", "GitHub", "Bautagebuch", "Regiebericht", "Behinderungsanzeige", "Prüfprotokoll", "Mängelliste", "Abnahme"]);
 // Keys whose text is the same in both languages on purpose (the invented company name is written in Cyrillic everywhere).
-const SAME_OK = new Set(["company"]);
+const SAME_OK = new Set(["company", "companyShort"]);
 const latin = (s) => s.replace(/{{[^}]*}}/g, "").match(/[A-Za-zÄÖÜäöüß]+/g) ?? [];
 for (const [ns, { sr, de }] of Object.entries(flat)) {
   if (!sr) continue;
