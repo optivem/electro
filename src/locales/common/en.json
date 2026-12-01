@@ -5,7 +5,11 @@
   "companyShort": "Волтана",
   "tagline": "Electrical installation on construction sites in Germany",
   "footer": "Demo app. All data is invented. The AI suggests, a person decides.",
-  "areas": { "field": "Field", "office": "Office", "planning": "Planning" },
+  "areas": {
+    "field": "Field",
+    "office": "Office",
+    "planning": "Planning"
+  },
   "modules": {
     "home": "Home",
     "report": "Daily report",
@@ -71,7 +75,11 @@
     "tabDone": "Decided",
     "tabAll": "All",
     "confidence": "Confidence",
-    "band": { "high": "High confidence", "med": "Medium confidence", "low": "Low confidence" }
+    "band": {
+      "high": "High confidence",
+      "med": "Medium confidence",
+      "low": "Low confidence"
+    }
   },
   "insight": {
     "title": "What the numbers say",
@@ -133,5 +141,28 @@
     "print": "Print cheat sheet",
     "faqTitle": "Frequently asked questions",
     "open": "Open module"
+  },
+  "connects": {
+    "title": "Connects to",
+    "from": "Takes from",
+    "to": "Hands to",
+    "none": "—",
+    "note": "What it would connect to in a real setup; nothing is connected in this demo.",
+    "print": "Print / save as PDF",
+    "demo": {
+      "csv": "In the demo: CSV export",
+      "pdf": "In the demo: print or save as PDF",
+      "local": "In the demo: stays in this browser"
+    },
+    "systems": {
+      "mailbox": "Company mailbox",
+      "erp": "Accounting / ERP",
+      "payroll": "Payroll",
+      "docs": "Document storage",
+      "calendar": "Calendar",
+      "portal": "Customer portal or email",
+      "supplier": "Supplier orders by email",
+      "sheet": "Spreadsheet"
+    }
   }
 }

@@ -12,6 +12,8 @@ import type { AutomationMapDto, Text } from "@/lib/contracts";
 import { useFormat } from "@/lib/format";
 import type { AutomationMapData, Process } from "./data";
 import { QUADRANTS, priority, quadrantOf, ranked, totalHours, type Quadrant } from "./logic";
+import { ConnectsInline } from "@/module-template/ConnectsTo";
+import { connectsOf } from "@/registry/modules";
 import { EmptyState } from "@/module-template/EmptyState";
 import "./style.css";
 
@@ -54,10 +56,11 @@ function Scores({ data }: { data: Data }) {
           { label: t("score.effort"), className: "num" },
           { label: t("score.priority"), role: "date", className: "num" },
           { label: t("score.demo"), role: "status" },
+          { label: t("common:connects.title"), role: "note", className: "am-connects" },
         ]}
         rows={data.processes.map((p) => ({
           key: p.id,
-          cells: [tx(p.name), `${int(p.hoursPerMonth)} h`, int(p.impact), int(p.effort), int(priority(p.impact, p.effort)), <DemoCell p={p} />],
+          cells: [tx(p.name), `${int(p.hoursPerMonth)} h`, int(p.impact), int(p.effort), int(priority(p.impact, p.effort)), <DemoCell p={p} />, <ConnectsInline connects={connectsOf(p.demo.kind === "module" ? p.demo.slug : p.id)} />],
         }))}
       />
     </section>

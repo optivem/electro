@@ -29,7 +29,8 @@
     "ok": "OK",
     "off": "not on site",
     "tip": "Start {{start}}, {{hours}} h",
-    "rulesText": "The rules are simplified for the demo and are not legal advice: at most {{max}} h of work a day, at least {{rest}} h of rest between two days, no Sunday work; a 30 min break over 6 h and 45 min over 9 h."
+    "rulesText": "The rules are simplified for the demo and are not legal advice: at most {{max}} h of work a day, at least {{rest}} h of rest between two days, no Sunday work; a 30 min break over 6 h and 45 min over 9 h.",
+    "csv": "Export CSV"
   },
   "flag": {
     "over": "over 10 h",

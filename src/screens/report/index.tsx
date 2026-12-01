@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ApiScreen } from "@/components/ApiScreen";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { ModulePage, StepActions } from "@/module-template/ModulePage";
+import { PrintDocButton } from "@/module-template/ConnectsTo";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { ConfidenceChip, ConfidenceMeter, confidenceBand } from "@/module-template/confidence";
 import { DecisionButtons } from "@/module-template/DecisionButtons";
@@ -173,7 +174,8 @@ function Diary({ r, decisions }: { r: DailyReport; decisions: Decisions }) {
       <p className={`tag ${s === "accepted" ? "approved" : s === "rejected" ? "rejected" : "warn"}`} data-testid="diary-status">
         {t(s === "accepted" ? "diary.sent" : s === "rejected" ? "diary.corrected" : "diary.pending")}
       </p>
-      <pre className="rp-doc" lang="de">{r.diaryDe}</pre>
+      <p className="doc-print"><PrintDocButton targetId={`diary-${r.id}`} /></p>
+      <pre className="rp-doc" lang="de" id={`diary-${r.id}`}>{r.diaryDe}</pre>
     </div>
   );
 }

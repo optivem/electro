@@ -29,7 +29,8 @@
     "ok": "in Ordnung",
     "off": "nicht auf der Baustelle",
     "tip": "Beginn {{start}}, {{hours}} h",
-    "rulesText": "Die Regeln sind für die Demo vereinfacht und keine Rechtsberatung: höchstens {{max}} h Arbeit am Tag, mindestens {{rest}} h Ruhezeit zwischen zwei Tagen, keine Sonntagsarbeit; Pause 30 min über 6 h und 45 min über 9 h."
+    "rulesText": "Die Regeln sind für die Demo vereinfacht und keine Rechtsberatung: höchstens {{max}} h Arbeit am Tag, mindestens {{rest}} h Ruhezeit zwischen zwei Tagen, keine Sonntagsarbeit; Pause 30 min über 6 h und 45 min über 9 h.",
+    "csv": "CSV exportieren"
   },
   "flag": {
     "over": "über 10 h",

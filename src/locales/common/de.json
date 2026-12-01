@@ -5,7 +5,11 @@
   "companyShort": "Волтана",
   "tagline": "Elektroinstallation auf Baustellen in Deutschland",
   "footer": "Demo-Anwendung. Alle Daten sind erfunden. Die KI schlägt vor, ein Mensch entscheidet.",
-  "areas": { "field": "Baustelle", "office": "Büro", "planning": "Planung" },
+  "areas": {
+    "field": "Baustelle",
+    "office": "Büro",
+    "planning": "Planung"
+  },
   "modules": {
     "home": "Start",
     "report": "Bautagebuch",
@@ -71,7 +75,11 @@
     "tabDone": "Entschieden",
     "tabAll": "Alle",
     "confidence": "Konfidenz",
-    "band": { "high": "Hohe Konfidenz", "med": "Mittlere Konfidenz", "low": "Niedrige Konfidenz" }
+    "band": {
+      "high": "Hohe Konfidenz",
+      "med": "Mittlere Konfidenz",
+      "low": "Niedrige Konfidenz"
+    }
   },
   "insight": {
     "title": "Was die Zahlen sagen",
@@ -133,5 +141,28 @@
     "print": "Spickzettel drucken",
     "faqTitle": "Häufige Fragen",
     "open": "Modul öffnen"
+  },
+  "connects": {
+    "title": "Verbindet mit",
+    "from": "Nimmt aus",
+    "to": "Gibt an",
+    "none": "—",
+    "note": "Womit es in einer echten Umgebung verbunden wäre; in dieser Demo ist nichts angebunden.",
+    "print": "Drucken / als PDF speichern",
+    "demo": {
+      "csv": "In der Demo: CSV-Export",
+      "pdf": "In der Demo: drucken oder als PDF speichern",
+      "local": "In der Demo: bleibt in diesem Browser"
+    },
+    "systems": {
+      "mailbox": "Firmenpostfach",
+      "erp": "Buchhaltung / ERP",
+      "payroll": "Lohnabrechnung",
+      "docs": "Dokumentenablage",
+      "calendar": "Kalender",
+      "portal": "Kundenportal oder E-Mail",
+      "supplier": "Bestellung beim Großhandel per E-Mail",
+      "sheet": "Tabellenkalkulation"
+    }
   }
 }

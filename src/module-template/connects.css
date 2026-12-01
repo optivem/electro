@@ -1,0 +1,24 @@
+/* "Connects to" note under the page head, its inline form for tables, and print-one-document (PrintDocButton). */
+.connects { margin: 10px 0 0; width: fit-content; min-width: min(100%, 320px); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); background: var(--t-surface); font-size: 14px; max-width: 100%; }
+.connects > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: var(--t-tap); padding: 6px 12px; cursor: pointer; font-weight: 600; color: var(--t-ink-2); list-style: none; }
+.connects > summary::-webkit-details-marker { display: none; }
+.connects > summary::after { content: "▾"; margin-left: auto; color: var(--t-muted); }
+.connects[open] > summary::after { content: "▴"; }
+.connects-icon { width: 16px; height: 16px; flex: none; color: var(--t-primary); }
+.connects-demo { font-weight: 400; color: var(--t-muted); font-size: 13px; }
+.connects dl { margin: 0; padding: 0 12px; display: grid; gap: 4px; }
+.connects dl > div { display: grid; grid-template-columns: minmax(88px, max-content) minmax(0, 1fr); gap: 8px; }
+.connects dt { color: var(--t-muted); }
+.connects dd { margin: 0; color: var(--t-ink); overflow-wrap: anywhere; }
+.connects-note { margin: 8px 12px 10px; font-size: 13px; color: var(--t-muted); }
+@media (max-width: 400px) { .connects dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.connects-inline { overflow-wrap: anywhere; }
+.btn-icon { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; }
+
+@media print {
+  .connects, .noprint { display: none !important; }
+  body.print-doc * { visibility: hidden !important; }
+  body.print-doc .print-target, body.print-doc .print-target * { visibility: visible !important; }
+  body.print-doc .print-target { position: absolute; left: 0; top: 0; width: 100%; margin: 0; border: 0; box-shadow: none; background: #fff; color: #000; white-space: pre-wrap; overflow: visible; }
+}
+.doc-print { margin: 8px 0; }

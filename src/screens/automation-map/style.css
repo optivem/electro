@@ -2,6 +2,7 @@
 .am-demo { text-decoration: none; min-height: 32px; }
 @media (max-width: 480px) {
   .am-table td.st-date::before { content: attr(data-label) " "; }
+  .am-table td.st-note::before { content: attr(data-label) ": "; color: var(--t-muted); }
 }
 
 /* Impact × effort chart */
@@ -42,3 +43,5 @@
 .am-rank-main { flex: 1; min-width: 0; }
 .am-rank-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; overflow-wrap: anywhere; }
 .am-open { display: inline-flex; align-items: center; min-height: var(--t-tap); font-weight: 600; font-size: 14px; }
+.am-connects { font-size: 13px; color: var(--t-ink-2); min-width: 140px; }
+.am-table td.st-status .tag { white-space: nowrap; }

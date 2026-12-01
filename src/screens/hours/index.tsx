@@ -3,10 +3,11 @@ import { useTranslation } from "react-i18next";
 import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
-import { ModulePage, StepActions } from "@/module-template/ModulePage";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { StackTable } from "@/module-template/StackTable";
+import { CsvExportButton } from "@/module-template/CsvExportButton";
+import { CardTop, ModulePage, StepActions } from "@/module-template/ModulePage";
 import { SuggestionQueue, type Suggestion } from "@/module-template/SuggestionQueue";
 import { ConfidenceChip } from "@/module-template/confidence";
 import { DecisionButtons } from "@/module-template/DecisionButtons";
@@ -230,9 +231,17 @@ function Week({ data, home, workers }: { data: HoursData; home: Home; workers: H
       ],
     };
   });
+  // Payroll / accounting hand-off: one row per worker, hours per day and the week total.
+  const csv = () => [
+    [t("week.worker"), ...days.map((iso) => `${weekday(iso)} ${dayMonth(iso)}`), t("week.total")],
+    ...workers.map((w) => [`${personName(home, w.worker, tx)} · ${siteLabel(home, w.site, tx)}`, ...w.hours.map(num), num(weekTotal(w))]),
+  ];
   return (
     <div className="card">
-      <h3>{t("week.title", { n: data.week.number, from: dayMonth(days[0]), to: dayMonth(days[days.length - 1]) })}</h3>
+      <CardTop
+        title={t("week.title", { n: data.week.number, from: dayMonth(days[0]), to: dayMonth(days[days.length - 1]) })}
+        action={<CsvExportButton label={t("week.csv")} filename={`hours-week-${data.week.number}.csv`} rows={csv} />}
+      />
       <p className="muted small">{t("week.lead")}</p>
       <StackTable
         className="hr-week"

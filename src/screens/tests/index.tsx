@@ -4,6 +4,7 @@ import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { ModulePage, StepActions } from "@/module-template/ModulePage";
+import { PrintDocButton } from "@/module-template/ConnectsTo";
 import { StickyAction } from "@/module-template/StickyAction";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { KpiTiles } from "@/module-template/KpiTiles";
@@ -300,7 +301,8 @@ function Protocol({ data, all, res }: { data: TestsData; all: Finding[]; res: Re
       <p className={`tag ${ok ? "approved" : "warn"}`} data-testid="report-status" data-released={ok}>
         {ok ? t("report.ready") : t("report.pending", { n: open })}
       </p>
-      <pre className="ts-doc" lang="de" data-testid="report-doc">{reportDe(data.reportHeadDe, data.readings, all, res)}</pre>
+      <p className="doc-print"><PrintDocButton targetId="tests-protocol" /></p>
+      <pre className="ts-doc" lang="de" data-testid="report-doc" id="tests-protocol">{reportDe(data.reportHeadDe, data.readings, all, res)}</pre>
     </div>
   );
 }
