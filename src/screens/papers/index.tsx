@@ -9,6 +9,9 @@ import { KpiTiles } from "@/module-template/KpiTiles";
 import { ConfidenceChip, ConfidenceMeter, confidenceBand } from "@/module-template/confidence";
 import { DecisionButtons } from "@/module-template/DecisionButtons";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { EmptyState } from "@/module-template/EmptyState";
+import { StackTable, initialsOf } from "@/module-template/StackTable";
+import { CalendarCheck } from "lucide-react";
 import { useDecisions, type Decision, type Decisions, type DecisionsState, type LogEntry, type Persist } from "@/module-template/useDecisions";
 import { api } from "@/lib/api";
 import { useRole } from "@/lib/useRole";
@@ -156,26 +159,38 @@ function ApplyBy({ data, workers, home, rows }: { data: PapersData; workers: Wor
       <h3>{t("apply.title")}</h3>
       <p className="muted small">{t("apply.lead", { lead: data.leadWeeks, buffer: data.bufferWeeks })}</p>
       <p className="pp-demo small" role="note">{t("apply.demo", { lead: data.leadWeeks })}</p>
-      {rows.length === 0 ? <p className="muted small">{t("apply.none")}</p> : (
-        <ul className="pp-apply">
-          {rows.map((r) => (
-            <li key={r.worker} className={`pp-apply-row ${r.late ? "pp-apply-late" : ""}`} data-testid={`apply-${r.worker}`} data-late={r.late}>
-              <div className="pp-apply-head">
-                <div><strong>{personName(home, r.worker, tx, workers)}</strong><small className="muted">{siteLabel(home, r.site, tx)}</small></div>
-                <span className={`tag ${r.late ? "bad" : "warn"}`}><i aria-hidden="true">{r.late ? GLYPH.expired : GLYPH.soon} </i>{t("apply.by", { date: isoToDots(r.applyBy) })}</span>
-              </div>
-              <dl>
-                <div className="pp-row"><dt>{t("apply.papers")}</dt><dd>{r.papers.map(label).join(", ")}</dd></div>
-                <div className="pp-row"><dt>{t("apply.travel")}</dt><dd>{isoToDots(r.travel)}</dd></div>
-              </dl>
-              <p className={r.late ? "pp-apply-why" : "muted small pp-apply-left"}>
-                {r.late
-                  ? t("apply.late", { travel: isoToDots(r.travel), date: isoToDots(r.applyBy), days: -r.daysLeft, lead: data.leadWeeks, buffer: data.bufferWeeks })
-                  : t("apply.left", { days: r.daysLeft })}
-              </p>
-            </li>
-          ))}
-        </ul>
+      {rows.length === 0 ? <EmptyState compact icon={CalendarCheck} title={t("apply.none")} /> : (
+        <StackTable
+          className="pp-apply"
+          columns={[
+            { label: t("matrix.worker"), role: "party" },
+            { label: t("apply.byCol"), role: "status" },
+            { label: t("apply.travel"), role: "date" },
+            { label: t("apply.papers"), role: "note" },
+          ]}
+          rows={rows.map((r) => {
+            const name = personName(home, r.worker, tx, workers);
+            return {
+              key: r.worker,
+              lead: { initials: initialsOf(name) },
+              className: r.late ? "pp-apply-late" : undefined,
+              attrs: { "data-testid": `apply-${r.worker}`, "data-late": String(r.late) },
+              cells: [
+                <><span className="pp-name">{name}</span><small className="muted pp-sub">{siteLabel(home, r.site, tx)}</small></>,
+                <span className={`tag ${r.late ? "bad" : "warn"}`}><i aria-hidden="true">{r.late ? GLYPH.expired : GLYPH.soon} </i>{t("apply.by", { date: isoToDots(r.applyBy) })}</span>,
+                t("apply.travels", { date: isoToDots(r.travel) }),
+                <div className="pp-apply-note">
+                  <span className="pp-apply-papers"><span className="pp-apply-label">{t("apply.papers")}: </span>{r.papers.map(label).join(", ")}</span>
+                  <span className={r.late ? "pp-apply-why" : "muted small pp-apply-left"}>
+                    {r.late
+                      ? t("apply.late", { travel: isoToDots(r.travel), date: isoToDots(r.applyBy), days: -r.daysLeft, lead: data.leadWeeks, buffer: data.bufferWeeks })
+                      : t("apply.left", { days: r.daysLeft })}
+                  </span>
+                </div>,
+              ],
+            };
+          })}
+        />
       )}
     </div>
   );

@@ -32,6 +32,8 @@
     "helper": "Helfer"
   },
   "member": {
+    "name": "Arbeiter",
+    "flag": "Hinweis",
     "posting": "Einsatz",
     "travel": "Reise",
     "travelDays": "hin {{out}} · zurück {{back}}",

@@ -92,6 +92,7 @@
     "undone": "Undone"
   },
   "apply": {
+    "byCol": "Apply by",
     "title": "Apply by: visa and registration before travel",
     "lead": "A rule, not AI: for a worker with a planned trip and a missing visa or registration, apply by = travel date − {{lead}} weeks processing − {{buffer}} week buffer. Red once that date has passed.",
     "demo": "The {{lead}}-week processing time is an invented demo value; check the real lead time with the authorities. Not legal advice.",

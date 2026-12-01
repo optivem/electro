@@ -32,7 +32,8 @@
     "theme": "Theme",
     "light": "Light",
     "dark": "Dark",
-    "apiError": "The data could not be loaded. Please reload the page."
+    "apiError": "The data could not be loaded. Please reload the page.",
+    "loading": "Loading…"
   },
   "placeholder": {
     "title": "This page is a work in progress.",
@@ -40,6 +41,7 @@
     "planTitle": "What the page will show"
   },
   "template": {
+    "open": "Open",
     "steps": "Steps",
     "stepOf": "Step {{n}} of {{count}}",
     "helpLink": "How it works",

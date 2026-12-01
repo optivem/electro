@@ -69,6 +69,9 @@
     "archive": "Archive · {{folder}} · {{site}}"
   },
   "done": {
+    "item": "Item",
+    "where": "Where to",
+    "routing": "Routing",
     "title": "Where the items went",
     "lead": "Items for a module open there; the rest goes to the archive folder of its type and site.",
     "waiting": "Waiting"

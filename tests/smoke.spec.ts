@@ -73,6 +73,9 @@ test('phone drawer opens, navigates and closes', async ({ page }) => {
   await expect(drawer.getByText('Терен')).toBeVisible();
   await expect(drawer.getByText('Канцеларија')).toBeVisible();
   await expect(drawer.getByText('Планирање')).toBeVisible();
+  // #33: every drawer link has a decorative line icon next to its text.
+  await expect(drawer.locator('.nav-link')).toHaveCount(15);
+  await expect(drawer.locator('.nav-link svg[aria-hidden="true"]')).toHaveCount(15);
   await expectNoHorizontalScroll(page);
   await drawer.getByRole('link', { name: 'Недостаци' }).click();
   await expect(page).toHaveURL(/\/defects$/);
@@ -168,4 +171,35 @@ test('/report: nothing is sent before the foreman confirms', async ({ page }) =>
   await expect(page.getByTestId('phone').locator('.tag')).toHaveText('Bestätigt, an die Bauleitung gesendet');
   await page.getByRole('button', { name: /Bautagebuch/ }).first().click();
   await expect(page.getByTestId('diary-status')).toContainText('an die deutsche Bauleitung');
+});
+
+test('icons in the sidebar and on the home tiles; skeleton while loading; motion off under reduced motion', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  // #39: hold the API answer back so the skeleton shows (the demo API runs in a service worker, so hold fetch in the page).
+  await page.addInitScript(() => {
+    const w = window as unknown as { __release: () => void; fetch: typeof fetch };
+    const gate = new Promise<void>((r) => { w.__release = r; });
+    const orig = w.fetch.bind(window);
+    w.fetch = async (input, init) => {
+      const url = typeof input === 'string' ? input : input instanceof Request ? input.url : String(input);
+      if (url.includes('/api/home')) await gate;
+      return orig(input, init);
+    };
+  });
+  await page.goto('/?lang=en&theme=light');
+  await expect(page.getByTestId('skeleton')).toBeVisible();
+  await expect(page.getByTestId('skeleton')).toHaveAttribute('aria-busy', 'true');
+  await page.evaluate(() => (window as unknown as { __release: () => void }).__release());
+  await expect(page.locator('h1')).toHaveText('Home');
+  await expect(page.getByTestId('skeleton')).toHaveCount(0);
+  // #33: sidebar links and home tiles carry the module icon, hidden from screen readers.
+  await expect(page.locator('.sidebar .nav-link svg[aria-hidden="true"]')).toHaveCount(15);
+  await expect(page.locator('[data-module] .hm-ico svg')).toHaveCount(14);
+  await expect(page.locator('.tile-group h2 svg[aria-hidden="true"]')).toHaveCount(3);
+  // #39: under prefers-reduced-motion the transitions are off.
+  const dur = await page.locator('.btn, .tile').first().evaluate((el) => getComputedStyle(el).transitionDuration);
+  expect(parseFloat(dur)).toBeLessThan(0.001);
+  expect(errors).toEqual([]);
 });

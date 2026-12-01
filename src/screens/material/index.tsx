@@ -221,7 +221,7 @@ function Sites({ data, home, d }: { data: MaterialData; home: Home; d: Derived }
         {groups.map((g) => (
           <section key={g.site} className="mt-site" data-testid={`site-${g.site}`} aria-labelledby={`st-${g.site}`}>
             <h4 id={`st-${g.site}`}>{names.site(g.site)} <small className="muted">· {names.foreman(g.site)}</small></h4>
-            {g.lines.length === 0 ? <p className="muted small">{t("sites.none")}</p> : (
+            {g.lines.length === 0 ? <EmptyState compact title={t("sites.none")} /> : (
               <ul>
                 {g.lines.map((l) => (
                   <li key={l.id}>

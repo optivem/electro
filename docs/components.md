@@ -8,17 +8,17 @@ How the app is put together and which shared parts a screen uses. The constraint
 |---|---|
 | `main.tsx` | Starts the mock API, then renders the router: the shell around one route per screen. |
 | `router-data.ts` | Discovers the screens: every `screens/<slug>/index.tsx` is a route at `/<slug>/*` (`home` is `/`). |
-| `registry/modules.ts` | `MODULES` (slug, area, help) and `AREAS`: the order of the sidebar, the drawer and the home tiles. |
+| `registry/modules.ts` | `MODULES` (slug, area, help, icon) and `AREAS`, `AREA_ICONS`, `HOME_ICON`: the order and the line icons (lucide-react) of the sidebar, the drawer, the home tiles and area headers. Icons are decorative (`aria-hidden`) next to the text; colour comes from `--t-*` tokens. |
 | `screens/<slug>/` | One folder per module (see "Adding a module"). |
 | `module-template/` | Shared building blocks of a module screen (table below). |
 | `components/ui/` | shadcn-style primitives: `button.tsx` (cva variants), `dialog.tsx` (Radix). |
-| `components/` | `ApiScreen` (load, error, remount after reset), `PlannedScreen` (a screen not built yet). |
-| `shell/` | `Shell` (top bar + Radix drawer on phones, sidebar from 900px; wraps everything in `RoleProvider`), `Nav`, `Toggles` (EN / DE / SR, light / dark), `RolePicker` (compact initials badge in the top bar, full select in the sidebar). |
+| `components/` | `ApiScreen` (load with a skeleton after 150ms, error, remount after reset), `PlannedScreen` (a screen not built yet). |
+| `shell/` | `Shell` (top bar + Radix drawer on phones, sliding in, sidebar from 900px; wraps everything in `RoleProvider`), `Nav`, `Toggles` (EN / DE / SR, light / dark), `RolePicker` (compact initials badge in the top bar, full select in the sidebar). |
 | `locales/common/{en,de,sr}.json` | Shared strings: company, areas, module titles, shell, template, validation, help. |
 | `i18n/index.ts` | i18next setup; discovers `locales/*/` and `screens/*/i18n/` namespaces. |
 | `lib/` | `api.ts` + `useApi.ts` (demo API), `contracts.ts` (wire types), `wire.ts` (decision sync), `prefs.ts` (language and theme; `?lang=` or its alias `?language=`, English by default), `roles.ts` (`ROLES`: id, invented person, label, one line; `?role=`, foreman by default), `useRole.tsx` (`RoleProvider`, `useRole`, `useRoleId`), `format.ts` (€, counts, units), `csv.ts`, `utils.ts` (`cn`), `usePageTitle.ts`. |
 | `mocks/` | Mock Service Worker: `browser.ts`, `handlers.ts`, `seed.ts`, `storage.ts`, `decisions.ts`. |
-| `styles/` | `theme.css` (`--t-*` tokens, light and dark), `base.css`, `shell.css`, `template.css`, `index.css` (Tailwind theme + utilities, no preflight). |
+| `styles/` | `theme.css` (`--t-*` tokens, light and dark), `base.css`, `shell.css`, `template.css`, `index.css` (Tailwind theme + utilities, no preflight). Motion is CSS only: press states on buttons, tiles, nav links and opening rows, the drawer slides in, the skeleton shimmers; all of it is off under `prefers-reduced-motion` (`base.css`). |
 
 ## Module template (`src/module-template/`)
 
@@ -30,7 +30,7 @@ How the app is put together and which shared parts a screen uses. The constraint
 | `HelpPage` | The generic "How to use this" page, fed by the module's `help.*` keys. |
 | `ResponsibleAiNote` | The "AI suggests, a person decides" note at the top of a screen. |
 | `KpiTiles` | Figures with units (€, h, Ω, ms, days) and an optional comparison. |
-| `StackTable` | A table that becomes one card per row below 480px; roles `party`, `amount`, `status`, `date`, `act`; columns without a role go into "More details". |
+| `StackTable` | A table that becomes one card per row below 480px; roles `party`, `amount`, `status`, `date`, `note` (full width), `act`; columns without a role go into "More details". Opt-in per row: `lead` (`{ icon }` a lucide icon, `{ initials }` with `initialsOf(name)`, or `{ thumb }`), `to` + `openLabel` (a chevron link; on phones the whole row opens it), `className`, `attrs` (`data-testid`, `data-*`). A table with `lead` or `to` puts the status chip on the right on phones. `layout="list"` keeps the stacked rows at every width (a list inside a narrow card). |
 | `SuggestionQueue`, `QueueTabs` | AI suggestions with reason and confidence; confirm, reject with a reason, undo; bulk confirm only for high confidence and never for flagged items. Optional `action` (one id, or per item) gates the rows by role. |
 | `ConfidenceChip`, `ConfidenceMeter`, `confidenceBand` | One confidence scale: 90% and over high, 70–89% medium, under 70% low; colour + glyph + word. |
 | `DecisionButtons` | Accept / reject / decide differently / undo for one item. Optional `action` (a permission-matrix id): disabled with the reason when the role may not. |
@@ -40,13 +40,14 @@ How the app is put together and which shared parts a screen uses. The constraint
 | `InsightLines` | AI-drafted sentences about the figures, with the basis; a person confirms or edits. |
 | `ValidationIssue`, `Diff` | A failed check: field, value seen, expected, why, source (voice note, photo, scan, meter, ...) and the fix. |
 | `SourceBadge` | Where a line came from: AI, automatic rule or manual work. |
-| `EmptyState` | All clear (green) or `pending` (nothing yet): one sentence, totals, next action. |
+| `StickyAction` | Wraps an item's main action (e.g. "Confirm and send", "Sign"). Below 900px, while the item is on screen and its action is still below the fold, the action floats in a bottom bar at thumb height (one bar at a time, safe-area aware, the page gets bottom padding); scrolled to, it sits in place again. Desktop: inline. |
+| `EmptyState` | All clear (green) or `pending` (nothing yet): an icon (`icon`, a lucide icon; default check / tray), one sentence, totals, an optional `action`. `compact` for an empty list inside a card. |
 | `NeedsAttention`, `useAttention` | Open decisions per review queue (`data.queue` minus saved decisions), linking into the deciding step. On home. |
 | `CsvExportButton` | CSV for Excel (UTF-8 with BOM, `;`). |
 
 ### Adding a module
 
-1. Registry: add `{ slug, area, help }` to `MODULES` in `src/registry/modules.ts` and the title under `modules.<slug>` in `src/locales/common/{en,de,sr}.json`. The slug is the URL.
+1. Registry: add `{ slug, area, help, icon }` to `MODULES` in `src/registry/modules.ts` and the title under `modules.<slug>` in `src/locales/common/{en,de,sr}.json`. The slug is the URL.
 2. Folder `src/screens/<slug>/` (found automatically as a route): `index.tsx`, `data.ts` (typed, invented reference data exported as `DATA`), `logic.ts` (pure rules), `style.css`, `i18n/en.json`, `i18n/de.json` and `i18n/sr.json` (the namespace is the folder name). Every `Text` in `data.ts` is `{ en, de, sr }`.
 3. API: add `<slug>: stateful<MyDto>("<slug>")` (or `readOnly`) to `api` in `src/lib/api.ts`, the DTO to `src/lib/contracts.ts`, and the slice to `DATA` in `src/mocks/seed.ts` (plus `STATE_SLUGS` when the screen saves decisions). Only `seed.ts` imports `data.ts`; the screen reads `GET /api/<slug>`.
 4. `index.tsx`:

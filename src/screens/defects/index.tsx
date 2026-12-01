@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CircleCheck, TriangleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
@@ -118,6 +119,7 @@ function List({ data, home, d, who, setWho }: { data: DefectsData; home: Home; d
   const site = (id: string) => { const s = home.sites.find((x) => x.id === id); return `${id} ${s ? tx(s.city) : ""}`.trim(); };
   const rows = data.defects.filter((x) => who === "all" || x.owner === who).map((x) => ({
     key: x.id,
+    lead: { icon: d.closed(x) ? CircleCheck : TriangleAlert },
     cells: [
       <span key="id"><b>{x.id}</b> <small className="muted df-site">{site(x.site)}</small></span>,
       <span key="o">{name(x.owner)}</span>,

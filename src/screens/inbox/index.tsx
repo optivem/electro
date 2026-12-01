@@ -12,12 +12,14 @@ import { DecisionButtons } from "@/module-template/DecisionButtons";
 import { SuggestionQueue, type Suggestion } from "@/module-template/SuggestionQueue";
 import { useRole } from "@/lib/useRole";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { StackTable } from "@/module-template/StackTable";
+import { Clock, DraftingCompass, File as FileIcon, IdCard, Mail, Receipt, TriangleExclamationPoint, Truck, type LucideIcon } from "lucide-react";
 import { useDecisions, type Decision, type Decisions, type DecisionsState, type LogEntry, type Persist } from "@/module-template/useDecisions";
 import { api } from "@/lib/api";
 import { langOf, localeOf } from "@/i18n";
 import type { HomeDto, InboxDto, Text } from "@/lib/contracts";
 import type { SiteId } from "@/screens/home/data";
-import { ITEM_TYPES, type HandlerId, type InboxData, type InboxItem, type Routing } from "./data";
+import { ITEM_TYPES, type HandlerId, type InboxData, type InboxItem, type ItemType, type Routing } from "./data";
 import { destinationOf, formatReceived, inboxCounts, isLow, sameRouting } from "./logic";
 import "./style.css";
 
@@ -63,6 +65,9 @@ function useLabels(data: InboxData, home: Home) {
   };
   return { site, handler, routing, destText };
 }
+
+/** Line icon per item type, leading the rows of "Where the items went" (decorative; the type is in the text). */
+const TYPE_ICON: Record<ItemType, LucideIcon> = { delivery: Truck, invoice: Receipt, plan: DraftingCompass, letter: Mail, paper: IdCard, defects: TriangleExclamationPoint, timesheet: Clock, other: FileIcon };
 
 function Destination({ route, labels }: { route: Routing; labels: ReturnType<typeof useLabels> }) {
   const { t } = useTranslation("inbox");
@@ -403,14 +408,32 @@ function Inbox({ dto, home }: { dto: InboxDto; home: Home }) {
           <div className="card">
             <h3>{t("done.title")}</h3>
             <p className="muted small">{t("done.lead")}</p>
-            <ul className="ib-done" data-testid="routed">
-              {data.items.map((item) => (
-                <li key={item.id}>
-                  <span className="ib-done-name">{tx(item.short)}</span>
-                  {current[item.id] ? <Destination route={current[item.id]} labels={labels} /> : <span className="tag warn">{t("done.waiting")}</span>}
-                </li>
-              ))}
-            </ul>
+            <div data-testid="routed">
+              <StackTable
+                className="ib-done"
+                columns={[
+                  { label: t("done.item"), role: "party" },
+                  { label: t("done.where"), role: "status" },
+                  { label: t("done.routing"), role: "date" },
+                ]}
+                rows={data.items.map((item) => {
+                  const route = current[item.id];
+                  const dest = route ? destinationOf(route) : null;
+                  return {
+                    key: item.id,
+                    lead: { icon: TYPE_ICON[route?.type ?? item.suggestion.type] },
+                    to: dest?.kind === "module" ? `/${dest.slug}` : undefined,
+                    openLabel: dest?.kind === "module" ? t("dest.open", { module: t(`common:modules.${dest.slug}`) }) : undefined,
+                    attrs: { "data-testid": `done-${item.id}` },
+                    cells: [
+                      <><span className="ib-done-name">{tx(item.short)}</span><small className="muted ib-done-when">{formatReceived(item.received)}</small></>,
+                      route ? <span className="tag ok">{labels.destText(route)}</span> : <span className="tag warn">{t("done.waiting")}</span>,
+                      route ? labels.routing(route) : null,
+                    ],
+                  };
+                })}
+              />
+            </div>
           </div>
           <AuditLog rows={rows} title={t("log.title")} lead={t("log.lead")} empty={t("log.empty")} />
           <StepActions />

@@ -9,6 +9,9 @@ import { KpiTiles } from "@/module-template/KpiTiles";
 import { ConfidenceChip, ConfidenceMeter, confidenceBand } from "@/module-template/confidence";
 import { DecisionButtons } from "@/module-template/DecisionButtons";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { EmptyState } from "@/module-template/EmptyState";
+import { StackTable, initialsOf } from "@/module-template/StackTable";
+import { UserX } from "lucide-react";
 import { useDecisions, type Decision, type Decisions, type DecisionsState, type LogEntry, type Persist } from "@/module-template/useDecisions";
 import { api } from "@/lib/api";
 import { useRole } from "@/lib/useRole";
@@ -127,26 +130,40 @@ function SiteCards({ data, home, week, open }: PlanProps) {
                 ? <span className="tag ok cr-tag"><i aria-hidden="true">✓ </i>{t("site.foreman", { name: personName(home, foreman.worker, tx) })}</span>
                 : <span className="tag bad cr-tag"><i aria-hidden="true">✕ </i>{t("site.noForeman")}</span>}
             </div>
-            {crew.length === 0 && <p className="muted small">{t("site.empty")}</p>}
+            {crew.length === 0 && <EmptyState compact pending icon={UserX} title={t("site.empty")} />}
             <Pairs data={data} home={home} site={id} week={week} open={open} />
-            <ul className="cr-crew">
-              {crew.map((p: Posting) => (
-                <li key={p.id} className="cr-member" data-testid={`posting-${p.id}`}>
-                  <div className="cr-member-head">
-                    <strong>{personName(home, p.worker, tx, data)}</strong>
-                    <small className="muted">{t(`role.${p.role}`)}</small>
-                    {double.has(p.id) && <span className="tag bad cr-tag"><i aria-hidden="true">✕ </i>{t("site.double")}</span>}
-                  </div>
-                  <dl>
-                    <div className="cr-row"><dt>{t("member.posting")}</dt><dd>{dayMonth(p.from)}–{dayMonth(p.to)}</dd></div>
-                    <div className="cr-row"><dt>{t("member.travel")}</dt><dd>{t("member.travelDays", { out: dayMonth(p.travelOut), back: dayMonth(p.travelBack) })}</dd></div>
-                    <div className="cr-row"><dt>{t("member.housing")}</dt><dd>{tx(p.housing)}</dd></div>
-                    <div className="cr-row"><dt>{t("member.van")}</dt><dd className="mono">{p.van}</dd></div>
-                    <div className="cr-row"><dt>{t("member.papers")}</dt><dd><PapersTag risk={paperRisk(data.papers, p, data.today, data.warnDays)} label={label} applyBy={applyByFor(data.papers, p, data.today, data.leadWeeks, data.bufferWeeks)} /></dd></div>
-                  </dl>
-                </li>
-              ))}
-            </ul>
+            {crew.length > 0 && (
+              <StackTable
+                layout="list"
+                className="cr-crew"
+                columns={[
+                  { label: t("member.name"), role: "party" },
+                  { label: t("member.flag"), role: "status" },
+                  { label: t("member.posting"), role: "date" },
+                  { label: t("member.papers"), role: "note" },
+                  { label: t("member.travel") },
+                  { label: t("member.housing") },
+                  { label: t("member.van") },
+                ]}
+                rows={crew.map((p: Posting) => {
+                  const name = personName(home, p.worker, tx, data);
+                  return {
+                    key: p.id,
+                    lead: { initials: initialsOf(name) },
+                    attrs: { "data-testid": `posting-${p.id}` },
+                    cells: [
+                      name,
+                      double.has(p.id) ? <span className="tag bad cr-tag"><i aria-hidden="true">✕ </i>{t("site.double")}</span> : null,
+                      <>{t(`role.${p.role}`)} · {dayMonth(p.from)}–{dayMonth(p.to)}</>,
+                      <PapersTag risk={paperRisk(data.papers, p, data.today, data.warnDays)} label={label} applyBy={applyByFor(data.papers, p, data.today, data.leadWeeks, data.bufferWeeks)} />,
+                      t("member.travelDays", { out: dayMonth(p.travelOut), back: dayMonth(p.travelBack) }),
+                      tx(p.housing),
+                      <span className="mono">{p.van}</span>,
+                    ],
+                  };
+                })}
+              />
+            )}
             {conflicts.length > 0 && (
               <ul className="cr-flags">
                 {conflicts.map((c) => (

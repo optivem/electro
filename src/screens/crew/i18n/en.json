@@ -32,6 +32,8 @@
     "helper": "Helper"
   },
   "member": {
+    "name": "Worker",
+    "flag": "Flag",
     "posting": "Posting",
     "travel": "Travel",
     "travelDays": "there {{out}} · back {{back}}",

@@ -7,3 +7,7 @@
 .tile.hm-card { flex-direction: column; align-items: flex-start; gap: 4px; }
 .hm-card .hm-desc { font-weight: 400; font-size: 14px; color: var(--t-muted); line-height: 1.4; }
 .hm-card .hm-open { margin-top: auto; padding-top: 4px; font-size: 14px; color: var(--t-primary); }
+.hm-card-title { display: flex; align-items: center; gap: 10px; }
+.hm-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--t-radius-btn); background: var(--t-primary-subtle); color: var(--t-primary); }
+.hm-ico svg { width: 20px; height: 20px; }
+.tile.hm-card:hover .hm-ico { color: var(--t-ink); }

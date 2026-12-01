@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { MODULES } from "@/registry/modules";
+import { AREA_ICONS, MODULES } from "@/registry/modules";
 import { usePageTitle } from "@/lib/usePageTitle";
 
 /**
@@ -28,7 +28,7 @@ export function PageHead({ slug, lead, actions }: { slug: string; lead?: ReactNo
   return (
     <header className="page-head">
       <div className="page-head-text">
-        {area && <div className="eyebrow">{t(`areas.${area}`)}</div>}
+        {area && (() => { const Icon = AREA_ICONS[area]; return <div className="eyebrow"><Icon className="eyebrow-icon" aria-hidden="true" />{t(`areas.${area}`)}</div>; })()}
         <h1>{title}</h1>
         {lead && (
           <div className={`lead-wrap${open ? " open" : ""}`}>

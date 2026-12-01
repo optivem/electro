@@ -12,6 +12,7 @@ import type { AutomationMapDto, Text } from "@/lib/contracts";
 import { useFormat } from "@/lib/format";
 import type { AutomationMapData, Process } from "./data";
 import { QUADRANTS, priority, quadrantOf, ranked, totalHours, type Quadrant } from "./logic";
+import { EmptyState } from "@/module-template/EmptyState";
 import "./style.css";
 
 type Data = AutomationMapData;
@@ -116,7 +117,7 @@ function Quadrants({ data, order }: { data: Data; order: Process[] }) {
           return (
             <div key={q} className={`am-quad ${q}`} data-quadrant={q}>
               <h3>{t(`quad.name.${q}`)}</h3>
-              {items.length === 0 ? <p className="muted small">{t("quad.none")}</p> : (
+              {items.length === 0 ? <EmptyState compact pending title={t("quad.none")} /> : (
                 <ul>{items.map((p) => <li key={p.id}><b>{rank(p)}.</b> {tx(p.name)}</li>)}</ul>
               )}
             </div>

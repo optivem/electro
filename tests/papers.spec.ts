@@ -86,6 +86,9 @@ test('/papers: apply-by date = travel - 4 weeks - 1 week buffer for a missing vi
   await expect(aleksa).toHaveAttribute('data-late', 'false');
   await expect(aleksa).toContainText('Apply by 05.12.2026');
   await expect(aleksa).toContainText('8 days left');
+  // #37: rows lead with initials; the apply-by chip sits in the status cell.
+  await expect(luka.locator('.st-ava')).toHaveCount(1);
+  await expect(luka.locator('.st-status .tag.bad')).toContainText('Apply by 31.10.2026');
   await expect(page.getByTestId('card-luka')).toContainText('apply by 31.10.2026: passed');
   await expectNoHorizontalScroll(page);
   expect(errors).toEqual([]);

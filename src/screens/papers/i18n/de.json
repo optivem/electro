@@ -92,6 +92,7 @@
     "undone": "Rückgängig gemacht"
   },
   "apply": {
+    "byCol": "Beantragen bis",
     "title": "Beantragen bis: Visum und Anmeldung vor der Anreise",
     "lead": "Eine Regel, keine KI: Für einen Arbeiter mit geplanter Anreise und fehlendem Visum oder fehlender Anmeldung gilt: beantragen bis = Anreisedatum − {{lead}} Wochen Bearbeitung − {{buffer}} Woche Puffer. Rot, sobald das Datum vorbei ist.",
     "demo": "Die Bearbeitungszeit von {{lead}} Wochen ist ein erfundener Demo-Wert; die echte Frist bei den Behörden prüfen. Keine Rechtsberatung.",

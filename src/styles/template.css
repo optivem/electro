@@ -1,7 +1,8 @@
 /* Module template: page header, KPI tiles, card-on-phone tables, AI suggestion queue, confidence, audit log, step navigation.
    Used through src/module-template/. Only --t-* tokens. */
 h1, .page-title { hyphens: auto; font-size: 1.5rem; line-height: 1.25; font-weight: 700; color: var(--t-ink); margin: 0 0 8px; overflow-wrap: anywhere; }
-.eyebrow { font-size: 13px; font-weight: 600; color: var(--t-muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+.eyebrow { font-size: 13px; font-weight: 600; color: var(--t-muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+.eyebrow-icon { width: 15px; height: 15px; flex: none; }
 .page-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; margin: 0 0 16px; }
 .page-head-text { flex: 1 1 320px; min-width: 0; }
 .page-head .lead { margin: 0; }
@@ -24,15 +25,28 @@ tfoot td { border-top: 2px solid var(--t-ink-2); border-bottom: 0; padding: 10px
 @media (min-width: 900px) { tbody tr { height: var(--t-row-h); } }
 @media (hover: hover) { tbody tr:hover > td { background: var(--t-row-hover); } }
 table.stack-table .st-more-cell { display: none; }
+/* Opt-in rich rows (StackTable `lead` / `to`): a leading icon, initials or thumbnail; a chevron link when the row opens something. */
+table.stack-table .st-lead, table.stack-table .st-open { width: 1%; white-space: nowrap; }
+table.stack-table .st-open { padding: 0; text-align: right; }
+.st-ava { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--t-primary-subtle); color: var(--t-primary); font-size: 14px; font-weight: 700; letter-spacing: .02em; vertical-align: middle; }
+.st-ava svg { width: 20px; height: 20px; }
+.st-ava.thumb { border-radius: var(--t-radius-chip); background: var(--t-neutral-bg); color: var(--t-neutral); }
+.st-ava.thumb > * { max-width: 100%; max-height: 100%; }
+.st-open-link { display: inline-flex; align-items: center; justify-content: center; min-width: var(--t-tap); min-height: var(--t-tap); color: var(--t-muted); border-radius: var(--t-radius-btn); }
+.st-open-link svg { width: 20px; height: 20px; }
+.st-open-link:hover { color: var(--t-primary); }
+table.stack-table.st-rich tbody tr > td { transition: background-color .15s ease; }
+table.stack-table.st-nav tbody tr:active > td { background: var(--t-row-hover); }
 @media (max-width: 480px) {
   table.stack-table, table.stack-table tbody, table.stack-table tfoot { display: block; width: 100%; }
   table.stack-table thead { display: none; }
-  table.stack-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "party amount" "status date" "more more" "act act"; align-items: center; column-gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--t-border); }
+  table.stack-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "party amount" "status date" "note note" "more more" "act act"; align-items: center; column-gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--t-border); }
   table.stack-table td { display: block; border: 0; padding: 2px 0; text-align: left; min-width: 0; overflow-wrap: anywhere; white-space: normal; }
   table.stack-table .st-party { grid-area: party; font-weight: 600; }
   table.stack-table .st-amount { grid-area: amount; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
   table.stack-table .st-status { grid-area: status; justify-self: start; }
   table.stack-table .st-date { grid-area: date; text-align: right; color: var(--t-muted); font-size: 13px; }
+  table.stack-table .st-note { grid-area: note; font-size: 14px; }
   table.stack-table .st-more { display: none; }
   table.stack-table .st-more-cell { display: block; grid-area: more; padding: 4px 0 0; }
   table.stack-table .st-more-cell summary { cursor: pointer; display: flex; align-items: center; min-height: var(--t-tap); color: var(--t-primary); font-weight: 600; font-size: 14px; }
@@ -40,8 +54,45 @@ table.stack-table .st-more-cell { display: none; }
   table.stack-table .st-more-cell dt { color: var(--t-muted); font-size: 13px; }
   table.stack-table .st-more-cell dd { margin: 0; overflow-wrap: anywhere; }
   table.stack-table .st-act { grid-area: act; padding-top: 6px; }
-  table.stack-table .st-act:empty, table.stack-table tfoot td:empty { display: none; }
+  table.stack-table .st-act:empty, table.stack-table .st-note:empty, table.stack-table tfoot td:empty { display: none; }
+  /* Rich rows: [lead] name | status chip on the right | [chevron]; date and amount on the second line; the rest full width. */
+  table.stack-table.st-rich tr { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "party status" "date date" "amount amount" "note note" "more more" "act act"; }
+  table.stack-table.st-rich.st-lead tr { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "lead party status" "lead date date" ". amount amount" ". note note" ". more more" ". act act"; }
+  table.stack-table.st-rich.st-nav tr { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "party status open" "date date open" "amount amount open" "note note note" "more more more" "act act act"; }
+  table.stack-table.st-rich.st-lead.st-nav tr { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "lead party status open" "lead date date open" ". amount amount open" ". note note note" ". more more more" ". act act act"; }
+  table.stack-table.st-rich .st-lead { grid-area: lead; align-self: start; width: auto; }
+  table.stack-table.st-rich .st-status { justify-self: end; text-align: right; max-width: 9.5em; }
+  table.stack-table.st-rich .st-date { text-align: left; }
+  table.stack-table.st-rich .st-amount:empty, table.stack-table.st-rich .st-date:empty, table.stack-table.st-rich .st-status:empty { display: none; }
+  table.stack-table.st-rich .st-open { grid-area: open; align-self: center; width: auto; margin-right: -8px; }
+  /* The chevron link covers the whole row; links, buttons and disclosures inside the row stay on top of it. */
+  table.stack-table.st-nav tr { position: relative; }
+  table.stack-table.st-nav .st-open-link::after { content: ""; position: absolute; inset: 0; }
+  table.stack-table.st-nav td :is(a, button, summary, select, input, label):not(.st-open-link) { position: relative; z-index: 1; }
+  table.stack-table.st-nav tbody tr { transition: background-color .15s ease; }
+  table.stack-table.st-nav tbody tr:active { background: var(--t-row-hover); }
 }
+/* layout="list": the stacked rows at every width (a list inside a narrow card). */
+table.stack-table.st-list, table.stack-table.st-list tbody { display: block; width: 100%; }
+table.stack-table.st-list thead { display: none; }
+table.stack-table.st-list tr { display: grid; height: auto; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "party status" "date date" "amount amount" "note note" "more more" "act act"; align-items: center; column-gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--t-border); }
+table.stack-table.st-list.st-lead tr { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "lead party status" "lead date date" ". amount amount" ". note note" ". more more" ". act act"; }
+table.stack-table.st-list tbody tr:last-child { border-bottom: 0; }
+table.stack-table.st-list td { display: block; border: 0; padding: 2px 0; min-width: 0; overflow-wrap: anywhere; background: none; }
+table.stack-table.st-list .st-lead { grid-area: lead; align-self: start; width: auto; }
+table.stack-table.st-list .st-party { grid-area: party; font-weight: 600; }
+table.stack-table.st-list .st-status { grid-area: status; justify-self: end; text-align: right; max-width: 9.5em; }
+table.stack-table.st-list .st-date { grid-area: date; color: var(--t-muted); font-size: 13px; }
+table.stack-table.st-list .st-amount { grid-area: amount; text-align: right; }
+table.stack-table.st-list .st-note { grid-area: note; font-size: 14px; }
+table.stack-table.st-list .st-act { grid-area: act; }
+table.stack-table.st-list .st-more { display: none; }
+table.stack-table.st-list .st-more-cell { display: block; grid-area: more; }
+table.stack-table.st-list .st-more-cell summary { cursor: pointer; display: flex; align-items: center; min-height: var(--t-tap); color: var(--t-primary); font-weight: 600; font-size: 14px; }
+table.stack-table.st-list .st-more-cell dl { margin: 0 0 4px; display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: 4px 12px; font-size: 14px; }
+table.stack-table.st-list .st-more-cell dt { color: var(--t-muted); font-size: 13px; }
+table.stack-table.st-list .st-more-cell dd { margin: 0; overflow-wrap: anywhere; }
+table.stack-table.st-list :is(.st-act, .st-note, .st-amount, .st-date, .st-status):empty { display: none; }
 
 /* KPI tiles: label above, value with unit, tone on the comparison line or as a top edge. */
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
@@ -100,12 +151,21 @@ table.stack-table .st-more-cell { display: none; }
 .rej-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* Empty / all-clear state */
-.done-card { background: var(--t-surface); border: 1px solid var(--t-border); border-left: 4px solid var(--t-success); border-radius: var(--t-radius-card); padding: 12px 16px; margin: 0 0 16px; }
+.done-card { display: flex; align-items: flex-start; gap: 12px; background: var(--t-surface); border: 1px solid var(--t-border); border-left: 4px solid var(--t-success); border-radius: var(--t-radius-card); padding: 12px 16px; margin: 0 0 16px; }
 .done-card.pending { border-left-color: var(--t-primary); }
+.done-card.compact { border: 0; padding: 4px 0; margin: 0; background: transparent; }
+.done-ico { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--t-success-bg); color: var(--t-success); }
+.done-ico svg { width: 20px; height: 20px; }
+.done-card.pending .done-ico { background: var(--t-primary-subtle); color: var(--t-primary); }
+.done-body { flex: 1; min-width: 0; padding-top: 6px; }
 .done-card h3 { margin: 0 0 4px; font-size: 16px; color: var(--t-success); }
 .done-card.pending h3 { color: var(--t-ink); }
+.done-card.compact { align-items: center; }
+.done-card.compact .done-ico { width: 32px; height: 32px; }
+.done-card.compact .done-body { padding-top: 0; }
+.done-card.compact .done-title { margin: 0; font-size: 14px; color: var(--t-muted); }
 .done-card p { margin: 0 0 4px; overflow-wrap: anywhere; }
-.done-card > :last-child { margin-bottom: 0; }
+.done-body > :last-child { margin-bottom: 0; }
 .done-totals { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 6px; padding: 0; list-style: none; font-size: 14px; }
 .done-next { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 
@@ -145,6 +205,10 @@ table.stack-table .st-more-cell { display: none; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; }
 .tile { display: flex; align-items: center; min-height: 64px; padding: 12px 16px; background: var(--t-surface); border: 1px solid var(--t-border); border-left: 4px solid var(--t-primary); border-radius: var(--t-radius-card); color: var(--t-ink); text-decoration: none; font-weight: 600; }
 .tile:hover { border-left-color: var(--t-accent); color: var(--t-ink); }
+.tile { transition: border-color .15s ease, transform .1s ease; }
+.tile:active { transform: scale(.98); }
+.tile-group h2 { display: flex; align-items: center; gap: 8px; }
+.tile-group h2 svg { flex: none; width: 18px; height: 18px; color: var(--t-primary); }
 
 @media (max-width: 640px) {
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

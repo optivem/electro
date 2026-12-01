@@ -15,13 +15,10 @@
 .cr-site-head h3 { margin: 0; }
 .cr-site-head p { margin: 0; overflow-wrap: anywhere; }
 
-.cr-crew { list-style: none; margin: 0; padding: 0; }
-.cr-member { border-top: 1px solid var(--t-border); padding: 8px 0; }
-.cr-member-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 4px; }
-.cr-member dl { margin: 0; }
-.cr-row { display: grid; grid-template-columns: minmax(0, 6.5em) minmax(0, 1fr); gap: 2px 10px; padding: 3px 0; font-size: 14px; }
-.cr-row dt { color: var(--t-muted); overflow-wrap: anywhere; }
-.cr-row dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+/* The crew of a site: a StackTable list (initials, name, flag on the right; role and dates; papers; the rest under "More details"). */
+.cr-crew { border-top: 1px solid var(--t-border); font-size: 14px; }
+.cr-crew .st-party { font-size: 15px; }
+.cr-crew .st-note { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 
 .cr-flags { list-style: none; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--t-border); display: flex; flex-wrap: wrap; gap: 6px; }
 .cr-flags a { text-decoration: none; min-height: 40px; padding: 4px 10px; }

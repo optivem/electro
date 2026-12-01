@@ -12,6 +12,7 @@ import type { HomeDto, Text } from "@/lib/contracts";
 import { useFormat } from "@/lib/format";
 import { usePageTitle } from "@/lib/usePageTitle";
 import { screenSlugs } from "@/router-data";
+import { AREA_ICONS, type Area } from "@/registry/modules";
 import { REPORT_TAG, modulesByArea, reportsOpen } from "./logic";
 import "./style.css";
 
@@ -53,6 +54,12 @@ function TodaySites({ data }: { data: HomeDto["data"] }) {
   );
 }
 
+/** Area header on home: its line icon (decorative) and name. */
+function AreaTitle({ area, label }: { area: Area; label: string }) {
+  const Icon = AREA_ICONS[area];
+  return <h2><Icon aria-hidden="true" />{label}</h2>;
+}
+
 function HomeScreen({ dto }: { dto: HomeDto }) {
   const { t } = useTranslation("home");
   const common = useTranslation().t;
@@ -85,11 +92,11 @@ function HomeScreen({ dto }: { dto: HomeDto }) {
         <NeedsAttention />
         {modulesByArea(screenSlugs).map(({ area, modules }) => (
           <section key={area} className="tile-group">
-            <h2>{common(`areas.${area}`)}</h2>
+            <AreaTitle area={area} label={common(`areas.${area}`)} />
             <div className="tiles hm-cards">
               {modules.map((m) => (
                 <Link key={m.slug} to={`/${m.slug}`} className="tile hm-card" data-module={m.slug}>
-                  <span>{common(`modules.${m.slug}`)}</span>
+                  <span className="hm-card-title"><span className="hm-ico" aria-hidden="true"><m.icon /></span>{common(`modules.${m.slug}`)}</span>
                   <span className="hm-desc">{t(`cards.${m.slug}`)}</span>
                   <span className="hm-open" aria-hidden="true">{t("open")} →</span>
                 </Link>

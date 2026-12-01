@@ -32,7 +32,8 @@
     "theme": "Design",
     "light": "Hell",
     "dark": "Dunkel",
-    "apiError": "Die Daten konnten nicht geladen werden. Bitte die Seite neu laden."
+    "apiError": "Die Daten konnten nicht geladen werden. Bitte die Seite neu laden.",
+    "loading": "Wird geladen …"
   },
   "placeholder": {
     "title": "Diese Seite ist in Arbeit.",
@@ -40,6 +41,7 @@
     "planTitle": "Was die Seite zeigen wird"
   },
   "template": {
+    "open": "Öffnen",
     "steps": "Schritte",
     "stepOf": "Schritt {{n}} von {{count}}",
     "helpLink": "So funktioniert es",

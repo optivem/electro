@@ -47,7 +47,7 @@ test('role: the office may not close a defect; the foreman sends the report and 
   await page.goto('/report?lang=en&theme=light&role=foreman#step-1');
   const phone = page.getByTestId('phone');
   await expect(phone.locator('[data-role-blocked]')).toHaveCount(0);
-  await phone.getByRole('button').first().click();
+  await phone.locator('.sticky-action').getByRole('button').first().click();
   await page.goto('/report?lang=en&theme=light#step-4');
   await expect(page.locator('.audit li').first()).toContainText('Marko P. (Foreman)');
   expect(errors).toEqual([]);
@@ -59,7 +59,7 @@ test('role: the helper may not send the daily report or decide who travels', asy
   await page.goto('/report?lang=sr&theme=dark&role=helper#step-1');
   const phone = page.getByTestId('phone');
   await expect(phone.locator('[data-role-blocked="send-report"]')).toBeVisible();
-  await expect(phone.getByRole('button').first()).toBeDisabled();
+  await expect(phone.locator('.sticky-action').getByRole('button').first()).toBeDisabled();
 
   await page.goto('/papers?lang=de&theme=light#step-3');
   await expect(page.locator('[data-role-blocked="who-travels"]')).toContainText('Nicht erlaubt für Helfer');

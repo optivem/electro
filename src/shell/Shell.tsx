@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { Menu, X } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { applyTheme, saveTheme, type Theme } from "@/lib/prefs";
 import { RoleProvider } from "@/lib/useRole";
@@ -50,12 +51,12 @@ export function Shell({ initialTheme }: { initialTheme: Theme }) {
             onClick={() => setOpen(true)}
             data-testid="menu-button"
           >
-            ☰
+            <Menu aria-hidden="true" />
           </button>
           <DialogContent className="drawer" overlayClassName="drawer-backdrop" aria-describedby={undefined}>
             <div className="drawer-head">
               <DialogTitle className="brand-name">{t("company")}</DialogTitle>
-              <DialogClose className="icon-btn" aria-label={t("shell.closeMenu")}>✕</DialogClose>
+              <DialogClose className="icon-btn" aria-label={t("shell.closeMenu")}><X aria-hidden="true" /></DialogClose>
             </div>
             <Nav onNavigate={() => setOpen(false)} />
           </DialogContent>

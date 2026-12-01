@@ -71,6 +71,11 @@ test('/inbox: confirming and correcting update the KPIs, the destination and the
   await expect(log.first()).toContainText('Писмо · P1 Лајпциг · Ана Т. → Листа недостатака · P1 Лајпциг · Ана Т.');
   await expect(log.nth(1)).toContainText('Потврђено');
   await expect(page.getByTestId('routed').locator('.tag.warn')).toHaveCount(6);
+  // #37: rows lead with a type icon; a row routed to a module opens it through the chevron, an archived one has none.
+  await expect(page.getByTestId('done-IN-6').locator('.st-ava svg')).toHaveCount(1);
+  await expect(page.getByTestId('done-IN-6').locator('a.st-open-link')).toHaveAttribute('href', '/defects');
+  await expect(page.getByTestId('done-IN-1').locator('a.st-open-link')).toHaveCount(0);
+  await expect(page.getByTestId('done-IN-1').locator('.tag.ok')).toContainText('Архива · Отпремнице · P3');
   await expectNoHorizontalScroll(page);
   expect(errors).toEqual([]);
 });

@@ -32,6 +32,9 @@ test('/crew: a card per site with its crew and papers; next week shows the confl
   await expect(page.getByTestId('pair-milos-P3')).toContainText('Милош К.: нема монтера');
   await expect(page.getByTestId('site-P1')).toContainText('Пословођа: Марко П.');
   await expect(page.getByTestId('posting-milos-P3')).toContainText('Потврда о осигурању (RS–DE): нема');
+  // #37: each crew row leads with the worker's initials (decorative).
+  await expect(page.getByTestId('posting-milos-P3').locator('.st-ava')).toHaveText('МК');
+  await expect(page.getByTestId('posting-milos-P3').locator('.st-ava')).toHaveAttribute('aria-hidden', 'true');
   await expectNoHorizontalScroll(page);
 
   await page.locator('[data-week="next"]').click();

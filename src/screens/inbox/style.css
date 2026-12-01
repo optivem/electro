@@ -50,10 +50,9 @@ a.ib-dest { display: inline-flex; align-items: center; min-height: 40px; color: 
 .ib-fix-btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* Step 2: every item and where it went. */
-.ib-done { list-style: none; margin: 0; padding: 0; }
-.ib-done li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding: 8px 0; border-top: 1px solid var(--t-border); min-height: 44px; }
-.ib-done li:first-child { border-top: 0; }
-.ib-done-name { min-width: 0; overflow-wrap: anywhere; }
+/* Where the items went: a StackTable (type icon, item, destination chip; a chevron when it opens a module). */
+.ib-done-name { display: block; min-width: 0; overflow-wrap: anywhere; }
+.ib-done-when { display: block; font-weight: 400; font-size: 13px; }
 
 /* Reply draft: ask under a German letter; the draft in German with its summary, reason and confidence in the reply queue. */
 .ib-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }

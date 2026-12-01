@@ -16,6 +16,7 @@
 
 .icon-btn { min-width: var(--t-tap); min-height: var(--t-tap); display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: var(--t-radius-btn); background: transparent; color: var(--t-chrome-ink); font-size: 20px; }
 .icon-btn:hover { background: var(--t-chrome-hover); }
+.icon-btn svg { width: 22px; height: 22px; }
 
 .toggles { display: flex; align-items: center; gap: 4px; flex: none; }
 .segmented { display: inline-flex; border: 1px solid var(--t-chrome-muted); border-radius: var(--t-radius-btn); overflow: hidden; }
@@ -27,13 +28,31 @@
 
 .nav { display: flex; flex-direction: column; padding: 8px; }
 .nav-group { margin-top: 12px; }
-.nav-group-title { padding: 4px 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--t-chrome-muted); }
+.nav-group-title { display: flex; align-items: center; gap: 8px; padding: 4px 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--t-chrome-muted); }
 .nav-link { display: flex; align-items: center; min-height: var(--t-tap); padding: 0 12px; border-radius: var(--t-radius-btn); border-left: 3px solid transparent; color: var(--t-chrome-ink); text-decoration: none; overflow-wrap: anywhere; hyphens: auto; }
 .nav-link:hover { background: var(--t-chrome-hover); color: var(--t-chrome-ink); }
 .nav-link.active { background: var(--t-chrome-active); border-left-color: var(--t-accent); font-weight: 600; }
+/* Line icons (lucide-react) next to the text, decorative; the active link's icon takes the accent. */
+.nav-link { gap: 10px; }
+.nav-ico { flex: none; width: 18px; height: 18px; stroke-width: 1.75; color: var(--t-chrome-muted); }
+.nav-group-title .nav-ico { width: 14px; height: 14px; }
+.nav-link.active .nav-ico { color: var(--t-accent); }
+/* Press states (CSS transitions only; off under prefers-reduced-motion, see base.css). */
+.nav-link, .icon-btn, .segmented button { transition: background-color .15s ease, transform .1s ease; }
+.nav-link:active, .icon-btn:active { background: var(--t-chrome-active); }
+.icon-btn:active, .segmented button:active { transform: scale(.94); }
 
 .drawer-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, .5); }
 .drawer { position: fixed; z-index: 21; top: 0; bottom: 0; left: 0; width: min(300px, 85vw); overflow-y: auto; background: var(--t-chrome); color: var(--t-chrome-ink); }
+/* The drawer slides in from the left over a fading backdrop; Radix waits for the closing animation before it unmounts. */
+.drawer[data-state="open"] { animation: drawer-in .22s cubic-bezier(.2, .8, .2, 1); }
+.drawer[data-state="closed"] { animation: drawer-out .16s ease-in forwards; }
+.drawer-backdrop[data-state="open"] { animation: backdrop-in .22s ease; }
+.drawer-backdrop[data-state="closed"] { animation: backdrop-out .16s ease-in forwards; }
+@keyframes drawer-in { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes drawer-out { from { transform: none; } to { transform: translateX(-100%); } }
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes backdrop-out { from { opacity: 1; } to { opacity: 0; } }
 .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 16px; border-bottom: 3px solid var(--t-accent); }
 .drawer-head h2 { margin: 0; font-size: 16px; min-width: 0; }
 
