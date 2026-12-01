@@ -189,7 +189,9 @@ test('/safety: on the phone the briefing decision stays in a bottom bar while th
   const bar = page.locator('.sticky-action[data-sticky="on"]');
   await expect(bar).toHaveCount(1);
   const b = await bar.boundingBox();
-  expect(Math.round(b!.y + b!.height)).toBe(640);
+  // Directly above the bottom bar (Home · Field · Office · Planning).
+  const barTop = (await page.getByTestId('bottombar').boundingBox())!.y;
+  expect(Math.round(b!.y + b!.height)).toBe(Math.round(barTop));
   await bar.getByRole('button', { name: 'Прихвати', exact: true }).click();
   await expect(page.getByTestId('kpi-status')).toHaveText('Прихваћен');
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));

@@ -54,7 +54,9 @@ test('/report: on the phone "Confirm and send" sits in a bottom bar while the re
   const bar = page.locator('.sticky-action[data-sticky="on"]');
   await expect(bar).toHaveCount(1);
   const b = await bar.boundingBox();
-  expect(Math.round(b!.y + b!.height), 'bar at the bottom of the screen').toBe(640);
+  // Directly above the bottom bar (Home · Field · Office · Planning).
+  const barTop = (await page.getByTestId('bottombar').boundingBox())!.y;
+  expect(Math.round(b!.y + b!.height), 'sticky action right above the bottom bar').toBe(Math.round(barTop));
   // The page gets room for the bar.
   await expect(page.locator('html')).toHaveClass(/has-sticky-action/);
 

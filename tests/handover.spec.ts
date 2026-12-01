@@ -97,7 +97,9 @@ test('/handover: on the phone the draft decision stays in a bottom bar while the
   await expect(bar).toHaveCount(1);
   await expect(bar.getByTestId('draft-accept-A1')).toBeVisible();
   const b = await bar.boundingBox();
-  expect(Math.round(b!.y + b!.height)).toBe(640);
+  // Directly above the bottom bar (Home · Field · Office · Planning).
+  const barTop = (await page.getByTestId('bottombar').boundingBox())!.y;
+  expect(Math.round(b!.y + b!.height)).toBe(Math.round(barTop));
   await bar.getByTestId('draft-accept-A1').click();
   await expect(page.getByTestId('kpi-drafts')).toHaveText('1/1');
   await expect(page.locator('.audit li')).toHaveCount(1);
