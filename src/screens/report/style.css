@@ -39,3 +39,16 @@
   .rp-task .ai-side { width: 100%; text-align: left; align-items: stretch; }
   .rp-task .ai-btns { justify-content: flex-start; }
 }
+
+/* Simulated recording (no microphone) */
+.rp-mic { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 8px 0; }
+.rp-mic-btn { width: 100%; min-height: 64px; border-radius: 32px; border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: 16px; background: var(--t-accent); color: var(--t-on-accent); display: flex; align-items: center; justify-content: center; gap: 10px; }
+.rp-mic-btn.rec { background: var(--t-primary); color: #fff; }
+.rp-levels { display: flex; align-items: center; justify-content: center; gap: 3px; height: 28px; }
+.rp-levels i { display: block; width: 4px; height: 100%; border-radius: 2px; background: var(--t-primary); transform: scaleY(.3); animation: rp-level 0.9s ease-in-out infinite; }
+.rp-levels i:nth-child(2n) { animation-delay: .15s; }
+.rp-levels i:nth-child(3n) { animation-delay: .3s; }
+@keyframes rp-level { 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .rp-levels i { animation: none; transform: scaleY(.6); } }
+.rp-mic-links { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.rp-mic-links button { min-height: var(--t-tap); padding: 0 12px; background: none; border: 0; color: var(--t-primary); text-decoration: underline; cursor: pointer; font: inherit; font-size: 14px; }

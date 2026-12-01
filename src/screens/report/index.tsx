@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiScreen } from "@/components/ApiScreen";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
@@ -50,20 +50,71 @@ function Picker({ reports, home, current, onPick }: { reports: DailyReport[]; ho
   );
 }
 
+type Rec = "idle" | "recording" | "done";
+const REC_MS = 2500;
+
+/** One large mic button; plays a simulated recording (no microphone, no audio) and then shows the voice message. */
+function Mic({ phase, setPhase }: { phase: Rec; setPhase: (p: Rec) => void }) {
+  const { t } = useTranslation("report");
+  const [ms, setMs] = useState(0);
+  useEffect(() => {
+    if (phase !== "recording") return;
+    setMs(0);
+    const t0 = Date.now();
+    const tick = setInterval(() => setMs(Math.min(REC_MS, Date.now() - t0)), 100);
+    const end = setTimeout(() => setPhase("done"), REC_MS);
+    return () => { clearInterval(tick); clearTimeout(end); };
+  }, [phase, setPhase]);
+  const time = `0:0${Math.floor(ms / 1000)}`;
+  if (phase === "done") {
+    return (
+      <div className="rp-mic-links">
+        <button type="button" data-testid="mic-again" onClick={() => setPhase("recording")}>{t("phone.again")}</button>
+      </div>
+    );
+  }
+  return (
+    <div className="rp-mic">
+      <StickyAction>
+        {phase === "idle" ? (
+          <button type="button" className="rp-mic-btn" data-testid="mic" onClick={() => setPhase("recording")}>
+            <span aria-hidden="true">🎙</span>{t("phone.record")}
+          </button>
+        ) : (
+          <button type="button" className="rp-mic-btn rec" data-testid="mic-stop" onClick={() => setPhase("done")}>
+            <span className="rp-levels" role="img" aria-label={t("phone.level")}><i /><i /><i /><i /><i /><i /><i /></span>
+            {t("phone.skip")}
+          </button>
+        )}
+      </StickyAction>
+      <p className="muted small" role="status">{phase === "idle" ? t("phone.idle") : t("phone.recording", { time })}</p>
+    </div>
+  );
+}
+
 function Phone({ r, home, decisions, decide }: { r: DailyReport; home: Home; decisions: Decisions; decide: Decide }) {
   const { t } = useTranslation("report");
   const tx = useText();
   const foreman = home.people.find((p) => p.id === r.foreman);
   const meta: Meta = { report: r.id, kind: "report" };
+  const [phases, setPhases] = useState<Record<string, Rec>>({});
+  const phase = phases[r.id] ?? "idle";
+  const setPhase = (p: Rec) => setPhases((o) => ({ ...o, [r.id]: p }));
   return (
     <div className="rp-phone-wrap">
       <div className="rp-lbl">{t("phone.label")}</div>
       <div className="rp-phone" data-testid="phone" data-sticky-scope>
         <div className="rp-bar">{siteLabel(home, r, tx)} · {formatDate(r.date)}</div>
-        <div className="rp-voice">
-          <div className="rp-meta"><span aria-hidden="true">🎙 </span>{t("phone.voice", { len: formatSeconds(r.voice.seconds), who: foreman ? tx(foreman.name) : "" })}</div>
-          <p lang="sr">{r.voice.transcript}</p>
-        </div>
+        <Mic phase={phase} setPhase={setPhase} />
+        {phase === "done" && (
+          <>
+            <div className="rp-voice" data-testid="voice">
+              <div className="rp-meta"><span aria-hidden="true">🎙 </span>{t("phone.voice", { len: formatSeconds(r.voice.seconds), who: foreman ? tx(foreman.name) : "" })}</div>
+              <p lang="sr">{r.voice.transcript}</p>
+            </div>
+            <p className="muted small" data-testid="drafted">{t("phone.drafted")}</p>
+          </>
+        )}
         <ul className="rp-photos" aria-label={t("phone.photos")}>
           {r.photos.map((p, i) => (
             <li key={i} className="rp-photo">
