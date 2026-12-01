@@ -1,9 +1,331 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ApiScreen } from "@/components/ApiScreen";
-import { PlannedScreen } from "@/components/PlannedScreen";
+import { Button } from "@/components/ui/button";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
+import { ModulePage, StepActions } from "@/module-template/ModulePage";
+import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
+import { KpiTiles } from "@/module-template/KpiTiles";
+import { ConfidenceChip, ConfidenceMeter, confidenceBand } from "@/module-template/confidence";
+import { DecisionButtons } from "@/module-template/DecisionButtons";
+import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { useDecisions, type Decision, type Decisions, type DecisionsState, type LogEntry, type Persist } from "@/module-template/useDecisions";
 import { api } from "@/lib/api";
+import { langOf, localeOf } from "@/i18n";
+import type { HomeDto, PapersDto, Text } from "@/lib/contracts";
+import type { PaperAction, PaperKey, PaperValue, PapersData, PaperWarning, WorkerPapers } from "./data";
+import { cellStatus, countStatuses, formatUntil, scanItems, withCorrections, worstStatus, type PaperStatus, type ScanItem } from "./logic";
 import "./style.css";
 
-export default function Papers() {
-  return moduleRoutes("papers", <ApiScreen load={api.papers.get}>{(dto) => <PlannedScreen slug="papers" plan={dto.data.plan} />}</ApiScreen>);
+type Meta = { kind: "scan"; corrected?: string } | { kind: "warning"; choice: PaperAction };
+type Decide = (id: string, action: "confirmed" | "rejected" | "undone", meta: Meta, reason?: number) => void;
+type Home = HomeDto["data"];
+
+const GLYPH: Record<PaperStatus, string> = { ok: "✓", soon: "◆", expired: "✕" };
+const TAG: Record<PaperStatus, string> = { ok: "ok", soon: "warn", expired: "bad" };
+
+function useText() {
+  const { i18n } = useTranslation("papers");
+  const lang = langOf(i18n.language);
+  return (x: Text) => x[lang];
+}
+
+const personName = (home: Home, id: string, tx: (x: Text) => string) => {
+  const p = home.people.find((x) => x.id === id);
+  return p ? tx(p.name) : id;
+};
+const siteLabel = (home: Home, id: string, tx: (x: Text) => string) => {
+  const s = home.sites.find((x) => x.id === id);
+  return `${id} ${s ? tx(s.city) : ""}`.trim();
+};
+const isoToDots = (iso: string) => iso.split("-").reverse().join(".");
+
+/** The value written in a cell: the expiry, "yes", "in progress", "missing" or "expired on". */
+function useCellText() {
+  const { t } = useTranslation("papers");
+  return (v: PaperValue) =>
+    v.kind === "valid" ? formatUntil(v.until)
+    : v.kind === "done" ? t("value.done")
+    : v.kind === "pending" ? t("value.pending")
+    : v.kind === "missing" ? t("value.missing")
+    : t("value.expired", { date: isoToDots(v.on) });
+}
+
+interface CellProps { v: PaperValue; status: PaperStatus; corrected: boolean; handled?: string }
+
+/** One cell: an ok paper stays quiet; yellow and red get a tag with a glyph, never colour alone. */
+function Cell({ v, status, corrected, handled }: CellProps) {
+  const { t } = useTranslation("papers");
+  const text = useCellText()(v);
+  return (
+    <span className="pp-cell">
+      {status === "ok"
+        ? <span className="pp-ok"><i aria-hidden="true">{GLYPH.ok} </i>{text}</span>
+        : <span className={`tag ${TAG[status]}`} title={t(`status.${status}`)}><i aria-hidden="true">{GLYPH[status]} </i>{text}<span className="sr-only"> · {t(`status.${status}`)}</span></span>}
+      {v.kind === "valid" && v.conf !== undefined && !corrected && <small className="pp-ai">{t("matrix.aiRead", { conf: v.conf })}</small>}
+      {corrected && <small className="pp-ai">{t("matrix.corrected")}</small>}
+      {handled && <small className="pp-handled">→ {handled}</small>}
+    </span>
+  );
+}
+
+interface MatrixProps { data: PapersData; workers: WorkerPapers[]; home: Home; corrections: Record<string, string>; handled: Record<string, string> }
+
+function Matrix({ data, workers, home, corrections, handled }: MatrixProps) {
+  const { t } = useTranslation("papers");
+  const tx = useText();
+  const keys = data.papers.map((p) => p.key);
+  const cell = (w: WorkerPapers, k: PaperKey) => {
+    const v = w.papers[k];
+    return <Cell v={v} status={cellStatus(v, data.today, data.warnDays)} corrected={!!corrections[`S-${w.worker}-${k}`]} handled={handled[`${w.worker}:${k}`]} />;
+  };
+  const statusOf = (w: WorkerPapers) => worstStatus(keys.map((k) => cellStatus(w.papers[k], data.today, data.warnDays)));
+  return (
+    <div className="card pp-matrix">
+      <h3>{t("matrix.title")}</h3>
+      <p className="muted small">{t("matrix.lead", { date: isoToDots(data.today), days: data.warnDays })}</p>
+      <ul className="pp-legend" aria-label={t("matrix.legend")}>
+        {(["ok", "soon", "expired"] as PaperStatus[]).map((s) => (
+          <li key={s}><span className={s === "ok" ? "pp-ok" : `tag ${TAG[s]}`}><i aria-hidden="true">{GLYPH[s]} </i>{t(`status.${s}`)}</span></li>
+        ))}
+      </ul>
+
+      {/* Desktop and tablet: the worker × papers table. */}
+      <table className="pp-table" data-testid="matrix">
+        <thead>
+          <tr><th scope="col">{t("matrix.worker")}</th>{data.papers.map((p) => <th key={p.key} scope="col">{tx(p.label)}</th>)}</tr>
+        </thead>
+        <tbody>
+          {workers.map((w) => (
+            <tr key={w.worker} data-status={statusOf(w)}>
+              <th scope="row"><span className="pp-name">{personName(home, w.worker, tx)}</span><small className="muted">{siteLabel(home, w.site, tx)}</small></th>
+              {keys.map((k) => <td key={k}>{cell(w, k)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      {/* Phones: one card per worker. */}
+      <ul className="pp-cards" data-testid="matrix-cards">
+        {workers.map((w) => {
+          const s = statusOf(w);
+          return (
+            <li key={w.worker} className={`pp-card pp-${s}`} data-testid={`card-${w.worker}`}>
+              <div className="pp-card-head">
+                <div><strong>{personName(home, w.worker, tx)}</strong><small className="muted">{siteLabel(home, w.site, tx)}</small></div>
+                <span className={s === "ok" ? "tag ok" : `tag ${TAG[s]}`}><i aria-hidden="true">{GLYPH[s]} </i>{t(`status.${s}`)}</span>
+              </div>
+              <dl>
+                {data.papers.map((p) => (
+                  <div key={p.key} className="pp-row"><dt>{tx(p.label)}</dt><dd>{cell(w, p.key)}</dd></div>
+                ))}
+              </dl>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="muted small pp-note">{t("matrix.note")}</p>
+    </div>
+  );
+}
+
+const status = (d: Decisions, id: string) => (d[id]?.action === "confirmed" ? "accepted" : d[id]?.action === "rejected" ? "rejected" : null);
+
+function ScanRow({ s, home, paperLabel, decisions, corrected, decide }: { s: ScanItem; home: Home; paperLabel: string; decisions: Decisions; corrected?: string; decide: Decide }) {
+  const { t } = useTranslation("papers");
+  const tx = useText();
+  const [editing, setEditing] = useState(false);
+  const [value, setValue] = useState(s.until.length === 10 ? s.until : "");
+  const d = status(decisions, s.id);
+  const low = confidenceBand(s.conf) !== "high";
+  return (
+    <article className={`ai ${d ?? ""} ${low && !d ? "flag" : ""}`} data-testid={`scan-${s.id}`}>
+      <div className="ai-row pp-split">
+        <div className="ai-main">
+          <div className="ai-kind">{paperLabel}</div>
+          <div className="ai-line"><strong>{personName(home, s.worker, tx)}</strong> · {t("scan.read", { date: formatUntil(s.until) })}</div>
+          <p>{low ? t("scan.whyLow", { conf: s.conf }) : t("scan.whyHigh", { conf: s.conf })}</p>
+          {editing && !d && (
+            <form className="pp-fix" onSubmit={(e) => { e.preventDefault(); if (value) { decide(s.id, "rejected", { kind: "scan", corrected: value }); setEditing(false); } }}>
+              <label>{t("scan.newDate")}<input type="date" required value={value} onChange={(e) => setValue(e.target.value)} data-testid={`date-${s.id}`} /></label>
+              <div className="pp-fix-btns">
+                <Button type="submit" variant="primary">{t("scan.save")}</Button>
+                <Button onClick={() => setEditing(false)}>{t("scan.cancel")}</Button>
+              </div>
+            </form>
+          )}
+        </div>
+        <div className="ai-side">
+          <ConfidenceChip value={s.conf} />
+          <ConfidenceMeter value={s.conf} />
+          {!editing || d ? (
+            <DecisionButtons
+              decision={d}
+              labels={{ accept: t("scan.accept"), reject: t("scan.correct"), undo: t("common:template.undo"), accepted: t("scan.accepted"), rejected: t("scan.corrected", { date: corrected ? isoToDots(corrected) : "" }) }}
+              onAccept={() => decide(s.id, "confirmed", { kind: "scan" })}
+              onReject={() => setEditing(true)}
+              onUndo={() => decide(s.id, "undone", { kind: "scan" })}
+            />
+          ) : null}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Scans({ data, home, items, decisions, corrections, decide }: { data: PapersData; home: Home; items: ScanItem[]; decisions: Decisions; corrections: Record<string, string>; decide: Decide }) {
+  const { t } = useTranslation("papers");
+  const tx = useText();
+  const label = (k: PaperKey) => tx(data.papers.find((p) => p.key === k)!.label);
+  return (
+    <div className="card">
+      <h3>{t("scan.title")}</h3>
+      <p className="muted small">{t("scan.lead")}</p>
+      <div className="ai-list" data-testid="scans">
+        {items.map((s) => <ScanRow key={s.id} s={s} home={home} paperLabel={label(s.paper)} decisions={decisions} corrected={corrections[s.id]} decide={decide} />)}
+      </div>
+    </div>
+  );
+}
+
+function Warnings({ data, home, decisions, decide }: { data: PapersData; home: Home; decisions: Decisions; decide: Decide }) {
+  const { t } = useTranslation("papers");
+  const tx = useText();
+  return (
+    <div className="card">
+      <h3>{t("warn.title")}</h3>
+      <p className="muted small">{t("warn.lead")}</p>
+      <div className="ai-list" data-testid="warnings">
+        {data.warnings.map((w: PaperWarning) => {
+          const dec = decisions[w.id];
+          const choice = dec?.reason !== undefined ? w.actions[dec.reason] : undefined;
+          return (
+            <article key={w.id} className={`ai ${dec ? "accepted" : "flag"}`} data-testid={`warning-${w.id}`}>
+              <div className="ai-row pp-split">
+                <div className="ai-main">
+                  <div className="ai-kind">{t("warn.rule")} · {siteLabel(home, data.workers.find((x) => x.worker === w.worker)?.site ?? "", tx)}</div>
+                  <div className="ai-line"><strong>{tx(w.title)}</strong></div>
+                  <p>{t("warn.why", { reason: tx(w.reason) })}</p>
+                </div>
+                <div className="ai-side">
+                  {w.conf !== null ? (<><ConfidenceChip value={w.conf} /><ConfidenceMeter value={w.conf} label={t("warn.dateConf")} /></>) : <small>{t("warn.noScan")}</small>}
+                  <div className="ai-btns">
+                    {choice ? (
+                      <>
+                        <span className="tag approved">{t(`done.${choice}`)}</span>
+                        <Button variant="link" onClick={() => decide(w.id, "undone", { kind: "warning", choice })}>{t("common:template.undo")}</Button>
+                      </>
+                    ) : (
+                      w.actions.map((a, i) => (
+                        <Button key={a} variant={i === 0 ? "ok" : "default"} onClick={() => decide(w.id, "confirmed", { kind: "warning", choice: a }, i)}>
+                          <span>{t(`action.${a}`)}{i === 0 && <small className="pp-suggested"> · {t("warn.suggested")}</small>}</span>
+                        </Button>
+                      ))
+                    )}
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function Papers({ dto, home }: { dto: PapersDto; home: Home }) {
+  const { t, i18n } = useTranslation("papers");
+  const tx = useText();
+  const data = dto.data;
+  const { decisions, log, decide } = useDecisions<Meta>({ saved: dto.state, save: api.papers.save } as unknown as Persist<DecisionsState<Decision, LogEntry<Meta>>>);
+
+  const scans = scanItems(data.workers);
+  // The current correction of a scan is its newest "rejected" entry while the decision stands.
+  const corrections: Record<string, string> = {};
+  for (const s of scans) {
+    if (decisions[s.id]?.action !== "rejected") continue;
+    const e = log.find((x) => x.id === s.id && x.action === "rejected");
+    if (e?.meta.kind === "scan" && e.meta.corrected) corrections[s.id] = e.meta.corrected;
+  }
+  const workers = withCorrections(data.workers, corrections);
+  const handled: Record<string, string> = {};
+  for (const w of data.warnings) {
+    const r = decisions[w.id]?.reason;
+    if (r !== undefined && w.actions[r]) handled[`${w.worker}:${w.paper}`] = t(`done.${w.actions[r]}`);
+  }
+
+  const counts = countStatuses(workers, data.today, data.warnDays);
+  const openWarnings = data.warnings.filter((w) => !decisions[w.id]).length;
+  const openScans = scans.filter((s) => !decisions[s.id]).length;
+  const open = openWarnings + openScans;
+  const kpis = (
+    <KpiTiles
+      items={[
+        { label: t("kpi.workers"), value: workers.length },
+        { label: t("kpi.soon", { days: data.warnDays }), value: counts.soon, tone: counts.soon ? "warn" : "good" },
+        { label: t("kpi.expired"), value: counts.expired, tone: counts.expired ? "warn" : "good" },
+        { label: t("kpi.open"), value: open, tone: open ? "ai" : "good", delta: { value: t("kpi.openSplit", { w: openWarnings, s: openScans }), vs: "" } },
+      ]}
+    />
+  );
+
+  const locale = localeOf(i18n.language);
+  const paperLabel = (k: PaperKey) => tx(data.papers.find((p) => p.key === k)!.label);
+  const rows: AuditRow[] = log.map((e: LogEntry<Meta>, i) => {
+    const scan = scans.find((s) => s.id === e.id);
+    const warning = data.warnings.find((w) => w.id === e.id);
+    const who = scan?.worker ?? warning?.worker;
+    const paper = scan?.paper ?? warning?.paper;
+    const label =
+      e.action === "undone" ? t("log.undone")
+      : e.meta.kind === "warning" ? t(`done.${e.meta.choice}`)
+      : e.action === "confirmed" ? t("log.scanOk")
+      : t("log.scanFix");
+    return {
+      key: `${e.at.getTime()}-${i}`,
+      time: e.at.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }),
+      action: e.action,
+      actionLabel: label,
+      tone: e.action === "undone" ? "" : e.meta.kind === "warning" ? "warn" : undefined,
+      title: who ? personName(home, who, tx) : e.id,
+      subject: paper ? paperLabel(paper) : undefined,
+      change: e.meta.kind === "scan" && e.meta.corrected && scan ? `${formatUntil(scan.until)} → ${isoToDots(e.meta.corrected)}` : undefined,
+      by: t("log.office"),
+    };
+  });
+
+  const steps = [
+    {
+      label: t("steps.matrix"),
+      render: () => (
+        <>
+          <ResponsibleAiNote small>{t("guard")}</ResponsibleAiNote>
+          <p className="pp-banner" role="note">{t("banner")}</p>
+          {kpis}
+          <Matrix data={data} workers={workers} home={home} corrections={corrections} handled={handled} />
+          <StepActions />
+        </>
+      ),
+    },
+    { label: t("steps.scan"), render: () => (<>{kpis}<Scans data={data} home={home} items={scans} decisions={decisions} corrections={corrections} decide={decide} /><StepActions /></>) },
+    {
+      label: t("steps.warnings"),
+      render: () => (
+        <>
+          {kpis}
+          <Warnings data={data} home={home} decisions={decisions} decide={decide} />
+          <AuditLog rows={rows} title={t("log.title")} lead={t("log.lead")} empty={t("log.empty")} />
+          <StepActions />
+        </>
+      ),
+    },
+  ];
+  return <ModulePage slug="papers" lead={t("lead")} steps={steps} />;
+}
+
+export default function PapersScreen() {
+  return moduleRoutes(
+    "papers",
+    <ApiScreen load={api.papers.get}>{(dto) => <ApiScreen load={api.home.get}>{(home) => <Papers dto={dto} home={home.data} />}</ApiScreen>}</ApiScreen>,
+  );
 }

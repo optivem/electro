@@ -1,2 +1,56 @@
 /* Styles of the papers screen only; shared parts are in src/styles/. */
-[data-plan="papers"] { max-width: 760px; }
+.pp-banner { background: var(--t-warn-bg); color: var(--t-warn); border-radius: var(--t-radius-card); padding: 8px 12px; font-size: 14px; margin: 0 0 16px; overflow-wrap: anywhere; }
+
+.pp-legend { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; }
+.pp-ok { color: var(--t-muted); white-space: nowrap; }
+.pp-ok i { color: var(--t-success); font-style: normal; }
+.pp-cell .tag i, .pp-legend .tag i, .pp-card-head .tag i { font-style: normal; }
+/* The glyph replaces the shared colour dot, so the status never rests on colour alone. */
+.pp-cell .tag::before, .pp-legend .tag::before, .pp-card-head .tag::before { display: none; }
+.pp-cell .tag { gap: 3px; white-space: nowrap; overflow-wrap: normal; }
+.pp-table .pp-cell .tag { white-space: normal; }
+.pp-cell { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.pp-ai { color: var(--t-info); font-size: 11px; line-height: 1.3; }
+.pp-handled { color: var(--t-success); font-size: 12px; font-weight: 600; line-height: 1.3; }
+.pp-note { margin: 12px 0 0; }
+
+/* The worker × papers table when the card is wide enough; one card per worker below. */
+.pp-table { table-layout: fixed; }
+.pp-matrix { container-type: inline-size; }
+.pp-table th { white-space: normal; overflow-wrap: break-word; hyphens: auto; vertical-align: bottom; letter-spacing: 0; font-size: 11px; }
+.pp-table th:first-child { width: 16%; }
+.pp-table tbody th { text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--t-ink); vertical-align: top; border-bottom: 1px solid var(--t-border); padding: 8px; }
+.pp-table tbody tr:last-child th { border-bottom: 0; }
+.pp-table td { vertical-align: top; overflow-wrap: anywhere; }
+.pp-name { display: block; font-weight: 600; }
+.pp-table small, .pp-card-head small { display: block; font-weight: 400; }
+.pp-cards { display: none; list-style: none; margin: 0; padding: 0; }
+
+@container (max-width: 760px) {
+  .pp-table { display: none; }
+  .pp-cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; }
+}
+.pp-card { border: 1px solid var(--t-border); border-left: 4px solid var(--t-success); border-radius: var(--t-radius-card); padding: 10px 12px; background: var(--t-surface); }
+.pp-card.pp-soon { border-left-color: var(--t-warn); }
+.pp-card.pp-expired { border-left-color: var(--t-danger); }
+.pp-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px 12px; margin-bottom: 6px; }
+.pp-card-head > div { min-width: 0; }
+.pp-card dl { margin: 0; }
+.pp-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: 4px 12px; padding: 6px 0; border-top: 1px solid var(--t-border); font-size: 14px; }
+.pp-row dt { color: var(--t-muted); min-width: 0; overflow-wrap: anywhere; }
+.pp-row dd { margin: 0; min-width: 0; justify-self: end; text-align: right; }
+.pp-row .pp-cell { align-items: flex-end; }
+
+/* Scan dates and warnings: the side column goes under the text on phones. */
+.pp-split .ai-side { width: 240px; }
+.ai-side .pp-suggested { color: inherit; font-size: inherit; font-weight: 400; }
+.pp-fix { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin-top: 10px; }
+.pp-fix label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--t-ink); min-width: 0; }
+.pp-fix input { min-height: var(--t-tap); padding: 0 10px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); font: inherit; max-width: 100%; }
+.pp-fix-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) {
+  .pp-split { flex-direction: column; }
+  .pp-split .ai-side { width: 100%; text-align: left; align-items: stretch; }
+  .pp-split .ai-btns { justify-content: flex-start; }
+  .pp-split .ai-btns .btn:not(.link) { flex: 1 1 100%; }
+}

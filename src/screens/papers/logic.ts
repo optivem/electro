@@ -1,4 +1,67 @@
 // Pure rules of this screen, kept out of the components so they can be read and tested on their own.
+import type { PaperKey, PaperValue, WorkerPapers } from "./data";
+
 export type PaperStatus = "ok" | "soon" | "expired";
-/** A paper warns 30 days before it expires and is red once expired or missing (null). */
-export const paperStatus = (daysLeft: number | null): PaperStatus => (daysLeft === null || daysLeft < 0 ? "expired" : daysLeft <= 30 ? "soon" : "ok");
+
+/** A paper warns `warnDays` days before it expires and is red once expired or missing (null). */
+export const paperStatus = (daysLeft: number | null, warnDays = 30): PaperStatus =>
+  daysLeft === null || daysLeft < 0 ? "expired" : daysLeft <= warnDays ? "soon" : "ok";
+
+/** An expiry written as a year or a month counts from its first day, so the warning comes early rather than late. */
+export const expiryDate = (until: string) => {
+  const [y, m = "01", d = "01"] = until.split("-");
+  return `${y}-${m}-${d}`;
+};
+
+/** Whole days from `from` to `to` (both ISO dates). */
+export const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
+
+/** Status of one cell of the matrix: a registration in progress is yellow, missing or expired is red. */
+export function cellStatus(v: PaperValue, today: string, warnDays: number): PaperStatus {
+  switch (v.kind) {
+    case "valid": return paperStatus(daysBetween(today, expiryDate(v.until)), warnDays);
+    case "done": return "ok";
+    case "pending": return "soon";
+    case "missing": return "expired";
+    case "expired": return "expired";
+  }
+}
+
+const RANK: Record<PaperStatus, number> = { ok: 0, soon: 1, expired: 2 };
+export const worstStatus = (list: PaperStatus[]): PaperStatus => list.reduce<PaperStatus>((a, b) => (RANK[b] > RANK[a] ? b : a), "ok");
+
+/** "2031" -> "2031", "2027-08" -> "08/2027", "2026-12-12" -> "12.12.2026". */
+export const formatUntil = (until: string) => {
+  const [y, m, d] = until.split("-");
+  return d ? `${d}.${m}.${y}` : m ? `${m}/${y}` : y;
+};
+
+/** A date the AI read from a scan; the office accepts it or corrects it. */
+export interface ScanItem { id: string; worker: WorkerPapers["worker"]; paper: PaperKey; until: string; conf: number }
+
+export const scanId = (worker: string, paper: PaperKey) => `S-${worker}-${paper}`;
+
+export const scanItems = (workers: WorkerPapers[]): ScanItem[] =>
+  workers.flatMap((w) =>
+    (Object.entries(w.papers) as [PaperKey, PaperValue][]).flatMap(([paper, v]) =>
+      v.kind === "valid" && v.conf !== undefined ? [{ id: scanId(w.worker, paper), worker: w.worker, paper, until: v.until, conf: v.conf }] : [],
+    ),
+  );
+
+/** The matrix with the office's corrected dates (scan id -> ISO date) in place of what the AI read. */
+export const withCorrections = (workers: WorkerPapers[], corrections: Record<string, string>): WorkerPapers[] =>
+  workers.map((w) => ({
+    ...w,
+    papers: Object.fromEntries(
+      (Object.entries(w.papers) as [PaperKey, PaperValue][]).map(([paper, v]) => {
+        const fixed = corrections[scanId(w.worker, paper)];
+        return [paper, fixed && v.kind === "valid" ? { kind: "valid", until: fixed } : v];
+      }),
+    ) as Record<PaperKey, PaperValue>,
+  }));
+
+/** How many cells are yellow and red. */
+export function countStatuses(workers: WorkerPapers[], today: string, warnDays: number) {
+  const all = workers.flatMap((w) => Object.values(w.papers).map((v) => cellStatus(v, today, warnDays)));
+  return { soon: all.filter((s) => s === "soon").length, expired: all.filter((s) => s === "expired").length };
+}

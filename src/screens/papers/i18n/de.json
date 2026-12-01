@@ -1,10 +1,91 @@
 {
-  "lead": "Die Unterlagen jedes Arbeiters und ihre Fristen an einem Ort.",
+  "lead": "Wer darf in Deutschland arbeiten und bis wann. Die KI liest gescannte Dokumente und trägt die Daten mit Konfidenz ein; Regeln warnen 30 Tage vor Ablauf. Das Büro entscheidet, wer reist.",
   "guard": "Die KI liest Daten und warnt; wer reist, entscheidet ein Mensch. Die Liste ist ein Beispiel, keine Rechtsberatung.",
+  "banner": "Die genaue Liste der Unterlagen für Arbeiter aus Serbien in Deutschland ist mit der Firma zu prüfen; die Spalten sind ein Beispiel. Keine Rechtsberatung.",
   "plan": {
     "matrix": "Tabelle Arbeiter × Unterlagen: Pass, Visum, Versicherungsbescheinigung, Anmeldung, Unterweisung, Arztbescheinigung",
     "expiry": "Warnung 30 Tage vor Ablauf, rot bei fehlend oder abgelaufen",
     "scan": "Die KI liest Daten aus Scans, mit Konfidenz",
     "actions": "Aktionen: Verlängerung starten, Ersatz planen, von der Baustelle abziehen"
+  },
+  "steps": {
+    "matrix": "Unterlagen-Tabelle",
+    "scan": "Daten aus Scans",
+    "warnings": "Warnungen und Protokoll"
+  },
+  "kpi": {
+    "workers": "Arbeiter in Deutschland",
+    "soon": "Läuft in {{days}} Tagen ab oder in Bearbeitung",
+    "expired": "Fehlt oder abgelaufen",
+    "open": "Wartet auf Entscheidung",
+    "openSplit": "{{w}} Warnungen · {{s}} Daten"
+  },
+  "status": {
+    "ok": "In Ordnung",
+    "soon": "Läuft bald ab",
+    "expired": "Fehlt oder abgelaufen"
+  },
+  "value": {
+    "done": "ja",
+    "pending": "läuft",
+    "missing": "fehlt",
+    "expired": "abgelaufen {{date}}"
+  },
+  "matrix": {
+    "title": "Arbeiter und Unterlagen",
+    "lead": "Stand {{date}}. Gelb: läuft in {{days}} Tagen ab oder ist in Bearbeitung. Rot: fehlt oder abgelaufen.",
+    "legend": "Legende",
+    "worker": "Arbeiter",
+    "aiRead": "KI aus Scan · {{conf}} %",
+    "corrected": "vom Büro korrigiert",
+    "note": "Steht auf dem Dokument nur Monat oder Jahr, zählt die Frist ab dem ersten Tag, damit die Warnung rechtzeitig kommt."
+  },
+  "scan": {
+    "title": "Daten, die die KI aus Scans gelesen hat",
+    "lead": "Jedes Datum hat eine Konfidenz. Unter 90 % sieht das Büro den Scan vor der Bestätigung an; ein korrigiertes Datum gilt sofort in der Tabelle.",
+    "read": "gelesen: {{date}}",
+    "whyHigh": "Das Datum ist im Scan gut lesbar (Konfidenz {{conf}} %).",
+    "whyLow": "Der Scan ist unscharf oder ein Teil des Datums liegt unter einem Stempel (Konfidenz {{conf}} %). Scan prüfen.",
+    "accept": "Datum übernehmen",
+    "correct": "Korrigieren",
+    "accepted": "Datum bestätigt",
+    "corrected": "Korrigiert: {{date}}",
+    "newDate": "Richtiges Datum laut Dokument",
+    "save": "Speichern",
+    "cancel": "Abbrechen"
+  },
+  "warn": {
+    "title": "Warnungen",
+    "lead": "Die Regel warnt, die KI schlägt eine Aktion vor, das Büro wählt. Die KI entscheidet nie, wer reist.",
+    "rule": "Regel",
+    "why": "Warum: {{reason}}",
+    "suggested": "Vorschlag",
+    "dateConf": "Datum aus Scan",
+    "noScan": "Regel laut Tabelle, ohne Scan"
+  },
+  "action": {
+    "renew": "Verlängerung starten",
+    "replace": "Ersatz planen",
+    "obtain": "Dringend beschaffen",
+    "pull": "Von der Baustelle abziehen",
+    "schedule": "Auffrischung planen",
+    "later": "Später"
+  },
+  "done": {
+    "renew": "Verlängerung gestartet",
+    "replace": "Ersatz wird geplant",
+    "obtain": "Bescheinigung wird beschafft",
+    "pull": "Von der Baustelle abgezogen",
+    "schedule": "Auffrischung geplant",
+    "later": "Verschoben"
+  },
+  "log": {
+    "title": "Entscheidungsprotokoll",
+    "lead": "Jede Bestätigung, Datumskorrektur und gewählte Aktion mit Uhrzeit und wer entschieden hat. Neueste zuerst.",
+    "empty": "Noch keine Entscheidungen.",
+    "office": "Büro",
+    "scanOk": "Datum bestätigt",
+    "scanFix": "Datum korrigiert",
+    "undone": "Rückgängig gemacht"
   }
 }
