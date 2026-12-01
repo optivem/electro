@@ -32,3 +32,7 @@ export function closureText(c: ClosureDraft, defects: Defect[], docName: string,
 /** A closure message is drafted once at least one point of its list is closed. */
 export const hasDraft = (c: ClosureDraft, defects: Defect[], closed: (d: Defect) => boolean) =>
   defects.some((d) => d.list === c.list && closed(d));
+
+/** What a pin on the plan shows: open, in progress (the closing photo is attached, not yet closed) or closed. */
+export type PinStatus = "open" | "progress" | "closed";
+export const pinStatus = (closed: boolean, hasPhoto: boolean): PinStatus => (closed ? "closed" : hasPhoto ? "progress" : "open");

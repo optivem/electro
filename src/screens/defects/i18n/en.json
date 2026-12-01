@@ -2,10 +2,13 @@
   "lead": "The German site supervisor sends a defect list (Mängelliste). The AI translates it and splits it by foreman. The electrician closes a defect with a photo from the phone, and the AI writes the confirmation in German. The office decides what goes to the site supervisor.",
   "guard": "The AI translates and drafts the text; the office decides what goes to the site supervisor. The AI sends and signs nothing: the office sends from its own mail and marks it as sent here.",
   "plan": {
-    "list": "German defect list, translated into Serbian",
-    "split": "Split by foreman and site",
-    "photo": "Closing with a photo of the finished work",
-    "closure": "AI draft of the German message to the site supervisor; the office sends it"
+    "title": "Floor plan with defects",
+    "lead": "An invented floor plan per site. Each pin is one defect; tap a pin to open it. Demo plan, not to scale.",
+    "site": "Site",
+    "legend": "Legend",
+    "hint": "Tap a pin to see the defect.",
+    "before": "Before (when found)",
+    "after": "After (closing photo)"
   },
   "steps": {
     "list": "List and translation",
@@ -79,7 +82,20 @@
     "close": "Defect closed",
     "sent": "Marked as sent to the site supervisor",
     "edited": "Changed and approved",
-    "draft": { "confirmed": "Draft approved", "rejected": "Draft rejected" },
+    "draft": {
+      "confirmed": "Draft approved",
+      "rejected": "Draft rejected"
+    },
     "undone": "Undone"
+  },
+  "view": {
+    "label": "View",
+    "list": "List",
+    "plan": "Plan"
+  },
+  "pin": {
+    "open": "open",
+    "progress": "in progress (photo attached)",
+    "closed": "closed"
   }
 }

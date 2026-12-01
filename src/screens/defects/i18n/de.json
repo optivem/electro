@@ -2,10 +2,13 @@
   "lead": "Die deutsche Bauleitung schickt eine Mängelliste. Die KI übersetzt sie und teilt sie nach Vorarbeitern auf. Der Elektriker schließt einen Mangel mit einem Foto vom Handy ab, die KI schreibt die Bestätigung auf Deutsch. Das Büro entscheidet, was an die Bauleitung geht.",
   "guard": "Die KI übersetzt und entwirft den Text; das Büro entscheidet, was an die Bauleitung geht. Die KI sendet und unterschreibt nichts: das Büro verschickt aus der eigenen Post und markiert hier als gesendet.",
   "plan": {
-    "list": "Deutsche Mängelliste, ins Serbische übersetzt",
-    "split": "Aufteilung nach Vorarbeitern und Baustellen",
-    "photo": "Abschluss mit Foto der erledigten Arbeit",
-    "closure": "KI-Entwurf der deutschen Nachricht an die Bauleitung; das Büro verschickt sie"
+    "title": "Grundriss mit Mängeln",
+    "lead": "Ein erfundener Grundriss je Baustelle. Jede Markierung ist ein Mangel; tippen, um ihn zu öffnen. Demo-Plan, nicht maßstäblich.",
+    "site": "Baustelle",
+    "legend": "Legende",
+    "hint": "Markierung antippen, um den Mangel zu sehen.",
+    "before": "Vorher (bei Feststellung)",
+    "after": "Nachher (Abschlussfoto)"
   },
   "steps": {
     "list": "Liste und Übersetzung",
@@ -79,7 +82,20 @@
     "close": "Mangel abgeschlossen",
     "sent": "Als an die Bauleitung gesendet markiert",
     "edited": "Geändert und freigegeben",
-    "draft": { "confirmed": "Entwurf freigegeben", "rejected": "Entwurf abgelehnt" },
+    "draft": {
+      "confirmed": "Entwurf freigegeben",
+      "rejected": "Entwurf abgelehnt"
+    },
     "undone": "Zurückgenommen"
+  },
+  "view": {
+    "label": "Ansicht",
+    "list": "Liste",
+    "plan": "Plan"
+  },
+  "pin": {
+    "open": "offen",
+    "progress": "in Arbeit (Foto angehängt)",
+    "closed": "erledigt"
   }
 }

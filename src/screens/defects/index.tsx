@@ -17,7 +17,8 @@ import { RoleNote, useGate } from "@/module-template/RoleNote";
 import { langOf, localeOf } from "@/i18n";
 import type { DefectsDto, HomeDto, Text } from "@/lib/contracts";
 import type { ClosureDraft, Defect, DefectsData } from "./data";
-import { CHECK_BELOW, canClose, closureText, hasDraft, isClosed, splitByOwner } from "./logic";
+import type { SiteId } from "@/screens/home/data";
+import { CHECK_BELOW, canClose, closureText, hasDraft, isClosed, pinStatus, splitByOwner, type PinStatus } from "./logic";
 import "./style.css";
 
 /** `photo`: a foreman attached the closing photo; `close`: the defect is closed; `draft`: the office on the AI's closure message; `sent`: the office marked it sent. */
@@ -147,10 +148,48 @@ function List({ data, home, d, who, setWho }: { data: DefectsData; home: Home; d
   );
 }
 
-function Close({ data, home, d, decisions, decide, who, setWho }: { data: DefectsData; home: Home; d: Derived; decisions: Decisions; decide: Decide; who: Who; setWho: (w: Who) => void }) {
+type Gate = ReturnType<typeof useGate>;
+
+function DefectCard({ x, home, d, decisions, decide, gate }: { x: Defect; home: Home; d: Derived; decisions: Decisions; decide: Decide; gate: Gate }) {
   const { t } = useTranslation("defects");
   const { tx, lang } = useTx();
   const name = useOwnerName(home);
+  const p = d.photo(x);
+  const closed = d.closed(x);
+  const closedHere = decisions[closeId(x.id)]?.action === "confirmed";
+  const picked = !x.photo && decisions[photoId(x.id)]?.action === "confirmed";
+  const meta = (kind: Meta["kind"]): Meta => ({ kind, ref: x.id });
+  return (
+    <article className={`df-card ${closed ? "done" : ""}`} data-testid={`defect-${x.id}`}>
+      <div className="df-card-text">
+        <div className="ai-kind">{x.id} · {name(x.owner)}</div>
+        <p className="df-main">{x[lang]}</p>
+        <p className="muted small" lang={lang === "de" ? "sr" : "de"}>{lang === "de" ? x.sr : x.de}</p>
+        <StatusTag d={d} defect={x} />
+      </div>
+      <div className="df-card-side">
+        <div className={`df-photo ${p ? "" : "empty"}`} aria-label={p ? t("status.photo", { caption: tx(p) }) : t("close.noPhoto")}>
+          {p ? tx(p) : t("close.noPhoto")}
+        </div>
+        <div className="df-btns">
+          {closed ? (
+            closedHere && <Button variant="link" disabled={!gate.ok} onClick={() => decide(closeId(x.id), "undone", meta("close"))}>{t("close.reopen")}</Button>
+          ) : (
+            <>
+              {!p && <Button data-testid={`photo-${x.id}`} onClick={() => decide(photoId(x.id), "confirmed", meta("photo"))}>{t("close.pick")}</Button>}
+              {picked && <Button variant="link" onClick={() => decide(photoId(x.id), "undone", meta("photo"))}>{t("close.removePhoto")}</Button>}
+              <Button variant="ok" data-testid={`close-${x.id}`} disabled={!gate.ok || !canClose(p ? 1 : 0)} onClick={() => decide(closeId(x.id), "confirmed", meta("close"))}>{t("close.close")}</Button>
+            </>
+          )}
+        </div>
+        {!closed && !p && <small className="muted">{t("close.needPhoto")}</small>}
+      </div>
+    </article>
+  );
+}
+
+function Close({ data, home, d, decisions, decide, who, setWho }: { data: DefectsData; home: Home; d: Derived; decisions: Decisions; decide: Decide; who: Who; setWho: (w: Who) => void }) {
+  const { t } = useTranslation("defects");
   const items = data.defects.filter((x) => who === "all" || x.owner === who);
   const gate = useGate("close-defect");
   return (
@@ -160,42 +199,103 @@ function Close({ data, home, d, decisions, decide, who, setWho }: { data: Defect
       <RoleNote action="close-defect" />
       <Filter data={data} home={home} d={d} who={who} setWho={setWho} />
       <div className="df-cards">
-        {items.map((x) => {
-          const p = d.photo(x);
-          const closed = d.closed(x);
-          const closedHere = decisions[closeId(x.id)]?.action === "confirmed";
-          const picked = !x.photo && decisions[photoId(x.id)]?.action === "confirmed";
-          const meta = (kind: Meta["kind"]): Meta => ({ kind, ref: x.id });
-          return (
-            <article key={x.id} className={`df-card ${closed ? "done" : ""}`} data-testid={`defect-${x.id}`}>
-              <div className="df-card-text">
-                <div className="ai-kind">{x.id} · {name(x.owner)}</div>
-                <p className="df-main">{x[lang]}</p>
-                <p className="muted small" lang={lang === "de" ? "sr" : "de"}>{lang === "de" ? x.sr : x.de}</p>
-                <StatusTag d={d} defect={x} />
-              </div>
-              <div className="df-card-side">
-                <div className={`df-photo ${p ? "" : "empty"}`} aria-label={p ? t("status.photo", { caption: tx(p) }) : t("close.noPhoto")}>
-                  {p ? tx(p) : t("close.noPhoto")}
-                </div>
-                <div className="df-btns">
-                  {closed ? (
-                    closedHere && <Button variant="link" disabled={!gate.ok} onClick={() => decide(closeId(x.id), "undone", meta("close"))}>{t("close.reopen")}</Button>
-                  ) : (
-                    <>
-                      {!p && <Button data-testid={`photo-${x.id}`} onClick={() => decide(photoId(x.id), "confirmed", meta("photo"))}>{t("close.pick")}</Button>}
-                      {picked && <Button variant="link" onClick={() => decide(photoId(x.id), "undone", meta("photo"))}>{t("close.removePhoto")}</Button>}
-                      <Button variant="ok" data-testid={`close-${x.id}`} disabled={!gate.ok || !canClose(p ? 1 : 0)} onClick={() => decide(closeId(x.id), "confirmed", meta("close"))}>{t("close.close")}</Button>
-                    </>
-                  )}
-                </div>
-                {!closed && !p && <small className="muted">{t("close.needPhoto")}</small>}
-              </div>
-            </article>
-          );
-        })}
+        {items.map((x) => <DefectCard key={x.id} x={x} home={home} d={d} decisions={decisions} decide={decide} gate={gate} />)}
       </div>
     </div>
+  );
+}
+
+const GLYPH: Record<PinStatus, string> = { open: "!", progress: "…", closed: "✓" };
+const STATUSES: PinStatus[] = ["open", "progress", "closed"];
+
+/** Invented floor plan of a site with one pin per defect; a tap on a pin opens the defect's detail below. */
+function Plan({ data, home, d, decisions, decide }: { data: DefectsData; home: Home; d: Derived; decisions: Decisions; decide: Decide }) {
+  const { t } = useTranslation("defects");
+  const { tx } = useTx();
+  const gate = useGate("close-defect");
+  const sites = Object.keys(data.plans) as SiteId[];
+  const [site, setSite] = useState<SiteId>(sites[0]);
+  const [sel, setSel] = useState<string | null>(null);
+  const plan = data.plans[site]!;
+  const pins = data.defects.filter((x) => x.site === site);
+  const picked = pins.find((x) => x.id === sel) ?? null;
+  const st = (x: Defect) => pinStatus(d.closed(x), !!d.photo(x));
+  const city = (id: SiteId) => { const s = home.sites.find((x) => x.id === id); return `${id} ${s ? tx(s.city) : ""}`.trim(); };
+  const after = picked ? d.photo(picked) : null;
+  return (
+    <div className="card" data-testid="plan">
+      <h3>{t("plan.title")}</h3>
+      <p className="muted small">{t("plan.lead")}</p>
+      <RoleNote action="close-defect" />
+      <div className="df-filter" role="group" aria-label={t("plan.site")}>
+        {sites.map((s) => (
+          <button key={s} type="button" aria-pressed={site === s} data-testid={`plan-site-${s}`} onClick={() => { setSite(s); setSel(null); }}>{city(s)}</button>
+        ))}
+      </div>
+      <p className="small"><b>{tx(plan.title)}</b></p>
+      <div className="df-plan" data-testid="plan-canvas">
+        <svg viewBox="0 0 300 200" role="img" aria-label={tx(plan.title)} preserveAspectRatio="xMidYMid meet">
+          <rect x="2" y="2" width="296" height="196" className="df-wall" />
+          {plan.rooms.map((r, i) => (
+            <g key={i}>
+              <rect x={r.x} y={r.y} width={r.w} height={r.h} className="df-room" />
+              <text x={r.x + r.w / 2} y={r.y + r.h - 6} textAnchor="middle" className="df-room-label">{tx(r.label)}</text>
+            </g>
+          ))}
+        </svg>
+        {pins.map((x) => (
+          <button
+            key={x.id}
+            type="button"
+            className={`df-pin ${st(x)}${sel === x.id ? " sel" : ""}`}
+            style={{ left: `${x.pin.x}%`, top: `${x.pin.y}%` }}
+            aria-pressed={sel === x.id}
+            aria-label={`${x.id}: ${t(`pin.${st(x)}`)}`}
+            data-testid={`pin-${x.id}`}
+            onClick={() => setSel(sel === x.id ? null : x.id)}
+          >
+            <span className="df-pin-dot" aria-hidden="true">{GLYPH[st(x)]}</span>
+          </button>
+        ))}
+      </div>
+      <ul className="df-legend" data-testid="plan-legend" aria-label={t("plan.legend")}>
+        {STATUSES.map((k) => (
+          <li key={k}><span className={`df-pin-dot ${k}`} aria-hidden="true">{GLYPH[k]}</span> {t(`pin.${k}`)} <b>{pins.filter((x) => st(x) === k).length}</b></li>
+        ))}
+      </ul>
+      {picked ? (
+        <div className="df-detail" data-testid="plan-detail">
+          <DefectCard x={picked} home={home} d={d} decisions={decisions} decide={decide} gate={gate} />
+          {d.closed(picked) && (
+            <div className="df-ba" data-testid="before-after">
+              <figure>
+                <div className="df-photo"><span>{tx(picked.before)}</span></div>
+                <figcaption><b>{t("plan.before")}</b></figcaption>
+              </figure>
+              <figure>
+                <div className="df-photo"><span>{after ? tx(after) : ""}</span></div>
+                <figcaption><b>{t("plan.after")}</b></figcaption>
+              </figure>
+            </div>
+          )}
+        </div>
+      ) : <p className="muted small">{t("plan.hint")}</p>}
+    </div>
+  );
+}
+
+function ListOrPlan({ data, home, d, decisions, decide, who, setWho }: { data: DefectsData; home: Home; d: Derived; decisions: Decisions; decide: Decide; who: Who; setWho: (w: Who) => void }) {
+  const { t } = useTranslation("defects");
+  const [view, setView] = useState<"list" | "plan">("list");
+  return (
+    <>
+      <div className="df-filter" role="group" aria-label={t("view.label")}>
+        {(["list", "plan"] as const).map((v) => (
+          <button key={v} type="button" aria-pressed={view === v} data-testid={`view-${v}`} onClick={() => setView(v)}>{t(`view.${v}`)}</button>
+        ))}
+      </div>
+      {view === "list" ? <List data={data} home={home} d={d} who={who} setWho={setWho} /> : <Plan data={data} home={home} d={d} decisions={decisions} decide={decide} />}
+    </>
   );
 }
 
@@ -303,7 +403,7 @@ function DefectsPage({ dto, home }: { dto: DefectsDto; home: Home }) {
   const kpis = <Kpis data={data} d={d} />;
 
   const steps = [
-    { label: t("steps.list"), render: () => (<>{kpis}<List data={data} home={home} d={d} who={who} setWho={setWho} />{audit}<StepActions /></>) },
+    { label: t("steps.list"), render: () => (<>{kpis}<ListOrPlan data={data} home={home} d={d} decisions={decisions} decide={decide} who={who} setWho={setWho} />{audit}<StepActions /></>) },
     { label: t("steps.close"), render: () => (<>{kpis}<Close data={data} home={home} d={d} decisions={decisions} decide={decide} who={who} setWho={setWho} />{audit}<StepActions /></>) },
     { label: t("steps.send"), render: () => (<>{kpis}<ResponsibleAiNote small>{t("guard")}</ResponsibleAiNote><Drafts d={d} decisions={decisions} decide={decide} />{audit}<StepActions /></>) },
   ];

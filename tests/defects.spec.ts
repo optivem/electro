@@ -69,3 +69,54 @@ test('/defects: the office edits, approves and marks the closure message sent; t
   await expect(page.locator('.audit li')).toHaveCount(2);
   expect(errors).toEqual([]);
 });
+
+test('/defects: the plan shows a pin per defect with a legend; a pin opens the detail; closed ones show before and after', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/defects?lang=en&theme=light#step-1');
+  await page.getByTestId('view-plan').click();
+  const plan = page.getByTestId('plan');
+  await expect(plan).toBeVisible();
+  await expect(page.getByTestId('list')).toHaveCount(0);
+  await expect(plan.locator('svg')).toBeVisible();
+  // Site P1 first: two open pins, a legend with the three states.
+  await expect(plan.locator('.df-pin')).toHaveCount(2);
+  await expect(page.getByTestId('plan-legend')).toContainText('open');
+  await expect(page.getByTestId('plan-legend')).toContainText('in progress');
+  await expect(page.getByTestId('plan-legend')).toContainText('closed');
+  const box = await page.getByTestId('pin-M-4.1').boundingBox();
+  expect(box!.width).toBeGreaterThanOrEqual(40);
+  expect(box!.height).toBeGreaterThanOrEqual(40);
+  await expectNoHorizontalScroll(page);
+
+  // Attaching the photo turns the pin into "in progress"; closing it into "closed".
+  await page.getByTestId('pin-M-4.1').click();
+  const detail = page.getByTestId('plan-detail');
+  await expect(detail).toContainText('Cable tray on the 4th floor');
+  await expect(page.getByTestId('before-after')).toHaveCount(0);
+  await detail.getByTestId('photo-M-4.1').click();
+  await expect(page.getByTestId('pin-M-4.1')).toHaveAttribute('aria-label', /in progress/);
+  await detail.getByTestId('close-M-4.1').click();
+  await expect(page.getByTestId('pin-M-4.1')).toHaveAttribute('aria-label', /closed/);
+  const ba = page.getByTestId('before-after');
+  await expect(ba).toBeVisible();
+  const figs = ba.locator('figure');
+  await expect(figs).toHaveCount(2);
+  const a = await figs.nth(0).boundingBox();
+  const b = await figs.nth(1).boundingBox();
+  expect(b!.y).toBeGreaterThan(a!.y + a!.height - 1); // stacked at 360px
+  await expectNoHorizontalScroll(page);
+
+  // Site P2 has a closed defect from the start: before and after side by side on a wider screen.
+  await page.setViewportSize({ width: 768, height: 900 });
+  await plan.getByTestId('plan-site-P2').click();
+  await expect(plan.locator('.df-pin')).toHaveCount(3);
+  await page.getByTestId('pin-M-7.1').click();
+  const ba2 = page.getByTestId('before-after');
+  const f2 = ba2.locator('figure');
+  const c = await f2.nth(0).boundingBox();
+  const e = await f2.nth(1).boundingBox();
+  expect(Math.abs(c!.y - e!.y)).toBeLessThan(2);
+  await expectNoHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});
