@@ -29,7 +29,9 @@
   "status": {
     "open": "offen",
     "closed": "erledigt",
-    "photo": "Foto: {{caption}}"
+    "photo": "Foto: {{caption}}",
+    "enlarge": "Foto vergrößern: {{caption}}",
+    "closePhoto": "Foto schließen"
   },
   "list": {
     "title": "Mängelliste: Original und Übersetzung",

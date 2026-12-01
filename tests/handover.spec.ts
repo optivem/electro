@@ -87,3 +87,24 @@ test('/handover: the project lead approves the draft, then customer and project 
 
   expect(errors, 'console errors').toEqual([]);
 });
+
+test('/handover: on the phone the draft decision stays in a bottom bar while the long draft is read', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/handover?lang=sr&theme=light#step-2');
+  await page.getByTestId('draft-A1').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  const bar = page.locator('.sticky-action[data-sticky="on"]');
+  await expect(bar).toHaveCount(1);
+  await expect(bar.getByTestId('draft-accept-A1')).toBeVisible();
+  const b = await bar.boundingBox();
+  expect(Math.round(b!.y + b!.height)).toBe(640);
+  await bar.getByTestId('draft-accept-A1').click();
+  await expect(page.getByTestId('kpi-drafts')).toHaveText('1/1');
+  await expect(page.locator('.audit li')).toHaveCount(1);
+  await expectNoHorizontalScroll(page);
+
+  // Desktop: inline as before.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(page.locator('.sticky-action[data-sticky="on"]')).toHaveCount(0);
+  expect(errors, 'console errors').toEqual([]);
+});

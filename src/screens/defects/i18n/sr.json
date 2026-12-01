@@ -29,7 +29,9 @@
   "status": {
     "open": "отворено",
     "closed": "затворено",
-    "photo": "фото: {{caption}}"
+    "photo": "фото: {{caption}}",
+    "enlarge": "Увећај фотографију: {{caption}}",
+    "closePhoto": "Затвори фотографију"
   },
   "list": {
     "title": "Mängelliste: оригинал и превод",

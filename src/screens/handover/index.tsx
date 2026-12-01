@@ -9,6 +9,7 @@ import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { DecisionButtons } from "@/module-template/DecisionButtons";
+import { StickyAction } from "@/module-template/StickyAction";
 import { ValidationIssue } from "@/module-template/ValidationIssue";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisions, type Decision, type Decisions, type DecisionsState, type LogEntry, type Persist } from "@/module-template/useDecisions";
@@ -204,10 +205,12 @@ function DraftCard({ row, decide }: { row: Row; decide: Decide }) {
           {tried && !draftOk(text) && (
             <ValidationIssue field={t("draft.err.field")} seen={text.trim()} mono={false} expected={t("draft.err.expected")} reason={t("draft.err.reason")} source="user" fix={{ text: t("draft.err.fix") }} issue="draft_empty" alert />
           )}
-          <div className="ho-btns">
-            <Button variant="ok" type="submit" data-testid="draft-save">{t("draft.save")}</Button>
-            <Button variant="link" onClick={() => { setEditing(false); setTried(false); setText(row.body); }}>{t("draft.cancel")}</Button>
-          </div>
+          <StickyAction>
+            <div className="ho-btns">
+              <Button variant="ok" type="submit" data-testid="draft-save">{t("draft.save")}</Button>
+              <Button variant="link" onClick={() => { setEditing(false); setTried(false); setText(row.body); }}>{t("draft.cancel")}</Button>
+            </div>
+          </StickyAction>
         </form>
       ) : (
         <pre className="ho-doc" lang="de" data-testid={`draft-doc-${s.id}`}>{row.body}</pre>
@@ -215,6 +218,7 @@ function DraftCard({ row, decide }: { row: Row; decide: Decide }) {
       {!editing && (
         <>
           {draft?.how === "edited" && <p className="small"><span className="tag info">{t("draft.edited")}</span></p>}
+          <StickyAction>
           <DecisionButtons
             decision={decision}
             labels={{ accept: t("draft.accept"), reject: t("draft.reject"), undo: t("draft.undo"), accepted: t("draft.accepted"), rejected: t("draft.rejected") }}
@@ -226,6 +230,7 @@ function DraftCard({ row, decide }: { row: Row; decide: Decide }) {
             acceptAttrs={{ "data-testid": `draft-accept-${s.id}` }}
             undoAttrs={{ "data-testid": `draft-undo-${s.id}` }}
           />
+          </StickyAction>
           {locked && <p className="muted small">{t("draft.locked")}</p>}
         </>
       )}
@@ -365,7 +370,7 @@ function SignBlock({ row, role, defaultName, decide }: { row: Row; role: Role; d
   };
 
   return (
-    <form className="ho-signer" onSubmit={submit} noValidate data-testid={`signer-${tid}`}>
+    <form className="ho-signer" onSubmit={submit} noValidate data-testid={`signer-${tid}`} data-sticky-scope>
       <p className="ho-role">{who}</p>
       <div className="ho-input">
         <label htmlFor={`${uid}-name`}>{t("sign.name")}</label>
@@ -381,10 +386,12 @@ function SignBlock({ row, role, defaultName, decide }: { row: Row; role: Role; d
           <ValidationIssue field={t("sign.err.padField", { who })} seen="" expected={t("sign.err.padExpected")} reason={t("sign.err.padReason")} source="user" fix={{ text: t("sign.err.padFix") }} issue="signature_missing" alert />
         )}
       </div>
-      <div className="ho-btns">
-        <Button variant="ok" type="submit" data-testid={`sign-${tid}-save`}>{t("sign.save")}</Button>
-        <Button onClick={() => setStrokes([])} data-testid={`clear-${tid}`}>{t("sign.clear")}</Button>
-      </div>
+      <StickyAction>
+        <div className="ho-btns">
+          <Button variant="ok" type="submit" data-testid={`sign-${tid}-save`}>{t("sign.save")}</Button>
+          <Button onClick={() => setStrokes([])} data-testid={`clear-${tid}`}>{t("sign.clear")}</Button>
+        </div>
+      </StickyAction>
     </form>
   );
 }

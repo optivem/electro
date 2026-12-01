@@ -8,6 +8,7 @@ import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ConfidenceChip, ConfidenceMeter, confidenceBand } from "@/module-template/confidence";
 import { DecisionButtons } from "@/module-template/DecisionButtons";
+import { StickyAction } from "@/module-template/StickyAction";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { EmptyState } from "@/module-template/EmptyState";
 import { useDecisionStore, type Persist } from "@/module-template/useDecisions";
@@ -78,10 +79,12 @@ function Draft({ k = "draft", tid = "draft", text, conf, why, doubts, germanRule
             <div className="sf-edit">
               <label htmlFor={`${tid}-area`} className="small">{t(`${k}.editLabel`)}</label>
               <textarea id={`${tid}-area`} lang="sr" value={val} rows={14} onChange={(e) => setVal(e.target.value)} data-testid={`${tid}-edit`} />
+              <StickyAction>
               <div className="ai-btns">
                 <Button variant="ok" disabled={!val.trim()} onClick={() => { setEditing(false); onAccept(val.trim() === text.trim() ? undefined : val); }}>{t(`${k}.saveEdit`)}</Button>
                 <Button onClick={() => { setEditing(false); setVal(text); }}>{t("common:template.cancel")}</Button>
               </div>
+              </StickyAction>
             </div>
           ) : (
             <pre className="sf-doc" lang="sr" data-testid={`${tid}-text`}>{shown}</pre>
@@ -96,6 +99,7 @@ function Draft({ k = "draft", tid = "draft", text, conf, why, doubts, germanRule
           <ConfidenceChip value={conf} />
           <ConfidenceMeter value={conf} />
           {!editing || d ? (
+            <StickyAction>
             <DecisionButtons
               decision={d}
               labels={{ accept: t(`${k}.accept`), reject: t(`${k}.reject`), undo: t("common:template.undo"), accepted: decision?.text ? t(`${k}.acceptedEdited`) : t(`${k}.accepted`), rejected: t(`${k}.rejected`) }}
@@ -104,6 +108,7 @@ function Draft({ k = "draft", tid = "draft", text, conf, why, doubts, germanRule
               onUndo={onUndo}
               other={!d ? <Button data-testid={`${tid}-edit-btn`} onClick={() => { setVal(text); setEditing(true); }}>{t(`${k}.edit`)}</Button> : undefined}
             />
+            </StickyAction>
           ) : null}
         </div>
       </div>

@@ -37,10 +37,13 @@
 .df-photo.empty { background: transparent; border-style: dashed; align-items: center; justify-content: center; }
 .df-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .df-btns .btn { flex: 1 1 auto; }
+/* Photos: a larger tile (full width of the card on phones), tap to enlarge. */
+.df-thumb { font-size: 12px; }
+.df-card.done .df-thumb { background-color: var(--t-surface); }
+.df-card-side .df-photo.empty { max-height: 80px; }
 @media (max-width: 640px) {
   .df-card { flex-direction: column; }
   .df-card-side { width: 100%; }
-  .df-photo { max-height: 100px; max-width: 160px; }
 }
 
 /* German closure message draft */
@@ -69,8 +72,8 @@
 .df-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .df-ba figure { margin: 0; min-width: 0; }
 .df-ba .df-photo { max-height: none; max-width: none; width: 100%; }
+.df-ba .df-photo.empty { aspect-ratio: 4 / 3; }
 .df-ba figcaption { font-size: 13px; margin-top: 4px; }
 @media (max-width: 480px) {
   .df-ba { grid-template-columns: 1fr; }
-  .df-ba .df-photo { max-width: 240px; }
 }

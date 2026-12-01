@@ -7,6 +7,8 @@ import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { ConfidenceChip, ConfidenceMeter, confidenceBand } from "@/module-template/confidence";
 import { DecisionButtons } from "@/module-template/DecisionButtons";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { StickyAction } from "@/module-template/StickyAction";
+import { PhotoThumb } from "@/components/ui/photo-lightbox";
 import { useDecisions, type Decision, type Decisions, type DecisionsState, type LogEntry, type Persist } from "@/module-template/useDecisions";
 import { api } from "@/lib/api";
 import { useRole } from "@/lib/useRole";
@@ -56,7 +58,7 @@ function Phone({ r, home, decisions, decide }: { r: DailyReport; home: Home; dec
   return (
     <div className="rp-phone-wrap">
       <div className="rp-lbl">{t("phone.label")}</div>
-      <div className="rp-phone" data-testid="phone">
+      <div className="rp-phone" data-testid="phone" data-sticky-scope>
         <div className="rp-bar">{siteLabel(home, r, tx)} · {formatDate(r.date)}</div>
         <div className="rp-voice">
           <div className="rp-meta"><span aria-hidden="true">🎙 </span>{t("phone.voice", { len: formatSeconds(r.voice.seconds), who: foreman ? tx(foreman.name) : "" })}</div>
@@ -64,11 +66,12 @@ function Phone({ r, home, decisions, decide }: { r: DailyReport; home: Home; dec
         </div>
         <ul className="rp-photos" aria-label={t("phone.photos")}>
           {r.photos.map((p, i) => (
-            <li key={i} className={`rp-photo ${p.url ? "img" : ""}`} style={p.url ? { backgroundImage: `url("${p.url}")` } : undefined} aria-label={t("phone.photo", { caption: tx(p.caption) })}>
-              <span aria-hidden="true">📷 </span>{tx(p.caption)}
+            <li key={i} className="rp-photo">
+              <PhotoThumb caption={tx(p.caption)} url={p.url} label={t("phone.enlarge", { caption: tx(p.caption) })} closeLabel={t("phone.closePhoto")} testid={`photo-${i}`} />
             </li>
           ))}
         </ul>
+        <StickyAction>
         <DecisionButtons
           decision={status(decisions, r.id)}
           labels={{ accept: t("phone.confirm"), reject: t("phone.correct"), undo: t("common:template.undo"), accepted: t("phone.confirmed"), rejected: t("phone.corrected") }}
@@ -77,6 +80,7 @@ function Phone({ r, home, decisions, decide }: { r: DailyReport; home: Home; dec
           onUndo={() => decide(r.id, "undone", meta)}
           action="send-report"
         />
+        </StickyAction>
         <p className="muted small rp-hint">{t("phone.hint")}</p>
       </div>
     </div>

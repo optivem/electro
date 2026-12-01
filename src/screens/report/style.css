@@ -9,9 +9,10 @@
 .rp-voice { background: var(--t-primary-subtle); color: var(--t-ink); border-radius: 14px 14px 14px 4px; padding: 10px 12px; font-size: 14px; margin: 8px 0; }
 .rp-voice p { margin: 0; }
 .rp-meta { color: var(--t-muted); font-size: 12px; margin-bottom: 4px; }
-.rp-photos { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.rp-photo { aspect-ratio: 1; border-radius: 8px; background: var(--t-neutral-bg); color: var(--t-muted); display: flex; align-items: flex-end; padding: 4px; font-size: 11px; line-height: 1.2; min-width: 0; }
-.rp-photo.img { background-size: cover; background-position: center; }
+/* Photos: full width on phones, a grid on wider screens; tap to enlarge. */
+.rp-photos { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.rp-photo { min-width: 0; }
+@media (min-width: 900px) { .rp-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rp-photo:first-child { grid-column: 1 / -1; } }
 .rp-phone .ai-btns { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 8px; }
 .rp-phone .ai-btns .btn:not(.link) { width: 100%; min-height: 52px; font-size: 16px; }
 .rp-phone .ai-btns .tag { align-self: center; }

@@ -120,3 +120,22 @@ test('/defects: the plan shows a pin per defect with a legend; a pin opens the d
   await expectNoHorizontalScroll(page);
   expect(errors).toEqual([]);
 });
+
+test('/defects: the closing photo is a large tile that opens in a lightbox', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/defects?lang=de&theme=dark#step-2');
+  const thumb = page.getByTestId('thumb-M-7.1');
+  const card = await page.getByTestId('defect-M-7.1').boundingBox();
+  const box = await thumb.boundingBox();
+  expect(box!.width, 'full width of the card on the phone').toBeGreaterThan(card!.width - 40);
+  await thumb.click();
+  const lb = page.getByTestId('thumb-M-7.1-lightbox');
+  await expect(lb.getByRole('heading')).toHaveText('Beschriftung, Feld 3');
+  const close = lb.getByRole('button', { name: 'Foto schließen' });
+  expect((await close.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await close.click();
+  await expect(lb).toBeHidden();
+  await expectNoHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});

@@ -177,3 +177,23 @@ test('/safety: sites carry a building type and offer its extra topics', async ({
   await expectNoHorizontalScroll(page);
   expect(errors, 'console errors').toEqual([]);
 });
+
+test('/safety: on the phone the briefing decision stays in a bottom bar while the draft is read', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/safety?lang=sr&theme=light');
+  await page.getByTestId('topic-ladders').check();
+  await page.getByTestId('topic-live').check();
+  await page.goto('/safety?lang=sr&theme=light#step-2');
+  await page.getByTestId('draft').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  const bar = page.locator('.sticky-action[data-sticky="on"]');
+  await expect(bar).toHaveCount(1);
+  const b = await bar.boundingBox();
+  expect(Math.round(b!.y + b!.height)).toBe(640);
+  await bar.getByRole('button', { name: 'Прихвати', exact: true }).click();
+  await expect(page.getByTestId('kpi-status')).toHaveText('Прихваћен');
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(page.locator('.sticky-action[data-sticky="on"]')).toHaveCount(0);
+  await expectNoHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});

@@ -4,6 +4,8 @@ import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { ModulePage, StepActions } from "@/module-template/ModulePage";
+import { StickyAction } from "@/module-template/StickyAction";
+import { PhotoThumb } from "@/components/ui/photo-lightbox";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { StackTable } from "@/module-template/StackTable";
@@ -168,9 +170,12 @@ function DefectCard({ x, home, d, decisions, decide, gate }: { x: Defect; home: 
         <StatusTag d={d} defect={x} />
       </div>
       <div className="df-card-side">
-        <div className={`df-photo ${p ? "" : "empty"}`} aria-label={p ? t("status.photo", { caption: tx(p) }) : t("close.noPhoto")}>
-          {p ? tx(p) : t("close.noPhoto")}
-        </div>
+        {p ? (
+          <PhotoThumb className="df-thumb" caption={tx(p)} label={t("status.enlarge", { caption: tx(p) })} closeLabel={t("status.closePhoto")} testid={`thumb-${x.id}`} />
+        ) : (
+          <div className="df-photo empty">{t("close.noPhoto")}</div>
+        )}
+        <StickyAction>
         <div className="df-btns">
           {closed ? (
             closedHere && <Button variant="link" disabled={!gate.ok} onClick={() => decide(closeId(x.id), "undone", meta("close"))}>{t("close.reopen")}</Button>
@@ -182,6 +187,7 @@ function DefectCard({ x, home, d, decisions, decide, gate }: { x: Defect; home: 
             </>
           )}
         </div>
+        </StickyAction>
         {!closed && !p && <small className="muted">{t("close.needPhoto")}</small>}
       </div>
     </article>
@@ -269,11 +275,11 @@ function Plan({ data, home, d, decisions, decide }: { data: DefectsData; home: H
           {d.closed(picked) && (
             <div className="df-ba" data-testid="before-after">
               <figure>
-                <div className="df-photo"><span>{tx(picked.before)}</span></div>
+                <PhotoThumb className="df-thumb" caption={tx(picked.before)} label={t("status.enlarge", { caption: tx(picked.before) })} closeLabel={t("status.closePhoto")} testid="thumb-before" />
                 <figcaption><b>{t("plan.before")}</b></figcaption>
               </figure>
               <figure>
-                <div className="df-photo"><span>{after ? tx(after) : ""}</span></div>
+                {after ? <PhotoThumb className="df-thumb" caption={tx(after)} label={t("status.enlarge", { caption: tx(after) })} closeLabel={t("status.closePhoto")} testid="thumb-after" /> : <div className="df-photo empty" />}
                 <figcaption><b>{t("plan.after")}</b></figcaption>
               </figure>
             </div>
@@ -311,10 +317,12 @@ function DraftBody({ c, text, edited, open, decide }: { c: ClosureDraft; text: s
         <div className="df-edit">
           <label htmlFor={`ed-${c.id}`} className="small">{t("ai.editLabel")}</label>
           <textarea id={`ed-${c.id}`} lang="de" value={val} rows={8} onChange={(e) => setVal(e.target.value)} />
-          <div className="ai-btns">
-            <Button variant="ok" onClick={() => { setEditing(false); decide(c.id, "confirmed", { kind: "draft", ref: c.id, edited: val }); }}>{t("ai.saveEdit")}</Button>
-            <Button onClick={() => { setEditing(false); setVal(edited ?? text); }}>{t("common:template.cancel")}</Button>
-          </div>
+          <StickyAction>
+            <div className="ai-btns">
+              <Button variant="ok" onClick={() => { setEditing(false); decide(c.id, "confirmed", { kind: "draft", ref: c.id, edited: val }); }}>{t("ai.saveEdit")}</Button>
+              <Button onClick={() => { setEditing(false); setVal(edited ?? text); }}>{t("common:template.cancel")}</Button>
+            </div>
+          </StickyAction>
         </div>
       ) : (
         <>

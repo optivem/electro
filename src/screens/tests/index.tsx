@@ -4,6 +4,7 @@ import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { ModulePage, StepActions } from "@/module-template/ModulePage";
+import { StickyAction } from "@/module-template/StickyAction";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
@@ -197,10 +198,12 @@ function ResolveForm({ f, how, onSave, onCancel }: { f: Finding; how: How; onSav
           );
         })
       )}
-      <div className="ts-form-btns">
-        <Button variant="ok" type="submit" data-testid="save">{t("resolve.save")}</Button>
-        <Button variant="link" onClick={onCancel}>{t("resolve.cancel")}</Button>
-      </div>
+      <StickyAction>
+        <div className="ts-form-btns">
+          <Button variant="ok" type="submit" data-testid="save">{t("resolve.save")}</Button>
+          <Button variant="link" onClick={onCancel}>{t("resolve.cancel")}</Button>
+        </div>
+      </StickyAction>
     </form>
   );
 }

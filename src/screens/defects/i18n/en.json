@@ -29,7 +29,9 @@
   "status": {
     "open": "open",
     "closed": "done",
-    "photo": "Photo: {{caption}}"
+    "photo": "Photo: {{caption}}",
+    "enlarge": "Enlarge photo: {{caption}}",
+    "closePhoto": "Close photo"
   },
   "list": {
     "title": "Defect list: original and translation",
