@@ -39,7 +39,7 @@ export interface HomeData {
 
 export const SITES: Site[] = [
   { id: "P1", city: { sr: "Лајпциг", de: "Leipzig" }, work: { sr: "Пословна зграда: ГРО и развод по спратовима", de: "Bürogebäude: Hauptverteilung und Etagenverteiler" }, docName: "Bürohaus Leipzig", crew: 4, foreman: "marko" },
-  { id: "P2", city: { sr: "Касел", de: "Kassel" }, work: { sr: "Болница, крило Б: разводни ормани и каблови", de: "Klinikum, Bauteil B: Verteiler und Kabel" }, docName: "Klinikum Kassel, Bauteil B", crew: 4, foreman: "nenad" },
+  { id: "P2", city: { sr: "Касел", de: "Kassel" }, work: { sr: "Болница, крило Б: разводни ормани и каблови", de: "Krankenhausneubau, Bauteil B: Verteiler und Kabel" }, docName: "Krankenhausneubau Kassel, Bauteil B", crew: 4, foreman: "nenad" },
   { id: "P3", city: { sr: "Нирнберг", de: "Nürnberg" }, work: { sr: "Логистички центар: ГРО 6300 A, пуштање у рад", de: "Logistikzentrum: Hauptverteilung 6300 A, Inbetriebnahme" }, docName: "Logistikzentrum Nürnberg", crew: 3, foreman: "dejan" },
   { id: "P4", city: { sr: "Дрезден", de: "Dresden" }, work: { sr: "Стамбени блок: 48 станова, мерења и записници", de: "Wohnanlage: 48 Wohnungen, Messungen und Prüfprotokolle" }, docName: "Wohnanlage Dresden", crew: 2, foreman: "petar" },
 ];

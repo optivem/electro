@@ -117,7 +117,7 @@ export const DATA: HoursData = {
       hours: 14,
       signed: false,
       daysWaiting: 4,
-      draftDe: "Regiebericht Nr. 31 – Klinikum Kassel, Bauteil B\nDatum: 24.–25.11.2026\nAuftrag: zusätzlicher Abgang für Raum B.214, Anordnung der Bauleitung vom 24.11.\nPersonal: 2 Elektriker, je 7 h = 14 h\nMaterial: 25 m NYM-J 5×4 mm², 1 LS-Schalter C32 3P\n\nUnterschrift Bauleitung: ____________",
+      draftDe: "Regiebericht Nr. 31 – Krankenhausneubau Kassel, Bauteil B\nDatum: 24.–25.11.2026\nAuftrag: zusätzlicher Abgang für Raum B.214, Anordnung der Bauleitung vom 24.11.\nPersonal: 2 Elektriker, je 7 h = 14 h\nMaterial: 25 m NYM-J 5×4 mm², 1 LS-Schalter C32 3P\n\nUnterschrift Bauleitung: ____________",
     },
     { id: "R-32", site: "P1", what: { sr: "Померање ормана по захтеву купца", de: "Versetzen des Verteilers auf Wunsch des Auftraggebers" }, hours: 6, signed: true, daysWaiting: 0, draftDe: null },
     { id: "R-33", site: "P3", what: { sr: "Чекање на скелу, 2 радника по 4 h", de: "Wartezeit auf das Gerüst, 2 Arbeiter je 4 h" }, hours: 8, signed: false, daysWaiting: 2, draftDe: null },

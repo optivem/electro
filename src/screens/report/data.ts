@@ -84,7 +84,7 @@ const REPORTS: DailyReport[] = [
       { key: "weather", value: { sr: "киша, рад унутра", de: "Regen, Arbeiten im Innenbereich" }, conf: 99 },
     ],
     blocker: true,
-    diaryDe: "Bautagebuch – Klinikum Kassel, Bauteil B – 27.11.2026\n\nWetter: Regen, Arbeiten im Innenbereich\nPersonal: 4 Elektriker, 07:00–16:30\nAusgeführte Arbeiten:\n– Verdrahtung Felder 3 und 4 abgeschlossen\n– Kabelzug 2. OG, ca. 180 m NYM-J 5×2,5 mm²\nBehinderung: 3. OG nicht zugänglich, Gerüst noch nicht abgebaut (Bauleitung mündlich informiert)\nMaterialbedarf: Kabelverschraubungen M25",
+    diaryDe: "Bautagebuch – Krankenhausneubau Kassel, Bauteil B – 27.11.2026\n\nWetter: Regen, Arbeiten im Innenbereich\nPersonal: 4 Elektriker, 07:00–16:30\nAusgeführte Arbeiten:\n– Verdrahtung Felder 3 und 4 abgeschlossen\n– Kabelzug 2. OG, ca. 180 m NYM-J 5×2,5 mm²\nBehinderung: 3. OG nicht zugänglich, Gerüst noch nicht abgebaut (Bauleitung mündlich informiert)\nMaterialbedarf: Kabelverschraubungen M25",
     tasksConf: 92,
     tasks: [
       {
