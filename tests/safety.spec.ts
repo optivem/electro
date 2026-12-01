@@ -89,3 +89,21 @@ test('/safety: an edited briefing is logged, and taking it back cancels the conf
   await expect(page.locator('.audit li', { hasText: 'Accepted with changes' })).toHaveCount(1);
   expect(errors).toEqual([]);
 });
+
+test('/papers: a confirmed site briefing on /safety shows in the safety-training column', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/safety?lang=en&theme=light');
+  await page.getByTestId('topic-ladders').check();
+  await page.goto('/safety?lang=en&theme=light#step-2');
+  await page.getByTestId('draft').getByRole('button', { name: 'Accept', exact: true }).click();
+  await page.goto('/safety?lang=en&theme=light#step-3');
+  await page.getByTestId('confirm-marko').click();
+  await expect(page.getByTestId('worker-marko')).toBeVisible();
+
+  await page.goto('/papers?lang=en&theme=light');
+  await expect(page.getByTestId('card-marko').getByTestId('briefed')).toContainText('site briefing confirmed');
+  await expect(page.getByTestId('card-dejan').getByTestId('briefed')).toHaveCount(0);
+  await expectNoHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});

@@ -17,7 +17,11 @@ import { langOf, localeOf } from "@/i18n";
 import type { HomeDto, PapersDto, Text } from "@/lib/contracts";
 import type { PaperAction, PaperKey, PaperValue, PapersData, PaperWarning, WorkerPapers } from "./data";
 import { cellStatus, countStatuses, formatUntil, scanItems, withCorrections, worstStatus, type PaperStatus, type ScanItem } from "./logic";
+import { weekConfirmations } from "@/screens/safety/logic";
 import "./style.css";
+
+/** Safety briefings confirmed this week on /safety, per worker (feeds the safety-training column). */
+type Briefed = ReturnType<typeof weekConfirmations>;
 
 type Meta = { kind: "scan"; corrected?: string } | { kind: "warning"; choice: PaperAction };
 type Decide = (id: string, action: "confirmed" | "rejected" | "undone", meta: Meta, reason?: number) => void;
@@ -53,10 +57,10 @@ function useCellText() {
     : t("value.expired", { date: isoToDots(v.on) });
 }
 
-interface CellProps { v: PaperValue; status: PaperStatus; corrected: boolean; handled?: string }
+interface CellProps { v: PaperValue; status: PaperStatus; corrected: boolean; handled?: string; briefed?: string }
 
 /** One cell: an ok paper stays quiet; yellow and red get a tag with a glyph, never colour alone. */
-function Cell({ v, status, corrected, handled }: CellProps) {
+function Cell({ v, status, corrected, handled, briefed }: CellProps) {
   const { t } = useTranslation("papers");
   const text = useCellText()(v);
   return (
@@ -67,19 +71,20 @@ function Cell({ v, status, corrected, handled }: CellProps) {
       {v.kind === "valid" && v.conf !== undefined && !corrected && <small className="pp-ai">{t("matrix.aiRead", { conf: v.conf })}</small>}
       {corrected && <small className="pp-ai">{t("matrix.corrected")}</small>}
       {handled && <small className="pp-handled">→ {handled}</small>}
+      {briefed && <small className="pp-handled" data-testid="briefed">✓ {t("matrix.briefed", { date: briefed })}</small>}
     </span>
   );
 }
 
-interface MatrixProps { data: PapersData; workers: WorkerPapers[]; home: Home; corrections: Record<string, string>; handled: Record<string, string> }
+interface MatrixProps { data: PapersData; workers: WorkerPapers[]; home: Home; corrections: Record<string, string>; handled: Record<string, string>; briefed: Briefed }
 
-function Matrix({ data, workers, home, corrections, handled }: MatrixProps) {
+function Matrix({ data, workers, home, corrections, handled, briefed }: MatrixProps) {
   const { t } = useTranslation("papers");
   const tx = useText();
   const keys = data.papers.map((p) => p.key);
   const cell = (w: WorkerPapers, k: PaperKey) => {
     const v = w.papers[k];
-    return <Cell v={v} status={cellStatus(v, data.today, data.warnDays)} corrected={!!corrections[`S-${w.worker}-${k}`]} handled={handled[`${w.worker}:${k}`]} />;
+    return <Cell v={v} status={cellStatus(v, data.today, data.warnDays)} corrected={!!corrections[`S-${w.worker}-${k}`]} handled={handled[`${w.worker}:${k}`]} briefed={k === "safety" && briefed[w.worker] ? isoToDots(briefed[w.worker]!.at.slice(0, 10)) : undefined} />;
   };
   const statusOf = (w: WorkerPapers) => worstStatus(keys.map((k) => cellStatus(w.papers[k], data.today, data.warnDays)));
   return (
@@ -237,7 +242,7 @@ function Warnings({ data, home, decisions, decide }: { data: PapersData; home: H
   );
 }
 
-function Papers({ dto, home }: { dto: PapersDto; home: Home }) {
+function Papers({ dto, home, briefed }: { dto: PapersDto; home: Home; briefed: Briefed }) {
   const { t, i18n } = useTranslation("papers");
   const tx = useText();
   const data = dto.data;
@@ -307,7 +312,7 @@ function Papers({ dto, home }: { dto: PapersDto; home: Home }) {
           <ResponsibleAiNote small>{t("guard")}</ResponsibleAiNote>
           <p className="pp-banner" role="note">{t("banner")}</p>
           {kpis}
-          <Matrix data={data} workers={workers} home={home} corrections={corrections} handled={handled} />
+          <Matrix data={data} workers={workers} home={home} corrections={corrections} handled={handled} briefed={briefed} />
           <StepActions />
         </>
       ),
@@ -331,6 +336,6 @@ function Papers({ dto, home }: { dto: PapersDto; home: Home }) {
 export default function PapersScreen() {
   return moduleRoutes(
     "papers",
-    <ApiScreen load={api.papers.get}>{(dto) => <ApiScreen load={api.home.get}>{(home) => <Papers dto={dto} home={home.data} />}</ApiScreen>}</ApiScreen>,
+    <ApiScreen load={api.papers.get}>{(dto) => <ApiScreen load={api.home.get}>{(home) => <ApiScreen load={api.safety.get}>{(safety) => <Papers dto={dto} home={home.data} briefed={weekConfirmations(safety)} />}</ApiScreen>}</ApiScreen>}</ApiScreen>,
   );
 }
