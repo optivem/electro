@@ -107,3 +107,53 @@ test('/papers: a confirmed site briefing on /safety shows in the safety-training
   await expectNoHorizontalScroll(page);
   expect(errors).toEqual([]);
 });
+
+test('/safety: first-week induction: the foreman accepts the AI draft, the new worker confirms on his phone, all logged', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/safety?lang=en&theme=light#step-4');
+  await expect(page.getByTestId('ind-banner')).toContainText('invented');
+  await expect(page.getByTestId('ind-status')).toHaveText('AI draft waiting');
+  await expect(page.getByTestId('ind-draft')).toContainText('84%');
+  await expect(page.getByTestId('ind-draft-text')).toContainText('Милош К.');
+  await expect(page.getByTestId('ind-draft-text')).toContainText('§ 8.1');
+  await expect(page.getByTestId('inducted-milos')).toBeDisabled();
+  await expectNoHorizontalScroll(page);
+
+  await page.getByTestId('ind-draft').getByRole('button', { name: 'Accept', exact: true }).click();
+  await expect(page.getByTestId('ind-status')).toHaveText('Waiting for the worker');
+  await expect(kpi(page, 'Waiting for the worker')).toHaveText('1');
+  await page.getByTestId('inducted-milos').click();
+  await expect(page.getByTestId('ind-worker-milos')).toContainText('Confirmed');
+  await expect(page.getByTestId('ind-status')).toHaveText('Induction completed');
+  await expect(kpi(page, 'Inductions completed')).toContainText('1');
+  const log = page.locator('.audit li');
+  await expect(log).toHaveCount(2);
+  await expect(log.first()).toContainText('Confirmed by the worker');
+  await expect(log.first()).toContainText('on his own phone');
+  await expectNoHorizontalScroll(page);
+
+  // The induction survives a reload; taking it back cancels the worker's confirmation (logged).
+  await page.reload();
+  await expect(page.getByTestId('ind-status')).toHaveText('Induction completed');
+  await page.getByTestId('ind-draft').getByRole('button', { name: 'Undo' }).click();
+  await expect(page.getByTestId('ind-status')).toHaveText('AI draft waiting');
+  await expect(page.locator('.audit li')).toHaveCount(4);
+  await expect(page.locator('.audit li', { hasText: 'Confirmation cancelled' })).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test('/papers: a completed first-week induction on /safety shows in the safety-training column', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/safety?lang=en&theme=light#step-4');
+  await page.getByTestId('ind-draft').getByRole('button', { name: 'Accept', exact: true }).click();
+  await page.getByTestId('inducted-milos').click();
+  await expect(page.getByTestId('ind-status')).toHaveText('Induction completed');
+
+  await page.goto('/papers?lang=en&theme=light');
+  await expect(page.getByTestId('card-milos').getByTestId('inducted')).toContainText('first-week induction completed');
+  await expect(page.getByTestId('card-dejan').getByTestId('inducted')).toHaveCount(0);
+  await expectNoHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});

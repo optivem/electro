@@ -16,7 +16,7 @@ import { langOf, localeOf } from "@/i18n";
 import type { HomeDto, SafetyDto, Text } from "@/lib/contracts";
 import type { PersonId, SiteId } from "@/screens/home/data";
 import type { SafetyData, SafetyDecision, SafetyLog, SafetyState, SiteCrew, TopicKey } from "./data";
-import { briefingStatus, crewCount, draftConfidence, draftId, draftText, okId, pickedTopics, weekLabel } from "./logic";
+import { briefingStatus, crewCount, dayLabel, draftConfidence, draftId, draftText, inductedId, inductionId, inductionStatus, inductionText, okId, pickedTopics, weekLabel } from "./logic";
 import "./style.css";
 
 type Home = HomeDto["data"];
@@ -57,37 +57,38 @@ function NoTopics() {
   return <EmptyState pending title={t("draft.empty")} text={t("draft.emptyText")} action={<Button variant="primary" onClick={() => go(0)}>{t("draft.goTopics")}</Button>} />;
 }
 
-interface DraftProps { text: string; conf: number; why: string; doubts: string[]; germanRules: { ref: string; de: string }[]; decision?: SafetyDecision; onAccept: (edited?: string) => void; onReject: () => void; onUndo: () => void }
+interface DraftProps { k?: "draft" | "ind.draft"; tid?: string; text: string; conf: number; why: string; doubts: string[]; germanRules: { ref: string; de: string }[]; decision?: SafetyDecision; onAccept: (edited?: string) => void; onReject: () => void; onUndo: () => void }
 
-function Draft({ text, conf, why, doubts, germanRules, decision, onAccept, onReject, onUndo }: DraftProps) {
+/** An AI draft in Serbian with reason and confidence: accept, edit or reject. Used for the weekly briefing and the induction. */
+function Draft({ k = "draft", tid = "draft", text, conf, why, doubts, germanRules, decision, onAccept, onReject, onUndo }: DraftProps) {
   const { t } = useTranslation("safety");
   const [editing, setEditing] = useState(false);
   const [val, setVal] = useState(text);
   const shown = decision?.text ?? text;
   const d = decision?.action === "confirmed" ? "accepted" : decision?.action === "rejected" ? "rejected" : null;
   return (
-    <article className={`ai ${d ?? ""} ${!d && confidenceBand(conf) !== "high" ? "flag" : ""}`} data-testid="draft">
+    <article className={`ai ${d ?? ""} ${!d && confidenceBand(conf) !== "high" ? "flag" : ""}`} data-testid={tid}>
       <div className="ai-row sf-split">
         <div className="ai-main">
-          <div className="ai-kind">{t("draft.kind")}</div>
-          <p>{t("draft.why", { reason: why })}</p>
+          <div className="ai-kind">{t(`${k}.kind`)}</div>
+          <p>{t(`${k}.why`, { reason: why })}</p>
           {doubts.length > 0 && <ul className="sf-doubts">{doubts.map((x) => <li key={x}>{x}</li>)}</ul>}
-          <p className="sf-lang">{t("draft.lang")}</p>
+          <p className="sf-lang">{t(`${k}.lang`)}</p>
           {editing && !d ? (
             <div className="sf-edit">
-              <label htmlFor="sf-edit" className="small">{t("draft.editLabel")}</label>
-              <textarea id="sf-edit" lang="sr" value={val} rows={14} onChange={(e) => setVal(e.target.value)} data-testid="draft-edit" />
+              <label htmlFor={`${tid}-area`} className="small">{t(`${k}.editLabel`)}</label>
+              <textarea id={`${tid}-area`} lang="sr" value={val} rows={14} onChange={(e) => setVal(e.target.value)} data-testid={`${tid}-edit`} />
               <div className="ai-btns">
-                <Button variant="ok" disabled={!val.trim()} onClick={() => { setEditing(false); onAccept(val.trim() === text.trim() ? undefined : val); }}>{t("draft.saveEdit")}</Button>
+                <Button variant="ok" disabled={!val.trim()} onClick={() => { setEditing(false); onAccept(val.trim() === text.trim() ? undefined : val); }}>{t(`${k}.saveEdit`)}</Button>
                 <Button onClick={() => { setEditing(false); setVal(text); }}>{t("common:template.cancel")}</Button>
               </div>
             </div>
           ) : (
-            <pre className="sf-doc" lang="sr" data-testid="draft-text">{shown}</pre>
+            <pre className="sf-doc" lang="sr" data-testid={`${tid}-text`}>{shown}</pre>
           )}
-          {decision?.text && <p className="tag info">{t("draft.edited")}</p>}
+          {decision?.text && <p className="tag info">{t(`${k}.edited`)}</p>}
           <details className="sf-rules">
-            <summary>{t("draft.rulesDe")}</summary>
+            <summary>{t(`${k}.rulesDe`)}</summary>
             <ul lang="de">{germanRules.map((r) => <li key={r.ref}><b>{r.ref}</b> {r.de}</li>)}</ul>
           </details>
         </div>
@@ -97,11 +98,11 @@ function Draft({ text, conf, why, doubts, germanRules, decision, onAccept, onRej
           {!editing || d ? (
             <DecisionButtons
               decision={d}
-              labels={{ accept: t("draft.accept"), reject: t("draft.reject"), undo: t("common:template.undo"), accepted: decision?.text ? t("draft.acceptedEdited") : t("draft.accepted"), rejected: t("draft.rejected") }}
+              labels={{ accept: t(`${k}.accept`), reject: t(`${k}.reject`), undo: t("common:template.undo"), accepted: decision?.text ? t(`${k}.acceptedEdited`) : t(`${k}.accepted`), rejected: t(`${k}.rejected`) }}
               onAccept={() => onAccept()}
               onReject={onReject}
               onUndo={onUndo}
-              other={!d ? <Button data-testid="draft-edit-btn" onClick={() => { setVal(text); setEditing(true); }}>{t("draft.edit")}</Button> : undefined}
+              other={!d ? <Button data-testid={`${tid}-edit-btn`} onClick={() => { setVal(text); setEditing(true); }}>{t(`${k}.edit`)}</Button> : undefined}
             />
           ) : null}
         </div>
@@ -118,6 +119,7 @@ function Safety({ dto, home }: { dto: SafetyDto; home: Home }) {
   const persist = { saved: dto.state, save: api.safety.save } as unknown as Persist<SafetyState>;
   const { state, decisions, log, update, decide, undo } = useDecisionStore<SafetyDecision, SafetyLog, Extra>(persist, { picks: {} });
   const [site, setSite] = useState<SiteId>(data.crews[0].site);
+  const [nc, setNc] = useState<PersonId>(data.induction.newcomers[0].worker);
 
   const crew = data.crews.find((c) => c.site === site)!;
   const picks = state.picks[site] ?? [];
@@ -175,6 +177,46 @@ function Safety({ dto, home }: { dto: SafetyDto; home: Home }) {
   };
   const undoWorker = (w: PersonId) => undo(okId(site, w), () => ({ at: new Date(), id: okId(site, w), action: "undone", meta: { kind: "confirm", site, worker: w } }));
 
+  // ---- first-week induction: AI draft per new worker, the foreman decides, the worker confirms on his own phone ----
+  const ind = data.induction;
+  const newcomer = ind.newcomers.find((n) => n.worker === nc)!;
+  const ncCrew = data.crews.find((c) => c.site === newcomer.site)!;
+  const indDec = decisions[inductionId(nc)];
+  const ncDec = decisions[inductedId(nc)];
+  const statusOfNc = (w: PersonId) => inductionStatus(decisions[inductionId(w)]?.action, decisions[inductedId(w)]?.action);
+  const indStatus = statusOfNc(nc);
+  const indDone = ind.newcomers.filter((n) => statusOfNc(n.worker) === "done").length;
+  const indWaiting = ind.newcomers.filter((n) => statusOfNc(n.worker) === "waiting").length;
+  const nameSr = (w: PersonId) => home.people.find((x) => x.id === w)?.name.sr ?? w;
+  const indText = inductionText({ worker: nameSr(nc), site: siteSr(newcomer.site), since: newcomer.since, rules: ncCrew.rules, topics: ind.topics });
+  const indConf = draftConfidence(ind.topics);
+  const indWhy = t("ind.whyText", { name: name(nc), site: siteLabel(home, newcomer.site, tx), date: dayLabel(newcomer.since), n: ind.topics.length, refs: ind.topics.map((x) => x.rule.ref).join(", "), rules: ncCrew.rules });
+  const indDoubts = ind.topics.filter((x) => x.doubt).map((x) => `${tx(x.label)} (${x.conf}%): ${tx(x.doubt!)}`);
+  const decideInduction = (action: "confirmed" | "rejected", edited?: string) => {
+    const at = new Date();
+    const s = newcomer.site;
+    decide(inductionId(nc), { action, at, ...(edited ? { text: edited } : {}) }, () => ({ at, id: inductionId(nc), action, meta: { kind: "induction", site: s, worker: nc, edited: !!edited } }));
+  };
+  // Taking the induction back also cancels the worker's confirmation (logged).
+  const undoInduction = () => {
+    const at = new Date();
+    const s0 = newcomer.site;
+    update((s) => {
+      const d = { ...s.decisions };
+      const entries: SafetyLog[] = [];
+      if (d[inductedId(nc)]) { delete d[inductedId(nc)]; entries.push({ at, id: inductedId(nc), action: "cancelled", meta: { kind: "inducted", site: s0, worker: nc } }); }
+      delete d[inductionId(nc)];
+      entries.push({ at, id: inductionId(nc), action: "undone", meta: { kind: "induction", site: s0, worker: nc } });
+      return { ...s, decisions: d, log: [...entries, ...s.log] };
+    });
+  };
+  const confirmInducted = () => {
+    if (indDec?.action !== "confirmed") return;
+    const at = new Date();
+    decide(inductedId(nc), { action: "confirmed", at }, () => ({ at, id: inductedId(nc), action: "confirmed", meta: { kind: "inducted", site: newcomer.site, worker: nc } }));
+  };
+  const undoInducted = () => undo(inductedId(nc), () => ({ at: new Date(), id: inductedId(nc), action: "undone", meta: { kind: "inducted", site: newcomer.site, worker: nc } }));
+
   // ---- shared parts of every step ----
   const head = (
     <>
@@ -196,7 +238,8 @@ function Safety({ dto, home }: { dto: SafetyDto; home: Home }) {
   const why = t("draft.whyText", { n: topics.length, refs: topics.map((x) => x.rule.ref).join(", "), rules: crew.rules });
   const doubts = topics.filter((x) => x.doubt).map((x) => `${tx(x.label)} (${x.conf}%): ${tx(x.doubt!)}`);
 
-  const rows: AuditRow[] = log.map((e, i) => {
+  const isInduction = (e: SafetyLog) => e.meta.kind === "induction" || e.meta.kind === "inducted";
+  const rows: AuditRow[] = log.filter((e) => !isInduction(e)).map((e, i) => {
     const label =
       e.action === "undone" ? t("log.undone")
       : e.action === "cancelled" ? t("log.cancelled")
@@ -213,6 +256,26 @@ function Safety({ dto, home }: { dto: SafetyDto; home: Home }) {
       subject: siteLabel(home, e.meta.site, tx),
       change: e.meta.topics?.length ? pickedTopics(data.topics, e.meta.topics).map((x) => tx(x.label)).join(", ") : undefined,
       by: e.meta.kind === "confirm" && e.action === "confirmed" ? t("log.onPhone", { name: c ? name(c.foreman) : "" }) : t("log.foreman", { name: c ? name(c.foreman) : "" }),
+    };
+  });
+
+  const indRows: AuditRow[] = log.filter(isInduction).map((e, i) => {
+    const label =
+      e.action === "undone" ? t("log.undone")
+      : e.action === "cancelled" ? t("log.cancelled")
+      : e.meta.kind === "inducted" ? t("ind.log.confirmed")
+      : e.action === "rejected" ? t("ind.log.draftNo")
+      : e.meta.edited ? t("ind.log.draftEdited") : t("ind.log.draftOk");
+    const c = data.crews.find((x) => x.site === e.meta.site);
+    const w = e.meta.worker ? name(e.meta.worker) : "";
+    return {
+      key: `${e.at.getTime()}-${i}`,
+      time: time(e.at),
+      action: e.action === "cancelled" ? "undone" : e.action,
+      actionLabel: label,
+      title: w,
+      subject: siteLabel(home, e.meta.site, tx),
+      by: e.meta.kind === "inducted" && e.action === "confirmed" ? t("ind.log.ownPhone", { name: w }) : t("log.foreman", { name: c ? name(c.foreman) : "" }),
     };
   });
 
@@ -316,6 +379,84 @@ function Safety({ dto, home }: { dto: SafetyDto; home: Home }) {
             ))}
           </div>
           <AuditLog rows={rows} title={t("log.title")} lead={t("log.lead")} empty={t("log.empty")} />
+          <StepActions />
+        </>
+      ),
+    },
+    {
+      label: t("steps.induction"),
+      render: () => (
+        <>
+          <ResponsibleAiNote small>{t("ind.guard")}</ResponsibleAiNote>
+          <p className="sf-banner" role="note" data-testid="ind-banner">{t("ind.banner")}</p>
+          <div className="card sf-head">
+            <h3>{t("ind.title")}</h3>
+            <p className="muted small sf-crew">{t("ind.lead")}</p>
+            <div className="sf-sites" role="group" aria-label={t("ind.picker")}>
+              {ind.newcomers.map((n) => (
+                <Button key={n.worker} variant={n.worker === nc ? "primary" : "default"} aria-pressed={n.worker === nc} data-testid={`newcomer-${n.worker}`} onClick={() => setNc(n.worker)}>
+                  <span className="sf-site-btn"><b>{name(n.worker)}</b><small>{t("ind.since", { site: siteLabel(home, n.site, tx), date: dayLabel(n.since) })}</small><small>{t(`ind.status.${statusOfNc(n.worker)}`)}</small></span>
+                </Button>
+              ))}
+            </div>
+          </div>
+          <KpiTiles
+            items={[
+              { label: t("ind.kpi.done"), value: indDone, unit: `/ ${ind.newcomers.length}`, tone: indDone === ind.newcomers.length ? "good" : undefined },
+              { label: t("ind.kpi.waiting"), value: indWaiting, tone: indWaiting ? "warn" : "good" },
+              { label: t("ind.kpi.status"), value: <span className="sf-kpi-word" data-testid="ind-status">{t(`ind.status.${indStatus}`)}</span>, tone: indStatus === "done" ? "good" : indStatus === "draft" ? "ai" : "warn" },
+            ]}
+          />
+          <div className="card">
+            <h3>{t("ind.draftTitle")}</h3>
+            <p className="muted small">{t("ind.draftLead")}</p>
+            <Draft
+              key={`${nc}-${indText}`}
+              k="ind.draft"
+              tid="ind-draft"
+              text={indText}
+              conf={indConf}
+              why={indWhy}
+              doubts={indDoubts}
+              germanRules={ind.topics.map((x) => ({ ref: x.rule.ref, de: x.rule.de }))}
+              decision={indDec}
+              onAccept={(edited) => decideInduction("confirmed", edited)}
+              onReject={() => decideInduction("rejected")}
+              onUndo={undoInduction}
+            />
+          </div>
+          <div className="card">
+            <h3>{t("ind.confirm.title")}</h3>
+            <p className="muted small">{t("ind.confirm.lead")}</p>
+            <ul className="sf-crewlist" data-testid="ind-confirm">
+              <li className={`sf-worker ${indDec?.action === "confirmed" ? "ok" : ""}`} data-testid="ind-foreman">
+                <div className="sf-who"><strong>{name(ncCrew.foreman)}</strong><small className="muted">{t("crew.foreman")}</small></div>
+                {indDec?.action === "confirmed" ? (
+                  <span className="tag ok"><i aria-hidden="true">✓ </i>{t("ind.confirm.held", { time: time(indDec.at) })}</span>
+                ) : (
+                  <span className="tag warn"><i aria-hidden="true">◆ </i>{t("ind.confirm.notYet")}</span>
+                )}
+              </li>
+              <li className={`sf-worker ${ncDec?.action === "confirmed" ? "ok" : ""}`} data-testid={`ind-worker-${nc}`}>
+                <div className="sf-who"><strong>{name(nc)}</strong><small className="muted">{t("ind.confirm.worker")}</small></div>
+                {ncDec?.action === "confirmed" ? (
+                  <span className="tag ok"><i aria-hidden="true">✓ </i>{t("ind.confirm.confirmedAt", { time: time(ncDec.at) })}</span>
+                ) : (
+                  <span className="tag warn"><i aria-hidden="true">◆ </i>{t("ind.confirm.missing")}</span>
+                )}
+                <div className="sf-act">
+                  {ncDec?.action === "confirmed" ? (
+                    <Button variant="link" onClick={undoInducted}>{t("common:template.undo")}</Button>
+                  ) : (
+                    <Button variant="ok" disabled={indDec?.action !== "confirmed"} aria-label={t("ind.confirm.confirmFor", { name: name(nc) })} data-testid={`inducted-${nc}`} onClick={confirmInducted}>{t("ind.confirm.confirm")}</Button>
+                  )}
+                </div>
+              </li>
+            </ul>
+            {indDec?.action !== "confirmed" && <p className="sf-locked sf-gap" role="note">{t("ind.confirm.needDraft")}</p>}
+            {indStatus === "done" && <EmptyState title={t("ind.confirm.done")} text={t("ind.confirm.doneText")} />}
+          </div>
+          <AuditLog rows={indRows} title={t("ind.log.title")} lead={t("ind.log.lead")} empty={t("ind.log.empty")} />
           <StepActions />
         </>
       ),

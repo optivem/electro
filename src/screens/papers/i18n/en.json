@@ -39,6 +39,7 @@
     "aiRead": "AI from scan · {{conf}}%",
     "corrected": "corrected by the office",
     "briefed": "site briefing confirmed {{date}}",
+    "inducted": "first-week induction completed {{date}}",
     "note": "If the document shows only the month or the year, the deadline counts from the first day, so the warning comes in time."
   },
   "scan": {

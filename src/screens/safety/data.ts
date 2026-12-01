@@ -1,6 +1,8 @@
 // Reference data of this screen, served by the mock API as GET /api/safety. Invented.
 // Weekly safety briefing: the foreman picks topics, the AI drafts the briefing in Serbian from the (invented) German site rules,
-// every worker of the crew confirms on the foreman's phone. The rules are simplified examples, not legal or safety advice.
+// every worker of the crew confirms on the foreman's phone. Second section: the first-week induction of each new worker on a site,
+// drafted the same way, accepted by the foreman and confirmed by the worker on his own phone.
+// The rules are simplified examples, not legal or safety advice.
 import type { Text } from "@/lib/contracts";
 import type { PersonId, SiteId } from "@/screens/home/data";
 import { okId } from "./logic";
@@ -29,11 +31,26 @@ export interface SiteCrew {
   rules: string;
 }
 
+export type InductionKey = "access" | "emergency" | "firstaid" | "switching" | "report";
+
+/** One topic of the first-week induction: same shape as a briefing topic. */
+export type InductionTopic = Omit<SafetyTopic, "key"> & { key: InductionKey };
+
+/** A worker who is new on a site this week and still needs the first-week induction. */
+export interface Newcomer {
+  worker: PersonId;
+  site: SiteId;
+  /** First day on the site (ISO date). */
+  since: string;
+}
+
 export interface SafetyData {
   /** The week the briefing is for (ISO dates). */
   week: { from: string; to: string };
   topics: SafetyTopic[];
   crews: SiteCrew[];
+  /** First-week induction: the topics every new worker hears, and who is new. */
+  induction: { topics: InductionTopic[]; newcomers: Newcomer[] };
   /** Items waiting for a person (one confirmation per worker and site), counted in "needs attention". */
   queue: { id: string }[];
 }
@@ -50,7 +67,7 @@ export interface SafetyLog {
   at: Date;
   id: string;
   action: "confirmed" | "rejected" | "undone" | "cancelled";
-  meta: { kind: "draft" | "confirm"; site: SiteId; worker?: PersonId; topics?: TopicKey[]; edited?: boolean };
+  meta: { kind: "draft" | "confirm" | "induction" | "inducted"; site: SiteId; worker?: PersonId; topics?: TopicKey[]; edited?: boolean };
 }
 
 /** The saved state: decisions, audit log and the topics the foreman picked per site. */
@@ -115,6 +132,60 @@ const TOPICS: SafetyTopic[] = [
   },
 ];
 
+const INDUCTION: InductionTopic[] = [
+  {
+    key: "access",
+    label: { en: "Site access and sign-in", de: "Zugang und Anmeldung", sr: "Улаз на градилиште и пријава" },
+    brief: "Првог дана се пријављујеш у контејнеру руководства градилишта и добијаш пропусницу. Пропусницу носиш видљиво. На градилиште улазиш и излазиш само кроз главну капију.",
+    rule: { ref: "§ 1.2", de: "Jede Person meldet sich vor Arbeitsbeginn im Baucontainer der Bauleitung an und trägt den Baustellenausweis sichtbar.", sr: "Свако се пре почетка рада пријављује у контејнеру руководства и видљиво носи пропусницу." },
+    conf: 96,
+  },
+  {
+    key: "emergency",
+    label: { en: "Emergencies and assembly point", de: "Notfall und Sammelplatz", sr: "Хитни случајеви и збирно место" },
+    brief: "Збирно место и путеви за евакуацију су на плану на огласној табли поред контејнера; пословођа ти их покаже уживо. Број за хитне случајеве у Немачкој је 112. После позива одмах обавести пословођу.",
+    rule: { ref: "§ 8.1", de: "Im Notfall ist der Notruf 112 zu wählen und die Bauleitung zu informieren. Der Sammelplatz ist im Aushang angegeben.", sr: "У хитном случају позвати 112 и обавестити руководство; збирно место је на огласној табли." },
+    conf: 94,
+  },
+  {
+    key: "firstaid",
+    label: { en: "First aid and the first-aid book", de: "Erste Hilfe und Verbandbuch", sr: "Прва помоћ и књига прве помоћи" },
+    brief: "Кутија прве помоћи је у контејнеру и у сваком возилу. Ко пружа прву помоћ пише на огласној табли. И најмања повреда се уписује у књигу прве помоћи, истог дана.",
+    rule: { ref: "§ 8.3", de: "Ersthelfer und Verbandkasten sind im Aushang benannt. Jede Verletzung ist in das Verbandbuch einzutragen.", sr: "Пружаоци прве помоћи и кутија су наведени на огласној табли; свака повреда се уписује у књигу прве помоћи." },
+    conf: 88,
+    doubt: {
+      en: "The list of first aiders on the notice board is not in the documents; the foreman shows it on site.",
+      de: "Die Liste der Ersthelfer im Aushang ist nicht in den Unterlagen; der Polier zeigt sie vor Ort.",
+      sr: "Списак пружалаца прве помоћи са огласне табле није међу документима; пословођа га показује на лицу места.",
+    },
+  },
+  {
+    key: "switching",
+    label: { en: "Switching only with permission", de: "Schalten nur mit Freigabe", sr: "Укључење и искључење само уз дозволу" },
+    brief: "Прве недеље сам не укључујеш и не искључујеш ништа на разводним ормарима. Радиш уз искусног колегу кога одреди пословођа. Пре сваког рада на инсталацији питај да ли је тај део без напона.",
+    rule: { ref: "§ 5.1", de: "Schalthandlungen an Verteilungen nur durch benannte Elektrofachkräfte mit Freigabe der Bauleitung.", sr: "Укључења и искључења на разводним ормарима врше само именовани електричари уз дозволу руководства." },
+    conf: 84,
+    doubt: {
+      en: "The rule does not say who names the electricians; the AI assumed the foreman names the colleague. The foreman checks.",
+      de: "Die Regel sagt nicht, wer die Fachkräfte benennt; die KI hat angenommen, dass der Polier den Kollegen bestimmt. Der Polier prüft das.",
+      sr: "Правило не каже ко именује електричаре; AI је претпоставио да колегу одређује пословођа. Пословођа то проверава.",
+    },
+  },
+  {
+    key: "report",
+    label: { en: "Reporting defects and near misses", de: "Mängel und Beinaheunfälle melden", sr: "Пријава недостатака и скоро-незгода" },
+    brief: "Оштећен алат, кабл или скелу и сваку ситуацију у којој је скоро дошло до незгоде одмах пријави пословођи. Пријава није кривица; тако се спречава следећа незгода.",
+    rule: { ref: "§ 9.1", de: "Mängel, Beinaheunfälle und Unfälle sind unverzüglich dem Vorgesetzten zu melden.", sr: "Недостаци, скоро-незгоде и незгоде одмах се пријављују претпостављеном." },
+    conf: 95,
+  },
+];
+
+/** New this week: first days on the site (the people come from the shared list on /). */
+const NEWCOMERS: Newcomer[] = [
+  { worker: "milos", site: "P3", since: "2026-11-23" },
+  { worker: "stefan", site: "P1", since: "2026-11-25" },
+];
+
 const CREWS: SiteCrew[] = [
   { site: "P1", foreman: "marko", workers: ["marko", "stefan"], rules: "Baustellenordnung Bürohaus Leipzig" },
   { site: "P2", foreman: "nenad", workers: ["nenad", "ivan"], rules: "Baustellenordnung Krankenhausneubau Kassel" },
@@ -126,5 +197,6 @@ export const DATA: SafetyData = {
   week: { from: "2026-11-23", to: "2026-11-29" },
   topics: TOPICS,
   crews: CREWS,
+  induction: { topics: INDUCTION, newcomers: NEWCOMERS },
   queue: CREWS.flatMap((c) => c.workers.map((w) => ({ id: okId(c.site, w) }))),
 };

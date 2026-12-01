@@ -22,7 +22,8 @@
   "steps": {
     "topics": "Themen",
     "draft": "Entwurf",
-    "crew": "Kolonne bestätigt"
+    "crew": "Kolonne bestätigt",
+    "induction": "Neue Arbeiter"
   },
   "topics": {
     "title": "Themen der Unterweisung dieser Woche",
@@ -78,5 +79,66 @@
     "cancelled": "Bestätigung aufgehoben",
     "foreman": "Polier {{name}}",
     "onPhone": "auf dem Handy von {{name}}"
+  },
+  "ind": {
+    "banner": "Die Themen der Ersteinweisung und die Baustellenregeln sind erfundene, vereinfachte Beispiele. Sie sind keine Sicherheitsberatung; es gelten die Regeln und die Einweisung der echten Baustelle.",
+    "guard": "Die KI entwirft die Einweisung; der Polier entscheidet, was gesagt wird, und hält sie, und der neue Arbeiter bestätigt sie selbst auf seinem Handy. Jeder Schritt wird mit Uhrzeit protokolliert.",
+    "title": "Ersteinweisung neuer Arbeiter",
+    "lead": "Wer neu auf einer Baustelle ist, bekommt in der ersten Woche eine Einweisung: Zugang, Notfall, Erste Hilfe, Schalten und Melden. Die KI entwirft sie auf Serbisch aus der Baustellenordnung.",
+    "picker": "Neuer Arbeiter",
+    "since": "{{site}} · seit {{date}}",
+    "status": {
+      "draft": "KI-Entwurf wartet",
+      "rejected": "Entwurf abgelehnt",
+      "waiting": "Wartet auf den Arbeiter",
+      "done": "Einweisung abgeschlossen"
+    },
+    "kpi": {
+      "done": "Einweisungen abgeschlossen",
+      "waiting": "Wartet auf den Arbeiter",
+      "status": "Einweisung"
+    },
+    "draftTitle": "Einweisung für den neuen Arbeiter",
+    "draftLead": "Die KI hat die Einweisung aus der Baustellenordnung entworfen. Der Polier liest sie, ändert sie bei Bedarf und nimmt sie an oder lehnt sie ab.",
+    "whyText": "{{name}} hat am {{date}} auf {{site}} angefangen. {{n}} Themen der Einweisung, jedes mit seiner Regel ({{refs}}) aus „{{rules}}“ auf Serbisch zusammengefasst. Die Sicherheit ist die der unsichersten Zusammenfassung.",
+    "draft": {
+      "kind": "KI-Entwurf · Einweisung auf Serbisch für den neuen Arbeiter",
+      "why": "Warum: {{reason}}",
+      "lang": "Die Einweisung ist in jeder Sprache des Bildschirms serbisch, weil der Arbeiter sie auf Serbisch hört.",
+      "editLabel": "Text der Einweisung (Serbisch)",
+      "saveEdit": "Mit Änderungen annehmen",
+      "edit": "Bearbeiten",
+      "edited": "Vom Polier geändert",
+      "rulesDe": "Deutsche Baustellenordnung (Originaltext)",
+      "accept": "Annehmen",
+      "reject": "Ablehnen",
+      "accepted": "Einweisung angenommen",
+      "acceptedEdited": "Mit Änderungen angenommen",
+      "rejected": "Entwurf abgelehnt"
+    },
+    "confirm": {
+      "title": "Bestätigungen",
+      "lead": "Der Polier nimmt die Einweisung an und hält sie vor Ort; danach bestätigt der neue Arbeiter auf seinem eigenen Handy, dass er sie gehört und verstanden hat.",
+      "held": "Angenommen {{time}}",
+      "notYet": "Noch nicht angenommen",
+      "worker": "Neuer Arbeiter",
+      "confirm": "Auf meinem Handy bestätigen",
+      "confirmFor": "{{name}}: Einweisung auf meinem Handy bestätigen",
+      "confirmedAt": "Bestätigt {{time}}",
+      "missing": "Nicht bestätigt",
+      "needDraft": "Zuerst nimmt der Polier die Einweisung an; dann bestätigt der Arbeiter hier.",
+      "done": "Einweisung abgeschlossen",
+      "doneText": "Die abgeschlossene Einweisung zählt in der Spalte Sicherheitsunterweisung der Papiertabelle."
+    },
+    "log": {
+      "title": "Protokoll der Einweisungen",
+      "lead": "Jede Entscheidung zu einer Einweisung und jede Bestätigung, mit Uhrzeit und wer. Neueste zuerst.",
+      "empty": "Noch keine Einweisung entschieden.",
+      "draftOk": "Einweisung angenommen",
+      "draftEdited": "Mit Änderungen angenommen",
+      "draftNo": "Entwurf abgelehnt",
+      "confirmed": "Vom Arbeiter bestätigt",
+      "ownPhone": "{{name}} auf seinem eigenen Handy"
+    }
   }
 }

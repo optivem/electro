@@ -54,3 +54,4 @@
   .sf-act { grid-column: 1 / -1; }
   .sf-act .btn:not(.link) { flex: 1 1 100%; }
 }
+.sf-gap { margin: 12px 0 0; }

@@ -39,6 +39,7 @@
     "aiRead": "KI aus Scan · {{conf}} %",
     "corrected": "vom Büro korrigiert",
     "briefed": "Baustellenunterweisung bestätigt am {{date}}",
+    "inducted": "Ersteinweisung abgeschlossen am {{date}}",
     "note": "Steht auf dem Dokument nur Monat oder Jahr, zählt die Frist ab dem ersten Tag, damit die Warnung rechtzeitig kommt."
   },
   "scan": {
