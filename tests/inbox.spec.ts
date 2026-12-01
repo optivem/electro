@@ -74,3 +74,51 @@ test('/inbox: confirming and correcting update the KPIs, the destination and the
   await expectNoHorizontalScroll(page);
   expect(errors).toEqual([]);
 });
+
+test('/inbox: the office asks for a reply draft, accepts or edits it, sends it itself and marks it sent', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/inbox?lang=en&theme=light');
+  const replies = page.getByTestId('replies');
+  await expect(replies).toContainText('No reply draft waiting');
+
+  // Ask for both drafts: German text, summary in the viewer's language, reason and confidence.
+  await page.getByTestId('ask-IN-4').getByRole('button', { name: 'Draft a reply (AI)' }).click();
+  await page.getByTestId('ask-IN-6').getByRole('button', { name: 'Draft a reply (AI)' }).click();
+  await expect(page.getByTestId('ask-IN-4')).toContainText('Reply draft requested');
+  const kassel = replies.locator('#b-IN-4');
+  await expect(kassel.locator('pre[lang="de"]')).toContainText('die Verteiler bis zum 18.12.2026 setzen kann');
+  await expect(kassel.locator('.ib-sum[lang="en"]')).toContainText('set the boards by 18 Dec');
+  await expect(kassel).toContainText('Why: The letter asks for exactly this confirmation');
+  await expect(kassel).toContainText('88%');
+  const leipzig = replies.locator('#b-IN-6');
+  await expect(leipzig).toContainText('Low confidence: check facts and dates');
+
+  // Accept the first as drafted; nothing is sent until the office marks it sent.
+  await kassel.getByRole('button', { name: 'Confirm', exact: true }).click();
+  await expect(kassel).toContainText('Send it from the office mail');
+  await expect(kpi(page, 'Replies to send')).toHaveText('1');
+  await page.getByTestId('mark-sent-IN-4').click();
+  await expect(page.getByTestId('sent-IN-4')).toContainText('Sent from the office mail');
+  await expect(kpi(page, 'Replies to send')).toHaveText('0');
+
+  // Edit the second: the edited German text is what is accepted.
+  await page.getByTestId('reply-editbtn-IN-6').click();
+  await page.getByTestId('reply-edit-IN-6').fill('Sehr geehrte Damen und Herren,\n\nwir melden uns bis Montag mit einem Termin.');
+  await leipzig.getByRole('button', { name: 'Save and accept' }).click();
+  await expect(page.getByTestId('reply-text-IN-6')).toContainText('wir melden uns bis Montag');
+  await expect(leipzig).toContainText('Edited by the office');
+  await expectNoHorizontalScroll(page);
+
+  // Everything survives a reload and is in the log with who decided.
+  await page.goto('/inbox?lang=en&theme=light#step-2');
+  await page.reload();
+  const log = page.locator('.audit li');
+  await expect(log).toHaveCount(5);
+  await expect(log.first()).toContainText('Reply edited and accepted');
+  await expect(log.nth(1)).toContainText('Marked as sent');
+  await expect(log.nth(2)).toContainText('Reply accepted');
+  await expect(log.first()).toContainText('AI 64%');
+  await expectNoHorizontalScroll(page);
+  expect(errors).toEqual([]);
+});

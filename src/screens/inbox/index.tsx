@@ -9,6 +9,8 @@ import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { DecisionButtons } from "@/module-template/DecisionButtons";
+import { SuggestionQueue, type Suggestion } from "@/module-template/SuggestionQueue";
+import { useRole } from "@/lib/useRole";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisions, type Decision, type Decisions, type DecisionsState, type LogEntry, type Persist } from "@/module-template/useDecisions";
 import { api } from "@/lib/api";
@@ -19,9 +21,20 @@ import { ITEM_TYPES, type HandlerId, type InboxData, type InboxItem, type Routin
 import { destinationOf, formatReceived, inboxCounts, isLow, sameRouting } from "./logic";
 import "./style.css";
 
-type Meta = { route: Routing; prev?: Routing };
+type RouteMeta = { route: Routing; prev?: Routing };
+/** Audit meta of a reply draft: what happened, the AI's confidence, and the text the office accepted (when edited). */
+type ReplyStep = "requested" | "accepted" | "edited" | "rejected" | "sent" | "unsent" | "undone";
+type ReplyMeta = { reply: ReplyStep; conf: number; text?: string };
+type Meta = RouteMeta | ReplyMeta;
 type Home = HomeDto["data"];
-type Decide = (id: string, action: "confirmed" | "rejected" | "undone", meta: Meta) => void;
+type Decide = (id: string, action: "confirmed" | "rejected" | "undone", meta: Meta, reason?: number) => void;
+
+const isReply = (m: Meta): m is ReplyMeta => "reply" in m;
+// Decision ids of the reply flow, next to the routing decision (keyed by the item id):
+// asked = the office asked for a draft, reply = accept/edit/reject of the draft, sent = the office sent it from its own mail.
+const askedId = (id: string) => `ask:${id}`;
+const replyId = (id: string) => `reply:${id}`;
+const sentId = (id: string) => `sent:${id}`;
 
 function useText() {
   const { i18n } = useTranslation("inbox");
@@ -72,6 +85,28 @@ function Thumb({ item }: { item: InboxItem }) {
 
 interface ItemProps { item: InboxItem; data: InboxData; home: Home; decisions: Decisions; current?: Routing; decide: Decide }
 
+const showDraft = (id: string) =>
+  requestAnimationFrame(() => document.getElementById(`b-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+
+/** Under a German letter: ask the AI for a reply draft, or jump to the one already asked for. */
+function AskReply({ item, decisions, decide }: { item: InboxItem; decisions: Decisions; decide: Decide }) {
+  const { t } = useTranslation("inbox");
+  if (!item.reply) return null;
+  const asked = !!decisions[askedId(item.id)];
+  return (
+    <div className="ib-ask" data-testid={`ask-${item.id}`}>
+      {asked ? (
+        <>
+          <span className="small muted">{t("reply.asked")}</span>
+          <Button variant="link" onClick={() => showDraft(item.id)}>{t("reply.show")}</Button>
+        </>
+      ) : (
+        <Button className="ib-ask-btn" onClick={() => { decide(askedId(item.id), "confirmed", { reply: "requested", conf: item.reply!.conf }); showDraft(item.id); }}>{t("reply.ask")}</Button>
+      )}
+    </div>
+  );
+}
+
 function Item({ item, data, home, decisions, current, decide }: ItemProps) {
   const { t } = useTranslation("inbox");
   const tx = useText();
@@ -107,6 +142,7 @@ function Item({ item, data, home, decisions, current, decide }: ItemProps) {
                 <b>{t("letter.summary")}</b>
                 <p>{item.letter.summarySr}</p>
               </div>
+              <AskReply item={item} decisions={decisions} decide={decide} />
             </div>
           )}
           <div className="ib-sugg">
@@ -168,11 +204,111 @@ function Item({ item, data, home, decisions, current, decide }: ItemProps) {
   );
 }
 
+/** The reply text and how it stands: open, accepted (as drafted or edited), rejected; plus when it was marked sent. */
+interface ReplyState { item: InboxItem; text: string; edited: boolean; decision?: Decision; sent?: LogEntry<Meta> }
+
+function ReplyBody({ r, decide }: { r: ReplyState; decide: Decide }) {
+  const { t, i18n } = useTranslation("inbox");
+  const tx = useText();
+  const draft = r.item.reply!;
+  const [editing, setEditing] = useState(false);
+  const [val, setVal] = useState(r.text);
+  const save = () => {
+    setEditing(false);
+    const text = val.trim();
+    if (!text || text === draft.de) decide(replyId(r.item.id), "confirmed", { reply: "accepted", conf: draft.conf });
+    else decide(replyId(r.item.id), "confirmed", { reply: "edited", conf: draft.conf, text });
+  };
+  return (
+    <div className="ib-reply">
+      {editing ? (
+        <div className="ib-edit">
+          <label htmlFor={`re-${r.item.id}`} className="small">{t("reply.editLabel")}</label>
+          <textarea id={`re-${r.item.id}`} lang="de" rows={10} value={val} onChange={(e) => setVal(e.target.value)} data-testid={`reply-edit-${r.item.id}`} />
+          <div className="ai-btns">
+            <Button variant="ok" onClick={save}>{t("reply.saveEdit")}</Button>
+            <Button onClick={() => { setEditing(false); setVal(r.text); }}>{t("common:template.cancel")}</Button>
+          </div>
+        </div>
+      ) : (
+        <>
+          <b className="ib-reply-h">{t("reply.text")}</b>
+          <pre className="ib-reply-de" lang="de" data-testid={`reply-text-${r.item.id}`}>{r.text}</pre>
+          {r.edited && <p className="tag info">{t("reply.edited")}</p>}
+          {!r.decision && <Button onClick={() => { setVal(r.text); setEditing(true); }} data-testid={`reply-editbtn-${r.item.id}`}>{t("reply.edit")}</Button>}
+        </>
+      )}
+      <div className="ib-sum" lang={langOf(i18n.language)}>
+        <b>{t(r.edited ? "reply.summaryDraft" : "reply.summary")}</b>
+        <p>{tx(draft.summary)}</p>
+      </div>
+      <p className="small">{t("reply.why", { reason: tx(draft.reason) })}</p>
+    </div>
+  );
+}
+
+/** The reply drafts the office asked for, in the shared suggestion queue: accept, edit or reject, then send from the office mail and mark it sent. */
+function Replies({ replies, home, decisions, decide }: { replies: ReplyState[]; home: Home; decisions: Decisions; decide: Decide }) {
+  const { t, i18n } = useTranslation("inbox");
+  const tx = useText();
+  const { who } = useRole();
+  const locale = localeOf(i18n.language);
+  const siteOf = (id: SiteId | null) => { const s = home.sites.find((x) => x.id === id); return id ? `${id} ${s ? tx(s.city) : ""}`.trim() : t("noSite"); };
+  const conf = (id: string) => replies.find((r) => r.item.id === id)?.item.reply?.conf ?? 0;
+  const items: Suggestion[] = replies.map((r) => {
+    const id = r.item.id;
+    const dec = r.decision?.action;
+    const impact = dec === "rejected" ? t("reply.rejectedNote")
+      : dec !== "confirmed" ? t("reply.open")
+      : r.sent ? (
+        <span className="ib-sent" data-testid={`sent-${id}`}>
+          <span className="tag approved">{t("reply.sent", { who: who(r.sent.by) ?? t("log.office"), time: r.sent.at.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }) })}</span>
+          <Button variant="link" onClick={() => decide(sentId(id), "undone", { reply: "unsent", conf: conf(id) })}>{t("reply.unsend")}</Button>
+        </span>
+      ) : (
+        <span className="ib-sent">
+          <span>{t("reply.toSend")}</span>
+          <Button variant="primary" onClick={() => decide(sentId(id), "confirmed", { reply: "sent", conf: conf(id) })} data-testid={`mark-sent-${id}`}>{t("reply.markSent")}</Button>
+        </span>
+      );
+    return {
+      id,
+      kicker: t("reply.kicker", { site: siteOf(r.item.suggestion.site) }),
+      title: tx(r.item.short),
+      confidence: r.item.reply!.conf,
+      body: <ReplyBody key={`${id}-${r.text.length}-${dec ?? ""}`} r={r} decide={decide} />,
+      impact,
+    };
+  });
+  return (
+    <div className="card" data-testid="replies">
+      <h3>{t("reply.title")}</h3>
+      <p className="muted small">{t("reply.lead")}</p>
+      <SuggestionQueue
+        items={items}
+        decisions={Object.fromEntries(replies.filter((r) => r.decision).map((r) => [r.item.id, r.decision!]))}
+        rejectReasons={[0, 1, 2, 3].map((i) => t(`reply.rejectWhy.${i}`))}
+        lowBelow={70}
+        lowFlag={t("reply.low")}
+        empty={t("reply.empty")}
+        onConfirm={(id) => decide(replyId(id), "confirmed", { reply: "accepted", conf: conf(id) })}
+        onReject={(id, reason) => decide(replyId(id), "rejected", { reply: "rejected", conf: conf(id) }, reason)}
+        onUndo={(id) => {
+          // Taking the decision back also takes back "sent": a draft that is open again was not sent.
+          if (decisions[sentId(id)]) decide(sentId(id), "undone", { reply: "unsent", conf: conf(id) });
+          decide(replyId(id), "undone", { reply: "undone", conf: conf(id) });
+        }}
+      />
+    </div>
+  );
+}
+
 function Inbox({ dto, home }: { dto: InboxDto; home: Home }) {
   const { t, i18n } = useTranslation("inbox");
   const tx = useText();
   const data = dto.data;
   const labels = useLabels(data, home);
+  const { who } = useRole();
   const { decisions, log, decide } = useDecisions<Meta>({ saved: dto.state, save: api.inbox.save } as unknown as Persist<DecisionsState<Decision, LogEntry<Meta>>>);
 
   // The current routing of a decided item: the suggestion when confirmed, the newest correction when corrected.
@@ -181,8 +317,18 @@ function Inbox({ dto, home }: { dto: InboxDto; home: Home }) {
     const d = decisions[item.id]?.action;
     if (!d) continue;
     const e = log.find((x) => x.id === item.id && x.action === d);
-    current[item.id] = e?.meta.route ?? item.suggestion;
+    current[item.id] = e && !isReply(e.meta) ? e.meta.route : item.suggestion;
   }
+
+  // Reply drafts the office asked for: the current text is the newest accepted edit, else the AI draft.
+  const replies: ReplyState[] = data.items.filter((item) => item.reply && decisions[askedId(item.id)]).map((item) => {
+    const decision = decisions[replyId(item.id)];
+    const accepted = decision?.action === "confirmed" ? log.find((x) => x.id === replyId(item.id) && x.action === "confirmed") : undefined;
+    const text = accepted && isReply(accepted.meta) && accepted.meta.text ? accepted.meta.text : item.reply!.de;
+    const sent = decisions[sentId(item.id)] ? log.find((x) => x.id === sentId(item.id) && x.action === "confirmed") : undefined;
+    return { item, text, edited: text !== item.reply!.de, decision, sent };
+  });
+  const toSend = replies.filter((r) => r.decision?.action === "confirmed" && !r.sent).length;
 
   const c = inboxCounts(data.items, (id) => !!decisions[id]);
   const kpis = (
@@ -191,23 +337,42 @@ function Inbox({ dto, home }: { dto: InboxDto; home: Home }) {
         { label: t("kpi.unrouted"), value: c.unrouted, tone: c.unrouted ? "ai" : "good" },
         { label: t("kpi.low"), value: c.low, tone: c.low ? "warn" : "good" },
         { label: t("kpi.routed"), value: c.routed, tone: c.routed ? "good" : undefined },
+        { label: t("kpi.toSend"), value: toSend, tone: toSend ? "warn" : undefined },
       ]}
     />
   );
 
   const locale = localeOf(i18n.language);
   const rows: AuditRow[] = log.map((e: LogEntry<Meta>, i) => {
+    const m = e.meta;
+    const time = e.at.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+    const by = who(e.by) ?? t("log.office");
+    if (isReply(m)) {
+      const item = data.items.find((x) => e.id.endsWith(`:${x.id}`));
+      return {
+        key: `${e.at.getTime()}-${i}`,
+        time,
+        action: e.action,
+        actionLabel: t(`log.reply.${m.reply}`),
+        tone: m.reply === "rejected" ? "rejected" : m.reply === "accepted" || m.reply === "edited" || m.reply === "sent" ? "approved" : "",
+        title: item ? tx(item.short) : e.id,
+        subject: t("log.replySubject", { conf: m.conf }),
+        change: m.reply === "edited" ? t("reply.edited") : undefined,
+        reason: m.reply === "rejected" && e.reason !== undefined ? t(`reply.rejectWhy.${e.reason}`) : undefined,
+        by,
+      };
+    }
     const item = data.items.find((x) => x.id === e.id);
     return {
       key: `${e.at.getTime()}-${i}`,
-      time: e.at.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" }),
+      time,
       action: e.action,
       actionLabel: t(`log.${e.action}`),
       tone: e.action === "rejected" ? "warn" : undefined,
       title: item ? tx(item.short) : e.id,
-      subject: e.action === "undone" ? undefined : labels.destText(e.meta.route),
-      change: e.meta.prev ? `${labels.routing(e.meta.prev)} → ${labels.routing(e.meta.route)}` : labels.routing(e.meta.route),
-      by: t("log.office"),
+      subject: e.action === "undone" ? undefined : labels.destText(m.route),
+      change: m.prev ? `${labels.routing(m.prev)} → ${labels.routing(m.route)}` : labels.routing(m.route),
+      by,
     };
   });
 
@@ -225,6 +390,7 @@ function Inbox({ dto, home }: { dto: InboxDto; home: Home }) {
               {data.items.map((item) => <Item key={item.id} item={item} data={data} home={home} decisions={decisions} current={current[item.id]} decide={decide} />)}
             </div>
           </div>
+          <Replies replies={replies} home={home} decisions={decisions} decide={decide} />
           <StepActions />
         </>
       ),

@@ -19,6 +19,10 @@ export interface Handler { id: HandlerId; name: Text; role: Text }
 /** Where an item goes: its type, the site (null = company-wide) and who handles it (null = nobody, archive only). */
 export interface Routing { type: ItemType; site: SiteId | null; handler: HandlerId | null }
 
+/** An AI reply draft: the German text (stays German in every language), its summary in the viewer's language, why the AI wrote it so, and how sure it is.
+ *  The AI never sends it: the office sends it from its own mail and marks it sent. */
+export interface ReplyDraft { de: string; summary: Text; reason: Text; conf: number }
+
 export interface InboxItem {
   id: string;
   channel: Channel;
@@ -34,6 +38,8 @@ export interface InboxItem {
   subject: Text;
   /** German letters: the original text, shown in German in every language, and the AI's summary in Serbian. */
   letter?: { original: string; summarySr: string };
+  /** German letters that need an answer: the reply draft the AI writes when the office asks for one. */
+  reply?: ReplyDraft;
   suggestion: Routing;
   reason: Text;
   conf: number;
@@ -98,6 +104,20 @@ const ITEMS: InboxItem[] = [
       original: "Sehr geehrte Damen und Herren, aufgrund verspäteter Trockenbauarbeiten verschiebt sich die Übergabe der Verteilerräume im Bauteil B auf den 14.12.2026. Wir bitten um Ihre Bestätigung bis zum 03.12.2026, dass Ihre Kolonne die Verteiler bis zum 18.12.2026 setzen kann. Mit freundlichen Grüßen, Ihre Bauleitung",
       summarySr: "Због каснења суве градње предаја просторија за разводне ормане у крилу Б помера се на 14.12.2026. Надзор тражи потврду до 03.12.2026. да наша екипа може да постави ормане до 18.12.2026.",
     },
+    reply: {
+      de: "Sehr geehrte Damen und Herren,\n\nvielen Dank für Ihr Schreiben zur Übergabe der Verteilerräume im Bauteil B. Wir bestätigen, dass unsere Kolonne nach der Übergabe am 14.12.2026 die Verteiler bis zum 18.12.2026 setzen kann.\n\nBitte informieren Sie uns umgehend, falls sich der Übergabetermin erneut verschiebt.\n\nMit freundlichen Grüßen\nVoltana d.o.o., Projektleitung",
+      summary: {
+        en: "We confirm that the crew can set the boards by 18 Dec after the handover on 14 Dec, and ask to be told at once if the date moves again.",
+        de: "Wir bestätigen, dass die Kolonne die Verteiler nach der Übergabe am 14.12. bis zum 18.12. setzen kann, und bitten um sofortige Nachricht, falls sich der Termin erneut verschiebt.",
+        sr: "Потврђујемо да екипа може да постави ормане до 18.12. после предаје 14.12. и тражимо да нас одмах обавесте ако се термин поново помери.",
+      },
+      reason: {
+        en: "The letter asks for exactly this confirmation by 3 Dec. The P2 crew plan shows the crew on site in that week, so 18 Dec fits.",
+        de: "Das Schreiben verlangt genau diese Bestätigung bis 03.12. Laut Kolonnenplan P2 ist die Kolonne in der Woche vor Ort, der 18.12. passt also.",
+        sr: "Писмо тражи управо ову потврду до 03.12. По плану екипе P2 екипа је те недеље на градилишту, па 18.12. одговара.",
+      },
+      conf: 88,
+    },
     suggestion: { type: "letter", site: "P2", handler: "ana" },
     reason: { en: "Sender and the reference “Bauteil B” match site P2. The letter asks for a confirmation by 3 Dec, so it goes to the project lead.", de: "Absender und der Bezug „Bauteil B“ passen zur Baustelle P2. Das Schreiben verlangt eine Bestätigung bis 03.12., daher an die Projektleitung.", sr: "Пошиљалац и ознака „Bauteil B“ одговарају градилишту P2. Писмо тражи потврду до 03.12, зато иде руководиоцу пројекта." },
     conf: 91,
@@ -125,6 +145,20 @@ const ITEMS: InboxItem[] = [
     letter: {
       original: "Sehr geehrte Damen und Herren, bei der Begehung am 26.11.2026 wurden folgende Mängel festgestellt: 1. Die Abdeckungen der Etagenverteiler im 3. OG fehlen. 2. Die Kabelbeschriftung in Raum 3.14 ist unvollständig. Bitte beseitigen Sie die Mängel bis zum 04.12.2026. Mit freundlichen Grüßen, Ihre Bauleitung",
       summarySr: "На обиласку 26.11.2026. надзор је нашао два недостатка: недостају поклопци спратних разводних ормана на 3. спрату и обележавање каблова у просторији 3.14. није потпуно. Рок за отклањање је 04.12.2026.",
+    },
+    reply: {
+      de: "Sehr geehrte Damen und Herren,\n\nvielen Dank für Ihr Schreiben nach der Begehung am 26.11.2026. Wir bestätigen den Eingang der Mängelanzeige.\n\nDie fehlenden Abdeckungen der Etagenverteiler im 3. OG und die unvollständige Kabelbeschriftung in Raum 3.14 werden bis zum 04.12.2026 beseitigt. Nach Abschluss melden wir uns zur Abnahme.\n\nMit freundlichen Grüßen\nVoltana d.o.o., Projektleitung",
+      summary: {
+        en: "We confirm receipt of the defect notice and promise to fit the missing board covers on the 3rd floor and finish the cable labels in room 3.14 by 4 Dec, then ask for an inspection.",
+        de: "Wir bestätigen den Eingang der Mängelanzeige und sagen zu, die fehlenden Verteilerabdeckungen im 3. OG und die Kabelbeschriftung in Raum 3.14 bis zum 04.12. zu erledigen; danach melden wir uns zur Abnahme.",
+        sr: "Потврђујемо пријем пријаве недостатака и обећавамо да ћемо до 04.12. поставити поклопце ормана на 3. спрату и довршити обележавање каблова у просторији 3.14, па онда позвати на пријем.",
+      },
+      reason: {
+        en: "The letter sets a deadline of 4 Dec, so the draft confirms it. Low confidence: the AI does not know whether the covers are in stock; ask the site lead before promising the date.",
+        de: "Das Schreiben setzt eine Frist bis 04.12., daher bestätigt der Entwurf sie. Geringe Sicherheit: Die KI weiß nicht, ob die Abdeckungen auf Lager sind; vor der Zusage den Bauleiter fragen.",
+        sr: "Писмо даје рок до 04.12, па га нацрт потврђује. Ниска сигурност: AI не зна да ли су поклопци на стању; пре обећања рока питати шефа градилишта.",
+      },
+      conf: 64,
     },
     suggestion: { type: "letter", site: "P1", handler: "ana" },
     reason: { en: "Written as a letter, but it lists numbered defects with a deadline; it may belong in the defect list. Check before routing.", de: "Als Schreiben verfasst, enthält aber nummerierte Mängel mit Frist; gehört eventuell in die Mängelliste. Vor dem Zuordnen prüfen.", sr: "Написано као писмо, али набраја недостатке са роком; можда спада у листу недостатака. Проверити пре распоређивања." },

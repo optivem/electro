@@ -54,3 +54,15 @@ a.ib-dest { display: inline-flex; align-items: center; min-height: 40px; color: 
 .ib-done li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding: 8px 0; border-top: 1px solid var(--t-border); min-height: 44px; }
 .ib-done li:first-child { border-top: 0; }
 .ib-done-name { min-width: 0; overflow-wrap: anywhere; }
+
+/* Reply draft: ask under a German letter; the draft in German with its summary, reason and confidence in the reply queue. */
+.ib-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.ib-reply { display: grid; gap: 8px; margin-top: 6px; }
+.ib-reply-h { font-size: 13px; color: var(--t-primary); }
+.ib-reply-de { margin: 0; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; font-size: 14px; line-height: 1.5; color: var(--t-ink); background: var(--t-neutral-bg); border-left: 3px solid var(--t-border); border-radius: 0 var(--t-radius-card) var(--t-radius-card) 0; }
+.ib-reply > .btn, .ib-reply > .tag { justify-self: start; }
+.ib-edit { display: flex; flex-direction: column; gap: 6px; }
+.ib-edit textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; line-height: 1.5; padding: 10px; color: var(--t-ink); background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); resize: vertical; }
+.ib-edit .ai-btns { justify-content: flex-start; }
+.ib-sent { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.ib-sent .tag { white-space: normal; }

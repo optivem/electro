@@ -8,7 +8,8 @@
   "kpi": {
     "unrouted": "Noch nicht zugeordnet",
     "low": "Geringe Sicherheit (unter 70 %)",
-    "routed": "Heute zugeordnet"
+    "routed": "Heute zugeordnet",
+    "toSend": "Antworten zu senden"
   },
   "channel": {
     "email": "E-Mail",
@@ -79,6 +80,46 @@
     "office": "Büro",
     "confirmed": "Bestätigt",
     "rejected": "Korrigiert",
-    "undone": "Zurückgenommen"
+    "undone": "Zurückgenommen",
+    "reply": {
+      "requested": "Antwortentwurf angefordert",
+      "accepted": "Antwort übernommen",
+      "edited": "Antwort bearbeitet und übernommen",
+      "rejected": "Antwort verworfen",
+      "sent": "Als gesendet markiert",
+      "unsent": "Als nicht gesendet markiert",
+      "undone": "Antwortentscheidung zurückgenommen"
+    },
+    "replySubject": "Antwortentwurf · KI {{conf}} %"
+  },
+  "reply": {
+    "ask": "Antwort entwerfen (KI)",
+    "asked": "Antwortentwurf angefordert",
+    "show": "Antwortentwurf zeigen",
+    "title": "Antwortentwürfe",
+    "lead": "Die KI entwirft die Antwort auf Deutsch; das Büro übernimmt, bearbeitet oder verwirft sie, sendet sie aus dem eigenen Postfach und markiert sie hier als gesendet. Die KI sendet nie etwas.",
+    "empty": "Kein Antwortentwurf wartet auf eine Entscheidung. Fordern Sie oben bei einem deutschen Schreiben einen an.",
+    "kicker": "Antwort · {{site}}",
+    "text": "Antwortentwurf (Deutsch, KI)",
+    "summary": "Zusammenfassung (KI)",
+    "why": "Warum: {{reason}}",
+    "low": "Geringe Sicherheit: Fakten und Termine vor dem Übernehmen mit der Baustelle prüfen.",
+    "edit": "Text bearbeiten",
+    "editLabel": "Antworttext (Deutsch)",
+    "saveEdit": "Speichern und übernehmen",
+    "edited": "Vom Büro bearbeitet",
+    "open": "Nichts wird gesendet. Nach dem Übernehmen sendet das Büro sie aus dem eigenen Postfach.",
+    "toSend": "Übernommen. Aus dem Büropostfach senden, dann als gesendet markieren.",
+    "markSent": "Als gesendet markieren",
+    "sent": "Aus dem Büropostfach gesendet · {{who}} · {{time}}",
+    "unsend": "Doch nicht gesendet",
+    "rejectedNote": "Verworfen; es wird nichts gesendet.",
+    "rejectWhy": {
+      "0": "Fakten oder Termine falsch",
+      "1": "Ton passt nicht",
+      "2": "Wir antworten telefonisch",
+      "3": "Keine Antwort nötig"
+    },
+    "summaryDraft": "Zusammenfassung des KI-Entwurfs (vor der Bearbeitung)"
   }
 }

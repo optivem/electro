@@ -8,7 +8,8 @@
   "kpi": {
     "unrouted": "Not routed yet",
     "low": "Low confidence (under 70%)",
-    "routed": "Routed today"
+    "routed": "Routed today",
+    "toSend": "Replies to send"
   },
   "channel": {
     "email": "E-mail",
@@ -79,6 +80,46 @@
     "office": "Office",
     "confirmed": "Confirmed",
     "rejected": "Corrected",
-    "undone": "Undone"
+    "undone": "Undone",
+    "reply": {
+      "requested": "Reply draft requested",
+      "accepted": "Reply accepted",
+      "edited": "Reply edited and accepted",
+      "rejected": "Reply rejected",
+      "sent": "Marked as sent",
+      "unsent": "Marked not sent",
+      "undone": "Reply decision undone"
+    },
+    "replySubject": "Reply draft · AI {{conf}}%"
+  },
+  "reply": {
+    "ask": "Draft a reply (AI)",
+    "asked": "Reply draft requested",
+    "show": "Show the reply draft",
+    "title": "Reply drafts",
+    "lead": "The AI drafts the answer in German; the office accepts, edits or rejects it, then sends it from its own mail and marks it sent here. The AI never sends anything.",
+    "empty": "No reply draft waiting for a decision. Ask for one at a German letter above.",
+    "kicker": "Reply · {{site}}",
+    "text": "Reply draft (German, AI)",
+    "summary": "Summary (AI)",
+    "why": "Why: {{reason}}",
+    "low": "Low confidence: check facts and dates with the site before accepting.",
+    "edit": "Edit the text",
+    "editLabel": "Reply text (German)",
+    "saveEdit": "Save and accept",
+    "edited": "Edited by the office",
+    "open": "Nothing is sent. Once accepted, the office sends it from its own mail.",
+    "toSend": "Accepted. Send it from the office mail, then mark it sent.",
+    "markSent": "Mark as sent",
+    "sent": "Sent from the office mail · {{who}} · {{time}}",
+    "unsend": "Not sent after all",
+    "rejectedNote": "Rejected; nothing will be sent.",
+    "rejectWhy": {
+      "0": "Facts or dates are wrong",
+      "1": "The tone is not right",
+      "2": "We answer by phone",
+      "3": "No reply is needed"
+    },
+    "summaryDraft": "Summary of the AI draft (before the edit)"
   }
 }
