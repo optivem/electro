@@ -29,7 +29,7 @@ This repo follows the demo-app standard in [optivem/demo](https://github.com/opt
 ## Conventions
 
 - Phone first: design at 360px, then widen. Tap targets at least 44px. No horizontal scroll at 360px.
-- Phones: top bar with a menu drawer. Desktop (>= 900px): left sidebar with the areas from the registry.
+- Phones (< 900px): top bar with a menu drawer, plus a bottom bar (Home · Field · Office · Planning) for one-handed use; content keeps safe-area padding above it. Desktop (>= 900px): left sidebar with the areas from the registry.
 - Colours: graphite and deep blue, one safety-yellow accent. Use only the `--t-*` tokens in `src/styles/theme.css`; every screen must work in light and dark.
 - Language and theme are stored in localStorage and can be set with `?lang=en|de|sr&theme=light|dark` (`?language=` is an alias of `?lang=`). With nothing saved the app opens in English. The switcher shows EN · DE · SR.
 - New module: follow "Adding a module" in `docs/components.md` (registry, screen folder, API entry, seed, smoke test).

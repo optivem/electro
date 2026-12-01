@@ -1,6 +1,17 @@
 /* App shell: top bar + drawer on phones; from 900px a left sidebar and a slim bar at the top right of the content (role, language,
    theme). Chrome is dark graphite with the yellow accent line. */
-.shell { min-height: 100vh; }
+.shell { min-height: 100vh; --bottombar-h: calc(var(--t-tap) + 3px + env(safe-area-inset-bottom, 0px)); padding-bottom: var(--bottombar-h); }
+
+/* Bottom bar on phones: Home and the three areas (an area opens the drawer at that area). Above the sticky action (z 15), below the drawer. */
+.bottombar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 16; display: flex; padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--t-chrome); color: var(--t-chrome-ink); border-top: 3px solid var(--t-accent); }
+.bb-tab { flex: 1; min-width: 0; min-height: var(--t-tap); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px; font: inherit; font-size: 11px; line-height: 1.1; color: var(--t-chrome-muted); background: none; border: 0; border-top: 3px solid transparent; margin-top: -3px; text-decoration: none; cursor: pointer; transition: background-color .15s ease; }
+.bb-tab svg { width: 22px; height: 22px; flex: none; }
+.bb-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bb-tab:hover { background: var(--t-chrome-hover); color: var(--t-chrome-ink); }
+.bb-tab:active { background: var(--t-chrome-active); }
+.bb-tab[aria-current] { color: var(--t-chrome-ink); font-weight: 700; }
+.bb-tab[aria-current] svg { color: var(--t-accent); }
+.bb-tab:focus-visible { outline: 2px solid var(--t-accent); outline-offset: -3px; }
 
 .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: var(--t-chrome); color: var(--t-chrome-ink); border-bottom: 3px solid var(--t-accent); }
 
@@ -60,7 +71,8 @@
 .deskbar { display: none; }
 
 @media (min-width: 900px) {
-  .topbar, .drawer-backdrop, .drawer { display: none; }
+  .topbar, .drawer-backdrop, .drawer, .bottombar { display: none; }
+  .shell { padding-bottom: 0; --bottombar-h: 0px; }
   .sidebar { position: fixed; top: 0; bottom: 0; left: 0; width: 248px; display: flex; flex-direction: column; overflow-y: auto; background: var(--t-chrome); color: var(--t-chrome-ink); }
   .content { margin-left: 248px; }
   .deskbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 6px 40px; background: var(--t-chrome); color: var(--t-chrome-ink); border-bottom: 3px solid var(--t-accent); }

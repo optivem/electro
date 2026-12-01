@@ -3,8 +3,8 @@
 
 @media (max-width: 899px) {
   .sticky-action.on {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
-    margin: 0; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    position: fixed; left: 0; right: 0; bottom: var(--bottombar-h, 0px); z-index: 15;
+    margin: 0; padding: 8px 12px;
     background: var(--t-surface); color: var(--t-ink);
     border-top: 3px solid var(--t-accent);
     box-shadow: var(--t-shadow-1);

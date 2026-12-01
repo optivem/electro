@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { applyTheme, saveTheme, type Theme } from "@/lib/prefs";
 import { RoleProvider } from "@/lib/useRole";
+import { AREAS, AREA_ICONS, HOME_ICON, MODULES, type Area } from "@/registry/modules";
 import { Nav } from "./Nav";
 import { Toggles } from "./Toggles";
 import { RolePicker } from "./RolePicker";
@@ -28,6 +29,7 @@ export function Shell({ initialTheme }: { initialTheme: Theme }) {
   const { t } = useTranslation();
   const [theme, setThemeState] = useState<Theme>(initialTheme);
   const [open, setOpen] = useState(false);
+  const [focusArea, setFocusArea] = useState<Area | undefined>();
   const { pathname } = useLocation();
 
   const setTheme = (next: Theme) => {
@@ -37,6 +39,10 @@ export function Shell({ initialTheme }: { initialTheme: Theme }) {
   };
 
   useEffect(() => setOpen(false), [pathname]);
+
+  const slug = pathname.split("/")[1] ?? "";
+  const currentArea = MODULES.find((m) => m.slug === slug)?.area;
+  const onHome = pathname === "/";
 
   return (
     <RoleProvider>
@@ -48,7 +54,7 @@ export function Shell({ initialTheme }: { initialTheme: Theme }) {
             className="icon-btn"
             aria-label={t("shell.menu")}
             aria-expanded={open}
-            onClick={() => setOpen(true)}
+            onClick={() => { setFocusArea(undefined); setOpen(true); }}
             data-testid="menu-button"
           >
             <Menu aria-hidden="true" />
@@ -58,7 +64,7 @@ export function Shell({ initialTheme }: { initialTheme: Theme }) {
               <DialogTitle className="brand-name">{t("company")}</DialogTitle>
               <DialogClose className="icon-btn" aria-label={t("shell.closeMenu")}><X aria-hidden="true" /></DialogClose>
             </div>
-            <Nav onNavigate={() => setOpen(false)} />
+            <Nav onNavigate={() => setOpen(false)} focusArea={focusArea} />
           </DialogContent>
         </Dialog>
         <Brand />
@@ -78,6 +84,27 @@ export function Shell({ initialTheme }: { initialTheme: Theme }) {
         </div>
         <Suspense fallback={null}><Outlet /></Suspense>
       </div>
+
+      <nav className="bottombar" aria-label={t("shell.areas")} data-testid="bottombar">
+        <Link to="/" className="bb-tab" aria-current={onHome ? "page" : undefined} data-testid="bb-home">
+          <HOME_ICON aria-hidden="true" /><span>{t("shell.home")}</span>
+        </Link>
+        {AREAS.map((a) => {
+          const Icon = AREA_ICONS[a];
+          return (
+            <button
+              key={a}
+              type="button"
+              className="bb-tab"
+              aria-current={currentArea === a ? "true" : undefined}
+              data-testid={`bb-${a}`}
+              onClick={() => { setFocusArea(a); setOpen(true); }}
+            >
+              <Icon aria-hidden="true" /><span>{t(`areas.${a}`)}</span>
+            </button>
+          );
+        })}
+      </nav>
     </div>
     </RoleProvider>
   );
