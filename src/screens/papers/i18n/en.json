@@ -18,7 +18,8 @@
     "soon": "Expires within {{days}} days or in progress",
     "expired": "Missing or expired",
     "open": "Waiting for a decision",
-    "openSplit": "{{w}} warnings · {{s}} dates"
+    "openSplit": "{{w}} warnings · {{s}} dates",
+    "late": "Apply-by date passed"
   },
   "status": {
     "ok": "OK",
@@ -89,5 +90,19 @@
     "scanOk": "Date confirmed",
     "scanFix": "Date corrected",
     "undone": "Undone"
+  },
+  "apply": {
+    "title": "Apply by: visa and registration before travel",
+    "lead": "A rule, not AI: for a worker with a planned trip and a missing visa or registration, apply by = travel date − {{lead}} weeks processing − {{buffer}} week buffer. Red once that date has passed.",
+    "demo": "The {{lead}}-week processing time is an invented demo value; check the real lead time with the authorities. Not legal advice.",
+    "none": "Nobody with a planned trip is missing a visa or registration.",
+    "travels": "travels {{date}}",
+    "by": "Apply by {{date}}",
+    "papers": "Still to apply for",
+    "travel": "Planned travel",
+    "late": "Late: travel on {{travel}} − {{lead}} weeks processing − {{buffer}} week buffer = apply by {{date}}, passed {{days}} days ago. Apply today or move the trip.",
+    "left": "{{days}} days left to apply.",
+    "cell": "apply by {{date}}",
+    "cellLate": "apply by {{date}}: passed"
   }
 }

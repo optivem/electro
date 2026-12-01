@@ -49,3 +49,42 @@
   .cr-split .ai-btns { justify-content: flex-start; }
   .cr-split .ai-btns .btn:not(.link) { flex: 1 1 100%; }
 }
+
+/* Apply-by rule under the papers tag (same rule as /papers). */
+.cr-applyby { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--t-warn); }
+.cr-applyby.late { color: var(--t-danger); }
+.cr-rule { margin: 6px 0 0; padding: 6px 10px; border-radius: var(--t-radius-card); background: var(--t-warn-bg); color: var(--t-ink); font-size: 14px; overflow-wrap: anywhere; }
+.cr-rule.late { background: var(--t-danger-bg); }
+.cr-fitter { margin: 6px 0 0; font-size: 14px; }
+
+/* Pairs per site and week: helper + fitter, or a helper without one. */
+.cr-pairs { border-top: 1px solid var(--t-border); padding: 8px 0; }
+.cr-pairs b { display: block; font-size: 13px; color: var(--t-muted); margin-bottom: 4px; }
+.cr-pairs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cr-pairs li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.cr-pairs .tag { white-space: normal; overflow-wrap: anywhere; }
+.cr-pair-link { display: inline-flex; align-items: center; min-height: 40px; font-size: 14px; overflow-wrap: anywhere; }
+
+/* Skills: one card per helper (tasks + checklist), fitters and foremen folded below. */
+.cr-skills { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: start; }
+.cr-skill { margin: 0; min-width: 0; }
+.cr-tasks { list-style: none; margin: 0; padding: 0; }
+.cr-task { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; padding: 8px 0; border-top: 1px solid var(--t-border); }
+.cr-task-name { min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
+.cr-task .tag { justify-self: end; }
+.cr-task-btn { grid-column: 1 / -1; justify-self: start; }
+.cr-path-title { margin: 12px 0 6px; font-size: 15px; }
+.cr-progress { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.cr-bar { flex: 1 1 auto; height: 8px; border-radius: 4px; background: var(--t-border); overflow: hidden; }
+.cr-bar span { display: block; height: 100%; background: var(--t-primary); }
+.cr-progress-text { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.cr-steps { list-style: none; margin: 0; padding: 0; }
+.cr-step { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 0; font-size: 14px; cursor: pointer; overflow-wrap: anywhere; }
+.cr-step input { width: 22px; height: 22px; flex: 0 0 auto; margin: 0; accent-color: var(--t-info); }
+.cr-others { list-style: none; margin: 0; padding: 0; }
+.cr-others > li { border-top: 1px solid var(--t-border); }
+.cr-others summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 44px; cursor: pointer; padding: 4px 0; }
+@media (min-width: 640px) {
+  .cr-task { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .cr-task-btn { grid-column: auto; }
+}

@@ -3,12 +3,14 @@
   "guard": "The AI finds conflicts and suggests swaps; a person decides. Accepting only records the decision: the AI never moves anyone and never decides who travels.",
   "steps": {
     "plan": "Crew plan",
-    "conflicts": "Conflicts and log"
+    "conflicts": "Conflicts and log",
+    "skills": "Skills"
   },
   "kpi": {
     "posted": "Workers posted",
     "open": "Conflicts open",
-    "risk": "Papers at risk"
+    "risk": "Papers at risk",
+    "unpaired": "Helpers without a fitter"
   },
   "week": {
     "label": "Week",
@@ -44,12 +46,16 @@
     "expired": "{{paper}}: expired",
     "pending": "{{paper}}: in progress",
     "lapses": "{{paper}}: expires {{date}}, during the posting",
-    "soon": "{{paper}}: expires {{date}}"
+    "soon": "{{paper}}: expires {{date}}",
+    "applyBy": "apply by {{date}}",
+    "applyLate": "apply by {{date}}: passed"
   },
   "kind": {
     "double": "Worker on two sites",
     "papers": "Papers expire during the posting",
-    "foreman": "Site without a foreman"
+    "foreman": "Site without a foreman",
+    "pair": "Helper without a fitter",
+    "applyBy": "Papers not applied for in time"
   },
   "conflicts": {
     "title": "Conflicts the AI found",
@@ -67,7 +73,11 @@
     "edit": "Edit",
     "accepted": "Swap accepted",
     "edited": "Accepted with changes",
-    "rejected": "Rejected"
+    "rejected": "Rejected",
+    "fitter": "Suggested fitter:",
+    "ruleKind": "Rule: apply by",
+    "rule": "Rule: {{papers}} missing. Travel {{travel}} − {{lead}} weeks processing − {{buffer}} week buffer = apply by {{date}}, {{days}} days left.",
+    "ruleLate": "Rule: {{papers}} missing. Travel {{travel}} − {{lead}} weeks processing − {{buffer}} week buffer = apply by {{date}}, passed {{days}} days ago. The lead time is an invented demo value."
   },
   "who": {
     "label": "Deciding as",
@@ -81,6 +91,42 @@
     "accepted": "Swap accepted",
     "edited": "Accepted with changes",
     "rejected": "Rejected",
-    "undone": "Undone"
+    "undone": "Undone",
+    "skillsTitle": "Skills log",
+    "skillsLead": "Every change of a skill or a checklist step and every AI suggestion decided, with the time and who decided. Newest first.",
+    "alone": "May do alone",
+    "withFitter": "Only with a fitter",
+    "viaAi": "from the AI suggestion",
+    "stepDone": "Step done",
+    "stepOpen": "Step reopened",
+    "suggestAccepted": "Suggestion accepted",
+    "suggestRejected": "Suggestion rejected"
+  },
+  "pairs": {
+    "title": "Pairs (helper + fitter)",
+    "pair": "{{helper}} + {{fitter}}",
+    "alone": "{{helper}}: no fitter",
+    "suggested": "AI suggests {{fitter}} · open",
+    "decided": "Suggested {{fitter}} · decided"
+  },
+  "skills": {
+    "guard": "The AI may suggest a next step with its reason and confidence; the foreman or project lead decides. Every change is logged with who and when.",
+    "title": "AI: next step for a helper",
+    "lead": "Based on the checklist and the foreman's checks. Accepting changes the skill; rejecting changes nothing.",
+    "aiKind": "AI suggestion",
+    "suggest": "Let {{name}} do alone: {{task}}",
+    "conf": "Confidence of the suggestion",
+    "accept": "Accept",
+    "accepted": "Accepted",
+    "already": "Already set by a person.",
+    "alone": "May do alone",
+    "withFitter": "Only with a fitter",
+    "setAlone": "Allow alone",
+    "setWithFitter": "Only with a fitter",
+    "path": "Helper → fitter",
+    "progress": "{{done}} of {{total}} steps",
+    "othersTitle": "Fitters and foremen",
+    "othersLead": "Open a name to change a task.",
+    "count": "{{n}} of {{total}} tasks alone"
   }
 }

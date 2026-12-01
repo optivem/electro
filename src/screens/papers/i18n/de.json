@@ -18,7 +18,8 @@
     "soon": "Läuft in {{days}} Tagen ab oder in Bearbeitung",
     "expired": "Fehlt oder abgelaufen",
     "open": "Wartet auf Entscheidung",
-    "openSplit": "{{w}} Warnungen · {{s}} Daten"
+    "openSplit": "{{w}} Warnungen · {{s}} Daten",
+    "late": "Antragsfrist verpasst"
   },
   "status": {
     "ok": "In Ordnung",
@@ -89,5 +90,19 @@
     "scanOk": "Datum bestätigt",
     "scanFix": "Datum korrigiert",
     "undone": "Rückgängig gemacht"
+  },
+  "apply": {
+    "title": "Beantragen bis: Visum und Anmeldung vor der Anreise",
+    "lead": "Eine Regel, keine KI: Für einen Arbeiter mit geplanter Anreise und fehlendem Visum oder fehlender Anmeldung gilt: beantragen bis = Anreisedatum − {{lead}} Wochen Bearbeitung − {{buffer}} Woche Puffer. Rot, sobald das Datum vorbei ist.",
+    "demo": "Die Bearbeitungszeit von {{lead}} Wochen ist ein erfundener Demo-Wert; die echte Frist bei den Behörden prüfen. Keine Rechtsberatung.",
+    "none": "Niemandem mit geplanter Anreise fehlt ein Visum oder eine Anmeldung.",
+    "travels": "reist am {{date}}",
+    "by": "Beantragen bis {{date}}",
+    "papers": "Noch zu beantragen",
+    "travel": "Geplante Anreise",
+    "late": "Zu spät: Anreise am {{travel}} − {{lead}} Wochen Bearbeitung − {{buffer}} Woche Puffer = beantragen bis {{date}}, seit {{days}} Tagen vorbei. Heute beantragen oder die Anreise verschieben.",
+    "left": "Noch {{days}} Tage bis zum Antrag.",
+    "cell": "beantragen bis {{date}}",
+    "cellLate": "beantragen bis {{date}}: vorbei"
   }
 }

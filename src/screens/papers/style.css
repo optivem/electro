@@ -54,3 +54,21 @@
   .pp-split .ai-btns { justify-content: flex-start; }
   .pp-split .ai-btns .btn:not(.link) { flex: 1 1 100%; }
 }
+
+/* Apply-by rule: a note in the matrix cell, and one row per worker with a planned trip; past rows are red with the reason. */
+.pp-late { color: var(--t-danger); font-size: 12px; font-weight: 600; line-height: 1.3; }
+.pp-applyby { color: var(--t-warn); font-size: 12px; font-weight: 600; line-height: 1.3; }
+.pp-demo { background: var(--t-info-bg); color: var(--t-ink); border-radius: var(--t-radius-card); padding: 6px 10px; margin: 0 0 12px; overflow-wrap: anywhere; }
+.pp-apply { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; }
+.pp-apply-row { border: 1px solid var(--t-border); border-left: 4px solid var(--t-warn); border-radius: var(--t-radius-card); padding: 10px 12px; background: var(--t-surface); min-width: 0; }
+.pp-apply-row.pp-apply-late { border-left-color: var(--t-danger); background: var(--t-danger-bg); }
+.pp-apply-row dl { margin: 0; }
+.pp-apply-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px 12px; margin-bottom: 6px; }
+.pp-apply-head > div { min-width: 0; }
+.pp-apply-head small { display: block; font-weight: 400; }
+.pp-apply-head .tag i { font-style: normal; }
+.pp-apply-head .tag::before { display: none; }
+.pp-apply-why { margin: 8px 0 0; color: var(--t-danger); font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.pp-apply-left { margin: 8px 0 0; }
+.pp-apply-row .pp-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.pp-apply-row .pp-row dd { justify-self: start; text-align: left; overflow-wrap: anywhere; }

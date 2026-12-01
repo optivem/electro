@@ -3,12 +3,14 @@
   "guard": "Die KI findet Konflikte und schlägt Tausche vor; ein Mensch entscheidet. Annehmen hält nur die Entscheidung fest: Die KI versetzt niemanden und entscheidet nie, wer reist.",
   "steps": {
     "plan": "Einsatzplan",
-    "conflicts": "Konflikte und Protokoll"
+    "conflicts": "Konflikte und Protokoll",
+    "skills": "Qualifikationen"
   },
   "kpi": {
     "posted": "Eingesetzte Arbeiter",
     "open": "Offene Konflikte",
-    "risk": "Unterlagen gefährdet"
+    "risk": "Unterlagen gefährdet",
+    "unpaired": "Helfer ohne Monteur"
   },
   "week": {
     "label": "Woche",
@@ -44,12 +46,16 @@
     "expired": "{{paper}}: abgelaufen",
     "pending": "{{paper}}: in Bearbeitung",
     "lapses": "{{paper}}: läuft am {{date}} ab, während des Einsatzes",
-    "soon": "{{paper}}: läuft am {{date}} ab"
+    "soon": "{{paper}}: läuft am {{date}} ab",
+    "applyBy": "beantragen bis {{date}}",
+    "applyLate": "beantragen bis {{date}}: vorbei"
   },
   "kind": {
     "double": "Arbeiter auf zwei Baustellen",
     "papers": "Unterlagen laufen im Einsatz ab",
-    "foreman": "Baustelle ohne Vorarbeiter"
+    "foreman": "Baustelle ohne Vorarbeiter",
+    "pair": "Helfer ohne Monteur",
+    "applyBy": "Unterlagen nicht rechtzeitig beantragt"
   },
   "conflicts": {
     "title": "Von der KI gefundene Konflikte",
@@ -67,7 +73,11 @@
     "edit": "Bearbeiten",
     "accepted": "Tausch angenommen",
     "edited": "Mit Änderungen angenommen",
-    "rejected": "Abgelehnt"
+    "rejected": "Abgelehnt",
+    "fitter": "Vorgeschlagener Monteur:",
+    "ruleKind": "Regel: Antragsfrist",
+    "rule": "Regel: {{papers}} fehlt. Anreise {{travel}} − {{lead}} Wochen Bearbeitung − {{buffer}} Woche Puffer = beantragen bis {{date}}, noch {{days}} Tage.",
+    "ruleLate": "Regel: {{papers}} fehlt. Anreise {{travel}} − {{lead}} Wochen Bearbeitung − {{buffer}} Woche Puffer = beantragen bis {{date}}, seit {{days}} Tagen vorbei. Die Bearbeitungszeit ist ein erfundener Demo-Wert."
   },
   "who": {
     "label": "Entscheidet als",
@@ -81,6 +91,42 @@
     "accepted": "Tausch angenommen",
     "edited": "Mit Änderungen angenommen",
     "rejected": "Abgelehnt",
-    "undone": "Rückgängig gemacht"
+    "undone": "Rückgängig gemacht",
+    "skillsTitle": "Protokoll Qualifikationen",
+    "skillsLead": "Jede Änderung einer Qualifikation oder eines Checklistenschritts und jeder entschiedene KI-Vorschlag, mit Zeit und Person. Neueste zuerst.",
+    "alone": "Darf allein",
+    "withFitter": "Nur mit Monteur",
+    "viaAi": "aus dem KI-Vorschlag",
+    "stepDone": "Schritt erledigt",
+    "stepOpen": "Schritt wieder offen",
+    "suggestAccepted": "Vorschlag angenommen",
+    "suggestRejected": "Vorschlag abgelehnt"
+  },
+  "pairs": {
+    "title": "Paare (Helfer + Monteur)",
+    "pair": "{{helper}} + {{fitter}}",
+    "alone": "{{helper}}: kein Monteur",
+    "suggested": "KI schlägt {{fitter}} vor · offen",
+    "decided": "Vorschlag {{fitter}} · entschieden"
+  },
+  "skills": {
+    "guard": "Die KI darf einen nächsten Schritt mit Begründung und Sicherheit vorschlagen; Vorarbeiter oder Projektleiter entscheiden. Jede Änderung wird mit Person und Zeit protokolliert.",
+    "title": "KI: nächster Schritt für einen Helfer",
+    "lead": "Auf Grundlage der Checkliste und der Prüfungen des Vorarbeiters. Annehmen ändert die Qualifikation; Ablehnen ändert nichts.",
+    "aiKind": "KI-Vorschlag",
+    "suggest": "{{name}} darf allein: {{task}}",
+    "conf": "Sicherheit des Vorschlags",
+    "accept": "Annehmen",
+    "accepted": "Angenommen",
+    "already": "Bereits von einer Person gesetzt.",
+    "alone": "Darf allein",
+    "withFitter": "Nur mit Monteur",
+    "setAlone": "Allein erlauben",
+    "setWithFitter": "Nur mit Monteur",
+    "path": "Helfer → Monteur",
+    "progress": "{{done}} von {{total}} Schritten",
+    "othersTitle": "Monteure und Vorarbeiter",
+    "othersLead": "Namen öffnen, um eine Tätigkeit zu ändern.",
+    "count": "{{n}} von {{total}} Tätigkeiten allein"
   }
 }

@@ -19,10 +19,18 @@ export type PaperValue =
   | { kind: "missing" }
   | { kind: "expired"; on: string };
 
+/** New helpers who have not travelled to Germany yet (the helper intake); they are not in the home people list. */
+export type NewcomerId = "luka" | "aleksa";
+export type WorkerId = PersonId | NewcomerId;
+
 export interface WorkerPapers {
-  worker: PersonId;
+  worker: WorkerId;
   site: SiteId;
   papers: Record<PaperKey, PaperValue>;
+  /** Name of a worker who is not in the home people list (a newcomer). */
+  name?: Text;
+  /** Planned travel date to the site (ISO), for a worker not yet in Germany: drives the apply-by rule. */
+  travel?: string;
 }
 
 export type PaperAction = "renew" | "replace" | "obtain" | "pull" | "schedule" | "later";
@@ -30,7 +38,7 @@ export type PaperAction = "renew" | "replace" | "obtain" | "pull" | "schedule" |
 /** A rule hit with the AI's proposal; the office decides. */
 export interface PaperWarning {
   id: string;
-  worker: PersonId;
+  worker: WorkerId;
   paper: PaperKey;
   title: Text;
   reason: Text;
@@ -48,6 +56,9 @@ export interface PapersData {
   papers: { key: PaperKey; label: Text }[];
   /** Warn this many days before a paper expires. */
   warnDays: number;
+  /** Apply-by rule: a new visa / registration takes this many weeks (invented demo value), plus a buffer in weeks. */
+  leadWeeks: number;
+  bufferWeeks: number;
   workers: WorkerPapers[];
   warnings: PaperWarning[];
   /** Items waiting for a person's decision (counted in "needs attention"). */
@@ -98,12 +109,16 @@ export const DATA: PapersData = {
     { key: "medical", label: { en: "Occupational medical check", de: "Arbeitsmedizinische Untersuchung", sr: "Лекарски" } },
   ],
   warnDays: 30,
+  leadWeeks: 4,
+  bufferWeeks: 1,
   workers: [
     { worker: "marko", site: "P1", papers: { passport: valid("2031"), visa: valid("2027-08", 96), insurance: valid("2027-03"), registration: { kind: "done" }, safety: valid("2027-02", 68), medical: valid("2027-06") } },
     { worker: "nenad", site: "P2", papers: { passport: valid("2029"), visa: valid("2026-12-12", 93), insurance: valid("2027-01", 88), registration: { kind: "done" }, safety: valid("2027-05"), medical: valid("2027-04") } },
     { worker: "milos", site: "P3", papers: { passport: valid("2033"), visa: valid("2027-05", 95), insurance: { kind: "missing" }, registration: { kind: "pending" }, safety: valid("2027-11"), medical: valid("2027-10") } },
     { worker: "petar", site: "P4", papers: { passport: valid("2028"), visa: valid("2027-03", 94), insurance: valid("2027-06"), registration: { kind: "done" }, safety: { kind: "expired", on: "2026-11-20" }, medical: valid("2027-09") } },
     { worker: "dejan", site: "P3", papers: { passport: valid("2030"), visa: valid("2027-07", 97), insurance: valid("2027-02"), registration: { kind: "done" }, safety: valid("2027-01"), medical: valid("2026-12", 74) } },
+    { worker: "luka", site: "P2", name: { en: "Luka M.", de: "Luka M.", sr: "Лука М." }, travel: "2026-12-05", papers: { passport: valid("2032"), visa: { kind: "missing" }, insurance: valid("2027-12"), registration: { kind: "missing" }, safety: { kind: "pending" }, medical: valid("2027-10") } },
+    { worker: "aleksa", site: "P1", name: { en: "Aleksa J.", de: "Aleksa J.", sr: "Алекса Ј." }, travel: "2027-01-09", papers: { passport: valid("2034"), visa: { kind: "missing" }, insurance: valid("2028-01"), registration: { kind: "missing" }, safety: { kind: "pending" }, medical: valid("2027-11") } },
   ],
   warnings: WARNINGS,
   queue: WARNINGS.map((w) => ({ id: w.id })),

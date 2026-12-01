@@ -65,3 +65,43 @@ export function countStatuses(workers: WorkerPapers[], today: string, warnDays: 
   const all = workers.flatMap((w) => Object.values(w.papers).map((v) => cellStatus(v, today, warnDays)));
   return { soon: all.filter((s) => s === "soon").length, expired: all.filter((s) => s === "expired").length };
 }
+
+// ---- Apply-by rule (a rule, not AI): when a missing visa or registration must be applied for, given the planned travel date ----
+
+/** The papers the apply-by rule watches. */
+export const APPLY_PAPERS: PaperKey[] = ["visa", "registration"];
+
+/** `iso` moved by `days` (UTC, so no time zone shifts the day). */
+export const addDays = (iso: string, days: number) => new Date(Date.parse(iso) + days * 86_400_000).toISOString().slice(0, 10);
+
+/** Apply by = planned travel date − lead time − buffer (both in weeks). */
+export const applyByDate = (travel: string, leadWeeks: number, bufferWeeks: number) => addDays(travel, -7 * (leadWeeks + bufferWeeks));
+
+/** A paper that still has to be applied for: missing or expired (one in progress has been applied for). */
+export const needsApplying = (v: PaperValue) => v.kind === "missing" || v.kind === "expired";
+
+export interface ApplyByRow {
+  worker: WorkerPapers["worker"];
+  site: WorkerPapers["site"];
+  travel: string;
+  applyBy: string;
+  /** The watched papers still to apply for, in table order. */
+  papers: PaperKey[];
+  /** Days from today to the apply-by date; negative = passed. */
+  daysLeft: number;
+  late: boolean;
+}
+
+/** One row per worker with a planned travel date and at least one watched paper still to apply for; late ones first. */
+export function applyByRows(workers: WorkerPapers[], today: string, leadWeeks: number, bufferWeeks: number): ApplyByRow[] {
+  return workers
+    .flatMap((w) => {
+      if (!w.travel) return [];
+      const papers = APPLY_PAPERS.filter((k) => needsApplying(w.papers[k]));
+      if (!papers.length) return [];
+      const applyBy = applyByDate(w.travel, leadWeeks, bufferWeeks);
+      const daysLeft = daysBetween(today, applyBy);
+      return [{ worker: w.worker, site: w.site, travel: w.travel, applyBy, papers, daysLeft, late: daysLeft < 0 }];
+    })
+    .sort((a, b) => a.daysLeft - b.daysLeft);
+}

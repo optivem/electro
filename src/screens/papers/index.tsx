@@ -16,7 +16,7 @@ import { RoleNote, useGate } from "@/module-template/RoleNote";
 import { langOf, localeOf } from "@/i18n";
 import type { HomeDto, PapersDto, Text } from "@/lib/contracts";
 import type { PaperAction, PaperKey, PaperValue, PapersData, PaperWarning, WorkerPapers } from "./data";
-import { cellStatus, countStatuses, formatUntil, scanItems, withCorrections, worstStatus, type PaperStatus, type ScanItem } from "./logic";
+import { applyByRows, cellStatus, countStatuses, formatUntil, needsApplying, scanItems, withCorrections, worstStatus, APPLY_PAPERS, type ApplyByRow, type PaperStatus, type ScanItem } from "./logic";
 import { completedInductions, weekConfirmations } from "@/screens/safety/logic";
 import "./style.css";
 
@@ -38,9 +38,11 @@ function useText() {
   return (x: Text) => x[lang];
 }
 
-const personName = (home: Home, id: string, tx: (x: Text) => string) => {
+/** A person from the home list, or a newcomer named in the papers seed. */
+const personName = (home: Home, id: string, tx: (x: Text) => string, workers?: WorkerPapers[]) => {
   const p = home.people.find((x) => x.id === id);
-  return p ? tx(p.name) : id;
+  const n = workers?.find((x) => x.worker === id)?.name;
+  return p ? tx(p.name) : n ? tx(n) : id;
 };
 const siteLabel = (home: Home, id: string, tx: (x: Text) => string) => {
   const s = home.sites.find((x) => x.id === id);
@@ -59,10 +61,10 @@ function useCellText() {
     : t("value.expired", { date: isoToDots(v.on) });
 }
 
-interface CellProps { v: PaperValue; status: PaperStatus; corrected: boolean; handled?: string; briefed?: string; inducted?: string }
+interface CellProps { v: PaperValue; status: PaperStatus; corrected: boolean; handled?: string; briefed?: string; inducted?: string; applyBy?: ApplyByRow }
 
 /** One cell: an ok paper stays quiet; yellow and red get a tag with a glyph, never colour alone. */
-function Cell({ v, status, corrected, handled, briefed, inducted }: CellProps) {
+function Cell({ v, status, corrected, handled, briefed, inducted, applyBy }: CellProps) {
   const { t } = useTranslation("papers");
   const text = useCellText()(v);
   return (
@@ -75,19 +77,24 @@ function Cell({ v, status, corrected, handled, briefed, inducted }: CellProps) {
       {handled && <small className="pp-handled">→ {handled}</small>}
       {briefed && <small className="pp-handled" data-testid="briefed">✓ {t("matrix.briefed", { date: briefed })}</small>}
       {inducted && <small className="pp-handled" data-testid="inducted">✓ {t("matrix.inducted", { date: inducted })}</small>}
+      {applyBy && <small className={applyBy.late ? "pp-late" : "pp-applyby"}>{t(applyBy.late ? "apply.cellLate" : "apply.cell", { date: isoToDots(applyBy.applyBy) })}</small>}
     </span>
   );
 }
 
-interface MatrixProps { data: PapersData; workers: WorkerPapers[]; home: Home; corrections: Record<string, string>; handled: Record<string, string>; briefed: Briefed; inducted: Inducted }
+interface MatrixProps { data: PapersData; workers: WorkerPapers[]; home: Home; corrections: Record<string, string>; handled: Record<string, string>; briefed: Briefed; inducted: Inducted; applyBy: ApplyByRow[] }
 
-function Matrix({ data, workers, home, corrections, handled, briefed, inducted }: MatrixProps) {
+function Matrix({ data, workers, home, corrections, handled, briefed, inducted, applyBy }: MatrixProps) {
   const { t } = useTranslation("papers");
   const tx = useText();
   const keys = data.papers.map((p) => p.key);
   const cell = (w: WorkerPapers, k: PaperKey) => {
     const v = w.papers[k];
-    return <Cell v={v} status={cellStatus(v, data.today, data.warnDays)} corrected={!!corrections[`S-${w.worker}-${k}`]} handled={handled[`${w.worker}:${k}`]} briefed={k === "safety" && briefed[w.worker] ? isoToDots(briefed[w.worker]!.at.slice(0, 10)) : undefined} inducted={k === "safety" && inducted[w.worker] ? isoToDots(inducted[w.worker]!.at.slice(0, 10)) : undefined} />;
+    const ab = APPLY_PAPERS.includes(k) && needsApplying(v) ? applyBy.find((r) => r.worker === w.worker) : undefined;
+    // Newcomers have not been on a site yet, so they have no briefing or induction on /safety.
+    const b = (briefed as Partial<Record<string, { at: string }>>)[w.worker];
+    const ind = (inducted as Partial<Record<string, { at: string }>>)[w.worker];
+    return <Cell applyBy={ab} v={v} status={cellStatus(v, data.today, data.warnDays)} corrected={!!corrections[`S-${w.worker}-${k}`]} handled={handled[`${w.worker}:${k}`]} briefed={k === "safety" && b ? isoToDots(b.at.slice(0, 10)) : undefined} inducted={k === "safety" && ind ? isoToDots(ind.at.slice(0, 10)) : undefined} />;
   };
   const statusOf = (w: WorkerPapers) => worstStatus(keys.map((k) => cellStatus(w.papers[k], data.today, data.warnDays)));
   return (
@@ -108,7 +115,7 @@ function Matrix({ data, workers, home, corrections, handled, briefed, inducted }
         <tbody>
           {workers.map((w) => (
             <tr key={w.worker} data-status={statusOf(w)}>
-              <th scope="row"><span className="pp-name">{personName(home, w.worker, tx)}</span><small className="muted">{siteLabel(home, w.site, tx)}</small></th>
+              <th scope="row"><span className="pp-name">{personName(home, w.worker, tx, workers)}</span><small className="muted">{siteLabel(home, w.site, tx)}</small>{w.travel && <small className="muted">{t("apply.travels", { date: isoToDots(w.travel) })}</small>}</th>
               {keys.map((k) => <td key={k}>{cell(w, k)}</td>)}
             </tr>
           ))}
@@ -122,7 +129,7 @@ function Matrix({ data, workers, home, corrections, handled, briefed, inducted }
           return (
             <li key={w.worker} className={`pp-card pp-${s}`} data-testid={`card-${w.worker}`}>
               <div className="pp-card-head">
-                <div><strong>{personName(home, w.worker, tx)}</strong><small className="muted">{siteLabel(home, w.site, tx)}</small></div>
+                <div><strong>{personName(home, w.worker, tx, workers)}</strong><small className="muted">{siteLabel(home, w.site, tx)}</small>{w.travel && <small className="muted">{t("apply.travels", { date: isoToDots(w.travel) })}</small>}</div>
                 <span className={s === "ok" ? "tag ok" : `tag ${TAG[s]}`}><i aria-hidden="true">{GLYPH[s]} </i>{t(`status.${s}`)}</span>
               </div>
               <dl>
@@ -135,6 +142,41 @@ function Matrix({ data, workers, home, corrections, handled, briefed, inducted }
         })}
       </ul>
       <p className="muted small pp-note">{t("matrix.note")}</p>
+    </div>
+  );
+}
+
+/** The apply-by rule per worker: a fixed rule from the planned travel date, not an AI guess. Past rows are red with the reason. */
+function ApplyBy({ data, workers, home, rows }: { data: PapersData; workers: WorkerPapers[]; home: Home; rows: ApplyByRow[] }) {
+  const { t } = useTranslation("papers");
+  const tx = useText();
+  const label = (k: PaperKey) => tx(data.papers.find((p) => p.key === k)!.label);
+  return (
+    <div className="card" data-testid="apply-by">
+      <h3>{t("apply.title")}</h3>
+      <p className="muted small">{t("apply.lead", { lead: data.leadWeeks, buffer: data.bufferWeeks })}</p>
+      <p className="pp-demo small" role="note">{t("apply.demo", { lead: data.leadWeeks })}</p>
+      {rows.length === 0 ? <p className="muted small">{t("apply.none")}</p> : (
+        <ul className="pp-apply">
+          {rows.map((r) => (
+            <li key={r.worker} className={`pp-apply-row ${r.late ? "pp-apply-late" : ""}`} data-testid={`apply-${r.worker}`} data-late={r.late}>
+              <div className="pp-apply-head">
+                <div><strong>{personName(home, r.worker, tx, workers)}</strong><small className="muted">{siteLabel(home, r.site, tx)}</small></div>
+                <span className={`tag ${r.late ? "bad" : "warn"}`}><i aria-hidden="true">{r.late ? GLYPH.expired : GLYPH.soon} </i>{t("apply.by", { date: isoToDots(r.applyBy) })}</span>
+              </div>
+              <dl>
+                <div className="pp-row"><dt>{t("apply.papers")}</dt><dd>{r.papers.map(label).join(", ")}</dd></div>
+                <div className="pp-row"><dt>{t("apply.travel")}</dt><dd>{isoToDots(r.travel)}</dd></div>
+              </dl>
+              <p className={r.late ? "pp-apply-why" : "muted small pp-apply-left"}>
+                {r.late
+                  ? t("apply.late", { travel: isoToDots(r.travel), date: isoToDots(r.applyBy), days: -r.daysLeft, lead: data.leadWeeks, buffer: data.bufferWeeks })
+                  : t("apply.left", { days: r.daysLeft })}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
@@ -268,15 +310,18 @@ function Papers({ dto, home, briefed, inducted }: { dto: PapersDto; home: Home; 
   }
 
   const counts = countStatuses(workers, data.today, data.warnDays);
+  const applyBy = applyByRows(workers, data.today, data.leadWeeks, data.bufferWeeks);
+  const late = applyBy.filter((r) => r.late).length;
   const openWarnings = data.warnings.filter((w) => !decisions[w.id]).length;
   const openScans = scans.filter((s) => !decisions[s.id]).length;
   const open = openWarnings + openScans;
   const kpis = (
     <KpiTiles
       items={[
-        { label: t("kpi.workers"), value: workers.length },
+        { label: t("kpi.workers"), value: workers.filter((w) => !w.travel).length },
         { label: t("kpi.soon", { days: data.warnDays }), value: counts.soon, tone: counts.soon ? "warn" : "good" },
         { label: t("kpi.expired"), value: counts.expired, tone: counts.expired ? "warn" : "good" },
+        { label: t("kpi.late"), value: late, tone: late ? "warn" : "good" },
         { label: t("kpi.open"), value: open, tone: open ? "ai" : "good", delta: { value: t("kpi.openSplit", { w: openWarnings, s: openScans }), vs: "" } },
       ]}
     />
@@ -300,7 +345,7 @@ function Papers({ dto, home, briefed, inducted }: { dto: PapersDto; home: Home; 
       action: e.action,
       actionLabel: label,
       tone: e.action === "undone" ? "" : e.meta.kind === "warning" ? "warn" : undefined,
-      title: who ? personName(home, who, tx) : e.id,
+      title: who ? personName(home, who, tx, workers) : e.id,
       subject: paper ? paperLabel(paper) : undefined,
       change: e.meta.kind === "scan" && e.meta.corrected && scan ? `${formatUntil(scan.until)} → ${isoToDots(e.meta.corrected)}` : undefined,
       by: byRole(e.by) ?? t("log.office"),
@@ -315,7 +360,8 @@ function Papers({ dto, home, briefed, inducted }: { dto: PapersDto; home: Home; 
           <ResponsibleAiNote small>{t("guard")}</ResponsibleAiNote>
           <p className="pp-banner" role="note">{t("banner")}</p>
           {kpis}
-          <Matrix data={data} workers={workers} home={home} corrections={corrections} handled={handled} briefed={briefed} inducted={inducted} />
+          <Matrix data={data} workers={workers} home={home} corrections={corrections} handled={handled} briefed={briefed} inducted={inducted} applyBy={applyBy} />
+          <ApplyBy data={data} workers={workers} home={home} rows={applyBy} />
           <StepActions />
         </>
       ),
