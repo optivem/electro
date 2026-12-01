@@ -109,5 +109,13 @@
     "lead": "Every decision on a finding, with the time and who decided. Newest first.",
     "empty": "No decisions yet.",
     "undone": "Undone"
+  },
+  "building": {
+    "type": "Building type of this site: {{type}}.",
+    "noteHospital": "Hospital: medical rooms need stricter checks, for example a shorter RCD trip time and a check of the medical IT system. Simplified for the demo; not engineering advice, the real standard applies.",
+    "noteOther": "On hospital sites (for example P2 Kassel) medical rooms need stricter checks; this site is not one. Simplified for the demo; not engineering advice.",
+    "office": "office building",
+    "hospital": "hospital",
+    "industrial": "industrial building"
   }
 }

@@ -7,7 +7,13 @@ import type { Text } from "@/lib/contracts";
 import type { PersonId, SiteId } from "@/screens/home/data";
 import { okId } from "./logic";
 
-export type TopicKey = "ppe" | "live" | "ladders" | "scaffold" | "drums" | "order";
+export type TopicKey = "ppe" | "live" | "ladders" | "scaffold" | "drums" | "order" | "dust" | "medgas" | "crane" | "hall";
+
+/** What a site is being built as; extra briefing topics (safety) and a check note (tests) depend on it. Invented, simplified. */
+export type BuildingType = "office" | "hospital" | "industrial";
+
+/** The building type of each site, keyed by the site ids of the shared list on /. */
+export const BUILDING: Record<SiteId, BuildingType> = { P1: "office", P2: "hospital", P3: "industrial", P4: "office" };
 
 export interface SafetyTopic {
   key: TopicKey;
@@ -18,6 +24,8 @@ export interface SafetyTopic {
   rule: { ref: string; de: string; sr: string };
   /** How sure the AI is that its Serbian summary says what the German rule says. */
   conf: number;
+  /** Extra topic that is offered only on sites of this building type; without it the topic is offered everywhere. */
+  building?: BuildingType;
   /** Why the confidence is lower (only under 90%). */
   doubt?: Text;
 }
@@ -29,6 +37,8 @@ export interface SiteCrew {
   workers: PersonId[];
   /** The German site rules the AI read (invented). */
   rules: string;
+  /** The building type of the site (see BUILDING). */
+  building: BuildingType;
 }
 
 export type InductionKey = "access" | "emergency" | "firstaid" | "switching" | "report";
@@ -130,6 +140,48 @@ const TOPICS: SafetyTopic[] = [
       sr: "Образац дозволе за рад са пламеном се у правилима само помиње, није приложен; AI је сажео текст правила.",
     },
   },
+  {
+    key: "dust",
+    building: "hospital",
+    label: { en: "Hospital: dust, infection control and open ceilings", de: "Krankenhaus: Staub, Infektionsschutz und offene Decken", sr: "Болница: прашина, заштита од инфекција и отворени плафони" },
+    brief: "У болничком крилу прашина је ризик за пацијенте. Пре бушења или отварања плафона постави заштитну баријеру и усисивач са филтером. Отворен плафон не остављај преко ноћи без пословође. Радне просторије напуштај чисте, а отпад износи затворен у врећама.",
+    rule: { ref: "§ 11.2", de: "In Bauteilen mit Krankenhausbetrieb sind Staubschutzwände und Absaugung mit Filter vorzusehen. Offene Decken sind nach Arbeitsende zu verschließen.", sr: "У деловима са болничким радом обавезни су заштитни зидови од прашине и усисавање са филтером; отворени плафони се затварају на крају рада." },
+    conf: 90,
+  },
+  {
+    key: "medgas",
+    building: "hospital",
+    label: { en: "Hospital: medical gas pipes and emergency power", de: "Krankenhaus: Medizinische Gase und Notstrom", sr: "Болница: медицински гасови и нужно напајање" },
+    brief: "Цеви медицинских гасова (кисеоник) не додирујеш, не бушиш у њиховој близини и не качиш каблове на њих. Кругове нужног напајања не искључујеш без писмене дозволе техничког вођства. Обележене црвене утичнице нису за алат.",
+    rule: { ref: "§ 11.5", de: "An Leitungen für medizinische Gase sind keine Arbeiten und Befestigungen zulässig. Ersatzstromkreise dürfen nur mit schriftlicher Freigabe der technischen Leitung abgeschaltet werden.", sr: "На цевима за медицинске гасове нема радова ни причвршћивања; кругови нужног напајања се искључују само уз писмену дозволу техничког вођства." },
+    conf: 83,
+    doubt: {
+      en: "The rule refers to the clinic's technical manager, who is not named in the documents; the foreman asks on site.",
+      de: "Die Regel verweist auf die technische Leitung der Klinik, die in den Unterlagen nicht genannt ist; der Polier fragt vor Ort nach.",
+      sr: "Правило упућује на техничко вођство клинике које није именовано у документима; пословођа пита на лицу места.",
+    },
+  },
+  {
+    key: "crane",
+    building: "industrial",
+    label: { en: "Industrial: cranes, forklifts and traffic routes", de: "Industrie: Kran, Stapler und Verkehrswege", sr: "Индустрија: дизалице, виљушкари и саобраћајни путеви" },
+    brief: "У хали возе виљушкари и мосна дизалица. Хода се само по обележеним пешачким стазама. Под терет никад не стој. Кад радиш испод дизалице, пословођа договара са руковаоцем да је искључена и закључана.",
+    rule: { ref: "§ 12.1", de: "In Hallen gelten gekennzeichnete Fußwege. Der Aufenthalt unter Lasten ist verboten. Arbeiten unter Kranbahnen nur nach Absprache mit dem Kranführer.", sr: "У халама важе обележене пешачке стазе; боравак испод терета је забрањен; радови испод кранске стазе само по договору са руковаоцем." },
+    conf: 92,
+  },
+  {
+    key: "hall",
+    building: "industrial",
+    label: { en: "Industrial: large switchgear and arc flash", de: "Industrie: Großverteiler und Störlichtbogen", sr: "Индустрија: велики разводни блокови и електрични лук" },
+    brief: "На великим разводним блоковима (6300 A) радиш само у беспонапонском стању. Пре укључења сви напусте простор испред ормана, врата су затворена, а ти стојиш са стране. Користи заштитну одећу за електрични лук и штитник за лице.",
+    rule: { ref: "§ 12.4", de: "Vor dem Einschalten von Großverteilern ist der Gefahrenbereich zu räumen. Störlichtbogen-Schutzkleidung ist beim Schalten Pflicht.", sr: "Пре укључења великих разводника опасна зона се празни; заштитна одећа за електрични лук је обавезна при прекључивању." },
+    conf: 85,
+    doubt: {
+      en: "The rule does not give the distance of the danger zone; the AI left it out and the foreman adds it from the board's manual.",
+      de: "Die Regel nennt den Abstand des Gefahrenbereichs nicht; die KI hat ihn weggelassen, der Polier ergänzt ihn aus der Anleitung des Verteilers.",
+      sr: "Правило не наводи удаљеност опасне зоне; AI је изоставио, а пословођа је додаје из упутства за разводник.",
+    },
+  },
 ];
 
 const INDUCTION: InductionTopic[] = [
@@ -187,10 +239,10 @@ const NEWCOMERS: Newcomer[] = [
 ];
 
 const CREWS: SiteCrew[] = [
-  { site: "P1", foreman: "marko", workers: ["marko", "stefan"], rules: "Baustellenordnung Bürohaus Leipzig" },
-  { site: "P2", foreman: "nenad", workers: ["nenad", "ivan"], rules: "Baustellenordnung Krankenhausneubau Kassel" },
-  { site: "P3", foreman: "dejan", workers: ["dejan", "milos"], rules: "Baustellenordnung Logistikzentrum Nürnberg" },
-  { site: "P4", foreman: "petar", workers: ["petar"], rules: "Baustellenordnung Wohnanlage Dresden" },
+  { site: "P1", foreman: "marko", workers: ["marko", "stefan"], rules: "Baustellenordnung Bürohaus Leipzig", building: BUILDING.P1 },
+  { site: "P2", foreman: "nenad", workers: ["nenad", "ivan"], rules: "Baustellenordnung Krankenhausneubau Kassel", building: BUILDING.P2 },
+  { site: "P3", foreman: "dejan", workers: ["dejan", "milos"], rules: "Baustellenordnung Logistikzentrum Nürnberg", building: BUILDING.P3 },
+  { site: "P4", foreman: "petar", workers: ["petar"], rules: "Baustellenordnung Wohnanlage Dresden", building: BUILDING.P4 },
 ];
 
 export const DATA: SafetyData = {

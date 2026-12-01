@@ -109,5 +109,13 @@
     "lead": "Jede Entscheidung zu einem Befund, mit Uhrzeit und wer entschieden hat. Neueste zuerst.",
     "empty": "Noch keine Entscheidungen.",
     "undone": "Zurückgenommen"
+  },
+  "building": {
+    "type": "Gebäudetyp dieser Baustelle: {{type}}.",
+    "noteHospital": "Krankenhaus: Für medizinisch genutzte Räume gelten strengere Prüfungen, zum Beispiel eine kürzere RCD-Auslösezeit und die Prüfung des medizinischen IT-Systems. Für die Demo vereinfacht; keine Fachberatung, es gilt die echte Norm.",
+    "noteOther": "Auf Krankenhausbaustellen (zum Beispiel P2 Kassel) gelten für medizinisch genutzte Räume strengere Prüfungen; diese Baustelle gehört nicht dazu. Für die Demo vereinfacht; keine Fachberatung.",
+    "office": "Bürogebäude",
+    "hospital": "Krankenhaus",
+    "industrial": "Industriebau"
   }
 }

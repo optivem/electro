@@ -59,3 +59,6 @@
 
 /* German test report */
 .ts-doc { margin: 12px 0 0; padding: 12px; background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); font-family: var(--t-mono); font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.ts-banner[data-building] { border-color: var(--t-info); background: var(--t-info-bg); }
+.ts-banner.ts-hospital { border-color: var(--t-warn); background: var(--t-warn-bg); }

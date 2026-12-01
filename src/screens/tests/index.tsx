@@ -62,6 +62,17 @@ function Banner() {
   );
 }
 
+/** The building type of the tested site and, for a hospital, the stricter-checks note (invented, simplified). */
+function BuildingNote({ type }: { type: TestsData["building"] }) {
+  const { t } = useFmt();
+  const applies = type === "hospital";
+  return (
+    <p className={`ts-banner ${applies ? "ts-hospital" : ""}`} role="note" data-testid="building-note" data-building={type} data-applies={applies}>
+      {t("building.type", { type: t(`building.${type}`) })} {applies ? t("building.noteHospital") : t("building.noteOther")}
+    </p>
+  );
+}
+
 function Kpis({ data, all, res }: { data: TestsData; all: Finding[]; res: Resolved }) {
   const { t } = useFmt();
   const open = all.filter((f) => !res[f.id]).length;
@@ -325,7 +336,7 @@ function Tests({ dto, home }: { dto: TestsDto; home: Home }) {
   const steps = [
     {
       label: t("steps.readings"),
-      render: () => (<><ResponsibleAiNote small>{t("guard")}</ResponsibleAiNote><Banner />{meta}<Kpis data={data} all={all} res={res} /><Readings data={data} all={all} res={res} /><StepActions /></>),
+      render: () => (<><ResponsibleAiNote small>{t("guard")}</ResponsibleAiNote><Banner />{meta}<BuildingNote type={data.building} /><Kpis data={data} all={all} res={res} /><Readings data={data} all={all} res={res} /><StepActions /></>),
     },
     {
       label: t("steps.review"),

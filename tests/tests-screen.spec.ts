@@ -72,3 +72,16 @@ test('tests: resolving every finding releases the report for signature', async (
 
   expect(errors, 'console errors').toEqual([]);
 });
+
+test('/tests: shows the building type and the simplified hospital note', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/tests?lang=de&theme=light');
+  const note = page.getByTestId('building-note');
+  await expect(note).toHaveAttribute('data-building', 'office');
+  await expect(note).toHaveAttribute('data-applies', 'false');
+  await expect(note).toContainText('Krankenhaus');
+  await expect(note).toContainText('keine Fachberatung');
+  await expectNoHorizontalScroll(page);
+  expect(errors, 'console errors').toEqual([]);
+});

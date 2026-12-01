@@ -290,9 +290,10 @@ function Safety({ dto, home }: { dto: SafetyDto; home: Home }) {
           <div className="card">
             <h3>{t("topics.title")}</h3>
             <p className="muted small">{t("topics.lead", { rules: crew.rules })}</p>
+            <p className="muted small" data-testid="building-type" data-building={crew.building}>{t("topics.building", { type: t(`building.${crew.building}`) })}</p>
             {draftDec && <p className="sf-locked" role="note">{t("topics.locked")}</p>}
             <ul className="sf-topics" data-testid="topics">
-              {data.topics.map((x) => {
+              {data.topics.filter((x) => !x.building || x.building === crew.building).map((x) => {
                 const on = (draftDec?.topics ?? picks).includes(x.key);
                 return (
                   <li key={x.key}>

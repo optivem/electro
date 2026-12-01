@@ -33,6 +33,8 @@ export interface TestsData {
   /** What the screen will show, in order (words under plan.<key> in this screen's i18n). */
   plan: PlanKey[];
   site: SiteId;
+  /** Building type of the tested site (invented); a hospital gets the stricter-checks note. */
+  building: "office" | "hospital" | "industrial";
   where: Text;
   measuredBy: PersonId;
   meter: Text;
@@ -52,6 +54,7 @@ const r = (circuit: string, en: string, de: string, sr: string, protection: stri
 export const DATA: TestsData = {
   plan: ["readings", "limits", "suspicion", "report"],
   site: "P4",
+  building: "office",
   where: { en: "Flat 12, sub-distribution board UV-12", de: "Wohnung 12, Unterverteiler UV-12", sr: "Стан 12, разводна табла UV-12" },
   measuredBy: "petar",
   meter: { en: "Meter no. 3 (calibrated 03/2026)", de: "Messgerät Nr. 3 (kalibriert 03/2026)", sr: "Мерни уређај бр. 3 (калибрисан 03/2026)" },

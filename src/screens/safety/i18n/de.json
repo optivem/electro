@@ -30,7 +30,8 @@
     "lead": "Wählen, was die Kolonne diese Woche braucht. Die KI nimmt die passenden Regeln aus „{{rules}}“ (erfunden).",
     "rule": "Baustellenregel {{ref}}",
     "locked": "Über die Unterweisung ist entschieden. Im nächsten Schritt rückgängig machen, um die Themen zu ändern.",
-    "count": "{{n}} Themen gewählt"
+    "count": "{{n}} Themen gewählt",
+    "building": "Gebäudetyp: {{type}}. Zusätzliche Themen für diesen Typ stehen nach den allgemeinen (erfunden, vereinfacht)."
   },
   "draft": {
     "title": "Unterweisung für die Kolonne",
@@ -140,5 +141,10 @@
       "confirmed": "Vom Arbeiter bestätigt",
       "ownPhone": "{{name}} auf seinem eigenen Handy"
     }
+  },
+  "building": {
+    "office": "Bürogebäude",
+    "hospital": "Krankenhaus",
+    "industrial": "Industriebau"
   }
 }

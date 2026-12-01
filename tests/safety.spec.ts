@@ -157,3 +157,23 @@ test('/papers: a completed first-week induction on /safety shows in the safety-t
   await expectNoHorizontalScroll(page);
   expect(errors).toEqual([]);
 });
+
+test('/safety: sites carry a building type and offer its extra topics', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/safety?lang=sr&theme=light');
+  await expect(page.getByTestId('building-type')).toHaveAttribute('data-building', 'office');
+  await expect(page.getByTestId('topic-dust')).toHaveCount(0);
+  await expect(page.getByTestId('topic-crane')).toHaveCount(0);
+  await page.getByTestId('site-P2').click();
+  await expect(page.getByTestId('building-type')).toHaveAttribute('data-building', 'hospital');
+  await expect(page.getByTestId('topic-dust')).toBeVisible();
+  await expect(page.getByTestId('topic-medgas')).toBeVisible();
+  await expect(page.getByTestId('topic-crane')).toHaveCount(0);
+  await page.getByTestId('site-P3').click();
+  await expect(page.getByTestId('building-type')).toHaveAttribute('data-building', 'industrial');
+  await expect(page.getByTestId('topic-crane')).toBeVisible();
+  await expect(page.getByTestId('topic-dust')).toHaveCount(0);
+  await expectNoHorizontalScroll(page);
+  expect(errors, 'console errors').toEqual([]);
+});

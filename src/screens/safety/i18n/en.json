@@ -30,7 +30,8 @@
     "lead": "Pick what the crew needs this week. The AI takes the matching rules from \"{{rules}}\" (invented).",
     "rule": "Site rule {{ref}}",
     "locked": "The briefing has been decided. Undo it in the next step to change the topics.",
-    "count": "{{n}} topics selected"
+    "count": "{{n}} topics selected",
+    "building": "Building type: {{type}}. Extra topics for this type are listed after the general ones (invented, simplified)."
   },
   "draft": {
     "title": "Briefing for the crew",
@@ -140,5 +141,10 @@
       "confirmed": "Confirmed by the worker",
       "ownPhone": "{{name}} on his own phone"
     }
+  },
+  "building": {
+    "office": "office building",
+    "hospital": "hospital",
+    "industrial": "industrial building"
   }
 }
