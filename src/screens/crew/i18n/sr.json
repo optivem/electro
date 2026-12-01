@@ -26,7 +26,8 @@
   },
   "role": {
     "foreman": "Пословођа",
-    "electrician": "Електричар"
+    "fitter": "Монтер",
+    "helper": "Помоћник"
   },
   "member": {
     "posting": "Распоред",

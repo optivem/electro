@@ -7,7 +7,8 @@ const initials = (name: string) => name.split(/\s+/).map((w) => w[0] ?? "").join
 
 /**
  * Who is using the app: one of the invented people in `ROLES`. A native select, so phones get their own picker.
- * `compact` (top bar): a 44px badge with the person's initials, the select laid over it. `full` (sidebar): caption + select.
+ * `compact` (phone top bar): a 44px badge with the person's initials, the select laid over it.
+ * `full` (desktop bar, from 900px): the badge next to a visible select that names the person and the role.
  */
 export function RolePicker({ variant }: { variant: "compact" | "full" }) {
   const { t, i18n } = useTranslation();
@@ -33,8 +34,9 @@ export function RolePicker({ variant }: { variant: "compact" | "full" }) {
     );
   }
   return (
-    <label className="role-pick full" data-current-role={role}>
-      <span className="role-cap">{t("role.pick")}</span>
+    <label className="role-pick full" title={t("role.pick")} data-current-role={role}>
+      <span className="role-badge" aria-hidden="true">{initials(person)}</span>
+      <span className="sr-only">{t("role.pick")}</span>
       {select}
     </label>
   );

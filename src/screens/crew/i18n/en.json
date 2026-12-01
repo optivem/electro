@@ -26,7 +26,8 @@
   },
   "role": {
     "foreman": "Foreman",
-    "electrician": "Electrician"
+    "fitter": "Fitter",
+    "helper": "Helper"
   },
   "member": {
     "posting": "Posting",

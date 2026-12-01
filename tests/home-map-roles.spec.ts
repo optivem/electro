@@ -26,7 +26,7 @@ for (const width of [360, 1280] as const) {
     await expect(page.locator('h1')).toHaveText('Почетна');
     await expect(page.locator('[data-report]')).toHaveCount(4);
     await expect(page.locator('[data-report="missing"]')).toHaveText('још није послат');
-    await expect(page.locator('[data-module]')).toHaveCount(13);
+    await expect(page.locator('[data-module]')).toHaveCount(14);
     await page.locator('[data-module="roles"]').click();
     await expect(page.locator('h1')).toHaveText('Улоге');
     await expectNoHorizontalScroll(page);
@@ -51,9 +51,11 @@ for (const width of [360, 1280] as const) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/roles?lang=sr&theme=light');
     await expect(page.locator('h1')).toHaveText('Улоге');
-    await expect(page.locator('[data-role]')).toHaveCount(5);
-    const ai = page.locator('[data-role="ai"]');
-    await expect(ai.locator('[data-level="yes"], [data-level="limited"]')).toHaveCount(0);
+    await expect(page.locator('[data-role]')).toHaveCount(7);
+    await expect(page.locator('tr[data-action]')).toHaveCount(10);
+    await expect(page.locator('[data-cell-role="ai"] [data-level="yes"], [data-cell-role="ai"] [data-level="limited"]')).toHaveCount(0);
+    await expect(page.locator('tr[data-action="approve-nachtrag"] [data-level="yes"]')).toHaveCount(1);
+    await expect(page.locator('tr[data-action="sign-handover"] [data-cell-role="projectLead"] [data-level="yes"]')).toHaveCount(1);
     await expect(page.getByTestId('ai-never')).toContainText('слање, потпис, одобрење');
     await expectNoHorizontalScroll(page);
     expect(errors, 'console errors').toEqual([]);

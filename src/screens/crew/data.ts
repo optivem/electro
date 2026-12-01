@@ -14,7 +14,7 @@ export interface Posting {
   id: string;
   worker: PersonId;
   site: SiteId;
-  role: "foreman" | "electrician";
+  role: "foreman" | "fitter" | "helper";
   from: string;
   to: string;
   travelOut: string;
@@ -63,12 +63,12 @@ const housing = {
 
 const POSTINGS: Posting[] = [
   { id: "marko-P1", worker: "marko", site: "P1", role: "foreman", from: "2026-11-02", to: "2026-11-28", travelOut: "2026-11-01", travelBack: "2026-11-28", housing: housing.leipzig, van: "BG 482-KA" },
-  { id: "stefan-P1", worker: "stefan", site: "P1", role: "electrician", from: "2026-11-09", to: "2026-12-19", travelOut: "2026-11-08", travelBack: "2026-12-19", housing: housing.leipzig, van: "BG 482-KA" },
-  { id: "milos-P1", worker: "milos", site: "P1", role: "electrician", from: "2026-11-30", to: "2026-12-11", travelOut: "2026-11-29", travelBack: "2026-12-12", housing: housing.leipzig, van: "BG 482-KA" },
+  { id: "stefan-P1", worker: "stefan", site: "P1", role: "fitter", from: "2026-11-09", to: "2026-12-19", travelOut: "2026-11-08", travelBack: "2026-12-19", housing: housing.leipzig, van: "BG 482-KA" },
+  { id: "milos-P1", worker: "milos", site: "P1", role: "helper", from: "2026-11-30", to: "2026-12-11", travelOut: "2026-11-29", travelBack: "2026-12-12", housing: housing.leipzig, van: "BG 482-KA" },
   { id: "nenad-P2", worker: "nenad", site: "P2", role: "foreman", from: "2026-11-16", to: "2026-12-18", travelOut: "2026-11-15", travelBack: "2026-12-19", housing: housing.kassel, van: "NS 107-VT" },
-  { id: "ivan-P2", worker: "ivan", site: "P2", role: "electrician", from: "2026-11-16", to: "2026-12-18", travelOut: "2026-11-15", travelBack: "2026-12-19", housing: housing.kassel, van: "NS 107-VT" },
+  { id: "ivan-P2", worker: "ivan", site: "P2", role: "fitter", from: "2026-11-16", to: "2026-12-18", travelOut: "2026-11-15", travelBack: "2026-12-19", housing: housing.kassel, van: "NS 107-VT" },
   { id: "dejan-P3", worker: "dejan", site: "P3", role: "foreman", from: "2026-11-09", to: "2026-12-11", travelOut: "2026-11-08", travelBack: "2026-12-12", housing: housing.nuremberg, van: "BG 915-EL" },
-  { id: "milos-P3", worker: "milos", site: "P3", role: "electrician", from: "2026-11-25", to: "2026-12-04", travelOut: "2026-11-24", travelBack: "2026-12-05", housing: housing.nuremberg, van: "BG 915-EL" },
+  { id: "milos-P3", worker: "milos", site: "P3", role: "helper", from: "2026-11-25", to: "2026-12-04", travelOut: "2026-11-24", travelBack: "2026-12-05", housing: housing.nuremberg, van: "BG 915-EL" },
 ];
 
 const CONFLICTS: CrewConflict[] = [
@@ -101,7 +101,7 @@ const CONFLICTS: CrewConflict[] = [
     sites: ["P1"],
     worker: null,
     title: { en: "P1 Leipzig has no foreman from 30 Nov", de: "P1 Leipzig hat ab 30.11. keinen Vorarbeiter", sr: "P1 Лајпциг нема пословођу од 30.11." },
-    reason: { en: "Marko P. travels home on 28 Nov and no other foreman is planned on P1. Stefan I. and Miloš K. are electricians.", de: "Marko P. fährt am 28.11. nach Hause, und auf P1 ist kein anderer Vorarbeiter geplant. Stefan I. und Miloš K. sind Elektriker.", sr: "Марко П. путује кући 28.11, а на P1 није планиран други пословођа. Стефан И. и Милош К. су електричари." },
+    reason: { en: "Marko P. travels home on 28 Nov and no other foreman is planned on P1. Stefan I. is a fitter and Miloš K. a helper.", de: "Marko P. fährt am 28.11. nach Hause, und auf P1 ist kein anderer Vorarbeiter geplant. Stefan I. ist Monteur, Miloš K. Helfer.", sr: "Марко П. путује кући 28.11, а на P1 није планиран други пословођа. Стефан И. је монтер, а Милош К. помоћник." },
     suggestion: { en: "Petar V. (P4 Dresden, measurements done on 27 Nov) leads P1 from 30 Nov. His safety training expired on 20 Nov: renew it before he starts.", de: "Petar V. (P4 Dresden, Messungen am 27.11. fertig) leitet P1 ab 30.11. Seine Sicherheitsunterweisung ist am 20.11. abgelaufen: vor dem Start erneuern.", sr: "Петар В. (P4 Дрезден, мерења завршена 27.11) води P1 од 30.11. Обука о безбедности му је истекла 20.11: обновити је пре почетка." },
     conf: 64,
   },

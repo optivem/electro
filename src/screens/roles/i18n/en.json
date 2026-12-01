@@ -2,10 +2,14 @@
   "lead": "Who may do what. The AI assistant drafts, flags and suggests, but it sends nothing to the customer, signs no reports and does not decide who travels.",
   "you": "you",
   "guard": "The AI assistant suggests; sending, signing and approving is always done by a person.",
+  "people": {
+    "title": "Who is who",
+    "lead": "Six invented people and the AI assistant. Pick yours at the top right."
+  },
   "matrix": {
     "title": "Roles and rights",
-    "lead": "One role per row, the actions in the columns. The data is invented.",
-    "role": "Role"
+    "lead": "One action per row, one role per column. Planning: the office proposes and the project manager decides who travels. The data is invented.",
+    "action": "Action"
   },
   "level": {
     "yes": "yes",

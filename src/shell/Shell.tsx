@@ -19,7 +19,10 @@ function Brand() {
   );
 }
 
-/** App shell: top bar + menu drawer on phones, left sidebar from 900px. The role picker sits in both; the role is shared through RoleProvider. */
+/**
+ * App shell: top bar + menu drawer on phones; from 900px a left sidebar with the navigation and a slim bar at the top right of the
+ * content with the role picker and the language / theme switch. The role is shared through RoleProvider.
+ */
 export function Shell({ initialTheme }: { initialTheme: Theme }) {
   const { t } = useTranslation();
   const [theme, setThemeState] = useState<Theme>(initialTheme);
@@ -65,13 +68,13 @@ export function Shell({ initialTheme }: { initialTheme: Theme }) {
       <aside className="sidebar">
         <div className="sidebar-brand"><Brand /></div>
         <Nav />
-        <div className="sidebar-footer">
-          <RolePicker variant="full" />
-          <Toggles theme={theme} setTheme={setTheme} />
-        </div>
       </aside>
 
       <div className="content">
+        <div className="deskbar" data-testid="deskbar">
+          <RolePicker variant="full" />
+          <Toggles theme={theme} setTheme={setTheme} />
+        </div>
         <Suspense fallback={null}><Outlet /></Suspense>
       </div>
     </div>

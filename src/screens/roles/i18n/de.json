@@ -2,10 +2,14 @@
   "lead": "Wer was darf. Der KI-Assistent erstellt Entwürfe, markiert und schlägt vor, aber er schickt nichts an den Kunden, unterschreibt keine Protokolle und entscheidet nicht, wer reist.",
   "you": "Sie",
   "guard": "Der KI-Assistent schlägt vor; senden, unterschreiben und freigeben tut immer ein Mensch.",
+  "people": {
+    "title": "Wer ist wer",
+    "lead": "Sechs erfundene Personen und der KI-Assistent. Ihre Rolle wählen Sie oben rechts."
+  },
   "matrix": {
     "title": "Rollen und Rechte",
-    "lead": "Jede Rolle in einer Zeile, die Aktionen in den Spalten. Die Daten sind erfunden.",
-    "role": "Rolle"
+    "lead": "Jede Aktion in einer Zeile, jede Rolle in einer Spalte. Planung: das Büro schlägt vor, der Projektleiter entscheidet, wer reist. Die Daten sind erfunden.",
+    "action": "Aktion"
   },
   "level": {
     "yes": "ja",

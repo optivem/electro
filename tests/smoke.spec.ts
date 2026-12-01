@@ -11,6 +11,7 @@ const routes: { path: string; en: string; de: string; sr: string }[] = [
   { path: '/papers', en: 'Worker papers', sr: 'Папири радника', de: 'Arbeiterunterlagen' },
   { path: '/automation-map', en: 'Automation map', sr: 'Мапа аутоматизације', de: 'Automatisierungskarte' },
   { path: '/roles', en: 'Roles', sr: 'Улоге', de: 'Rollen' },
+  { path: '/progress', en: 'Progress vs plan', sr: 'Напредак према плану', de: 'Fortschritt gegen Plan' },
 ];
 
 const widths = [360, 1280] as const;
@@ -83,7 +84,7 @@ test('phone drawer opens, navigates and closes', async ({ page }) => {
 test('language and theme toggles persist across reloads', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/hours?lang=sr&theme=light');
-  const sidebar = page.locator('.sidebar');
+  const sidebar = page.getByTestId('deskbar');
   await sidebar.getByTestId('lang-de').click();
   await expect(page.locator('h1')).toHaveText('Stunden und Abrechnung');
   await sidebar.getByTestId('theme-toggle').click();
@@ -98,8 +99,8 @@ test('English by default; the switcher shows EN, DE, SR in that order', async ({
   await page.goto('/hours');
   await expect(page.locator('h1')).toHaveText('Hours and billing');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('.sidebar .segmented button')).toHaveText(['EN', 'DE', 'SR']);
-  await page.locator('.sidebar').getByTestId('lang-sr').click();
+  await expect(page.locator('[data-testid="deskbar"] .segmented button')).toHaveText(['EN', 'DE', 'SR']);
+  await page.getByTestId('deskbar').getByTestId('lang-sr').click();
   await expect(page.locator('h1')).toHaveText('Сати и наплата');
 });
 

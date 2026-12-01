@@ -26,7 +26,8 @@
   },
   "role": {
     "foreman": "Vorarbeiter",
-    "electrician": "Elektriker"
+    "fitter": "Monteur",
+    "helper": "Helfer"
   },
   "member": {
     "posting": "Einsatz",

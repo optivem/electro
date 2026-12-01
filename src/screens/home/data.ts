@@ -21,7 +21,7 @@ export interface Person {
   /** Cyrillic for the Serbian screens, Latin for German screens and documents. */
   name: Text;
   site: SiteId;
-  role: "foreman" | "electrician";
+  role: "foreman" | "fitter" | "helper";
 }
 
 /** Today's daily report per site: sent to the site supervisor, an AI draft waiting for the foreman, or nothing yet. */
@@ -46,11 +46,11 @@ export const SITES: Site[] = [
 
 export const PEOPLE: Person[] = [
   { id: "marko", name: { en: "Marko P.", de: "Marko P.", sr: "Марко П." }, site: "P1", role: "foreman" },
-  { id: "stefan", name: { en: "Stefan I.", de: "Stefan I.", sr: "Стефан И." }, site: "P1", role: "electrician" },
+  { id: "stefan", name: { en: "Stefan I.", de: "Stefan I.", sr: "Стефан И." }, site: "P1", role: "fitter" },
   { id: "nenad", name: { en: "Nenad Đ.", de: "Nenad Đ.", sr: "Ненад Ђ." }, site: "P2", role: "foreman" },
-  { id: "ivan", name: { en: "Ivan R.", de: "Ivan R.", sr: "Иван Р." }, site: "P2", role: "electrician" },
+  { id: "ivan", name: { en: "Ivan R.", de: "Ivan R.", sr: "Иван Р." }, site: "P2", role: "fitter" },
   { id: "dejan", name: { en: "Dejan S.", de: "Dejan S.", sr: "Дејан С." }, site: "P3", role: "foreman" },
-  { id: "milos", name: { en: "Miloš K.", de: "Miloš K.", sr: "Милош К." }, site: "P3", role: "electrician" },
+  { id: "milos", name: { en: "Miloš K.", de: "Miloš K.", sr: "Милош К." }, site: "P3", role: "helper" },
   { id: "petar", name: { en: "Petar V.", de: "Petar V.", sr: "Петар В." }, site: "P4", role: "foreman" },
 ];
 
