@@ -1,5 +1,7 @@
 # Electro
 
+[![CI](https://github.com/optivem/electro/actions/workflows/ci.yml/badge.svg)](https://github.com/optivem/electro/actions/workflows/ci.yml)
+
 A phone-first demo web app for an invented electrical contractor ("Волтана д.о.о."): field reports, hours and billing, measurements, defects and worker papers, in English, German and Serbian Cyrillic. AI suggests, a person decides. All data is invented.
 
 Part of [Optivem demos](https://demo.optivem.com). This repo follows the [demo-app standard](https://github.com/optivem/demo#the-demo-app-standard).
