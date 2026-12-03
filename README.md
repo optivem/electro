@@ -1,6 +1,6 @@
 # Electro
 
-[![CI](https://github.com/optivem/electro/actions/workflows/ci.yml/badge.svg)](https://github.com/optivem/electro/actions/workflows/ci.yml)
+[![pipeline](https://github.com/optivem/electro/actions/workflows/pipeline.yml/badge.svg)](https://github.com/optivem/electro/actions/workflows/pipeline.yml)
 
 A phone-first demo web app for an invented electrical contractor ("Волтана д.о.о."): field reports, hours and billing, measurements, defects and worker papers, in English, German and Serbian Cyrillic. AI suggests, a person decides. All data is invented.
 
